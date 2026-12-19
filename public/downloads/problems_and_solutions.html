@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Deception — Problems & Solutions</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; background: #fff; margin: 0; padding: 32px; line-height: 1.5; }
+    .wrap { max-width: 1050px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; border-bottom: 2px solid #0f172a; padding-bottom: 12px; }
+    h1 { font-size: 20px; margin: 0; }
+    h2 { font-size: 15px; margin: 22px 0 8px; color: #0f172a; }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    a.btn, button { cursor: pointer; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 6px; border: 1px solid #0f172a; background: #0f172a; color: #fff; text-decoration: none; }
+    a.btn.alt, button.alt { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 6px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; }
+    th.p { width: 58%; }
+    th.s { width: 42%; }
+    tr:nth-child(even) td { background: #fafafa; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }
+    ul.redesign { font-size: 13px; padding-left: 20px; margin-top: 6px; }
+    ul.redesign li { margin-bottom: 6px; }
+    @media print {
+      body { padding: 12px; }
+      .btns { display: none !important; }
+      th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      code { background: #f1f5f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tr { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Cyber Deception — Problems &amp; Solutions</h1>
+      <div class="btns">
+        <a class="btn" href="/downloads/problems_and_solutions.csv" download="problems_and_solutions.csv">Download CSV</a>
+        <a class="btn alt" href="/downloads/problems_and_solutions.md" download="problems_and_solutions.md">Download MD</a>
+        <button class="alt" onclick="window.print()">Save PDF</button>
+      </div>
+    </div>
+
+    <h2>1. Backend, Persistence &amp; Security Gaps</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="p">Problem</th>
+          <th class="s">Solution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>No real database:</strong> <code>docker-compose.yml</code> and <code>db/schema.sql</code> define PostgreSQL, but <code>server.ts</code> (1,591 lines in one file) completely ignores <code>DATABASE_URL</code>. It rewrites a 625 KB <code>data/lab_state.json</code> synchronously on every request via <code>fs.writeFileSync</code>—which loses data on restarts/scaling and blocks the event loop.</td>
+          <td>Connect real PostgreSQL (Cloud SQL) using parameterized SQL / Drizzle ORM with JSONB support, and split <code>server.ts</code> into modular <code>routes/</code>, <code>services/</code>, <code>db/</code>, and <code>middleware/</code> layers.</td>
+        </tr>
+        <tr>
+          <td><strong>No authentication or RBAC:</strong> Every API route (<code>/api/policy</code>, <code>/api/websites</code>, <code>/api/lab/reset</code>, <code>/api/context</code>) is completely public. Section 4.8 &amp; 9.2 of your report require role-controlled access to logs and policy controls.</td>
+          <td>Add Firebase Authentication with server-side JWT verification and Admin / Analyst / Viewer role-based access control on all protected API routes.</td>
+        </tr>
+        <tr>
+          <td><strong>Weak crypto &amp; hardcoded secrets:</strong> Default website integration keys (<code>aegis_live_98f21a4c</code>, etc.) are hardcoded in source, and the IP pseudonymization HMAC salt falls back to <code>process.pid</code>—meaning attacker pseudonyms break every time the server restarts.</td>
+          <td>Generate random keys via <code>crypto.randomBytes(24)</code>, store only SHA-256 hashes with key rotation/revocation, and use a persistent <code>LAB_PSEUDONYM_SALT</code> env secret.</td>
+        </tr>
+        <tr>
+          <td><strong>Fake health probes &amp; missing orchestration:</strong> <code>/api/context/health-probe</code> only updates a timestamp instead of actually checking endpoints, and there's no real live decoy/canary router to capture genuine HTTP/API probes inside the deployed app.</td>
+          <td>Run real HTTP/TCP health checks with timeout/latency tracking (auto-excluding failed decoys via <code>GATE_HEALTH_FAIL</code>) and add live sandboxed trap routes (<code>/trap/wp-admin</code>, <code>/trap/.env</code>, <code>/trap/api/v1/users</code>, <code>/trap/admin/login</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>No rate limiting or input hardening</strong> on <code>/api/ingest/site</code> and probe endpoints.</td>
+          <td>Add sliding-window rate limiting (HTTP 429), strict JSON schema/URL/enum validation, payload size limits, and security headers.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Report &amp; Academic Alignment Gaps</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="p">Problem</th>
+          <th class="s">Solution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Missing "Decoy Consistency" engine:</strong> Your cover title highlights <em>Decoy Consistency</em>, yet there is no automated engine checking banner/header consistency, OS/service fingerprint drift, credential-canary integrity, or realistic response coherence across decoys.</td>
+          <td>Build an automated Decoy Consistency Engine auditing HTTP header/banner coherence, OS/service fingerprint realism, canary-token integrity, egress-policy drift, and context freshness.</td>
+        </tr>
+        <tr>
+          <td><strong>Unfinished <code>python_lab/</code> claims:</strong> Your compliance matrix references <code>context_registry.py</code> and <code>evaluate.py</code>, but neither file exists in <code>python_lab/src/</code>. Also, <code>data/lab_state.json</code>, <code>logs/audit_decisions.jsonl</code>, and <code>__pycache__/</code> are committed to Git.</td>
+          <td>Add the missing <code>context_registry.py</code>, <code>evaluate.py</code>, and <code>vuln_api</code> Dockerfile/app, sync the compliance matrix strictly to real files, and add runtime/bytecode files to <code>.gitignore</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Synthetic-only ML inside the web app:</strong> The GBDT/LogReg trainer only uses generated Gaussian distributions (no real CSV upload/training for CIC-IDS2018 / UNSW-NB15 / custom logs in the UI).</td>
+          <td>Add in-app CSV dataset upload &amp; training supporting CIC-IDS2018/UNSW-NB15 schemas with strict disjoint <code>family_id</code> leakage checks, confusion matrix, macro-F1, and DB model versioning.</td>
+        </tr>
+        <tr>
+          <td><strong>Title mismatch in your report (quick examiner tip):</strong> Page 1 says <em>"Towards Self-Auditing Cyber Deception: Behavioral Intelligence, Decoy Consistency and Adaptive Honeypot Management"</em>, while Pages 2, 4, and 5 use <em>"Context-Aware Adaptive Cyber Deception Using Attacker Behaviour Profiling And Intelligent Honeypot Selection"</em>. Worth aligning before Stage II.</td>
+          <td>Standardize one single authoritative dissertation title across the cover page, certificates, abstract, README, and app metadata before Stage II.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. UI &amp; Visual Experience</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="p">Problem</th>
+          <th class="s">Solution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Right now it looks like a flat, light-mode admin template (<code>bg-slate-50</code>, basic SVG polylines, dense white tables). For a cyber deception dissertation defense, it needs a commanding, dark tactical SOC Command Center aesthetic with crisp data density, interactive attack-to-decoy flow visualization, real-time telemetry replay, confusion-matrix/ablation visuals, and interactive policy simulation.</td>
+          <td>Redesign into a high-contrast dark tactical SOC Command Center with a live Attack-to-Decoy Topology Map, Kill-Chain Timeline, Explainable Decision Inspector, Consistency Auditor, ML Heatmap, B1–B4/ablation charts, and interactive policy sliders.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Proposed Redesign (Deployment-Ready)</h2>
+    <ul class="redesign">
+      <li><strong>Persistent, Secured Backend:</strong> Real cloud persistence (<strong>PostgreSQL (Cloud SQL) + Firebase Auth</strong> with Admin/Analyst/Viewer roles), modularized <code>server.ts</code> into clean routes/services, removed hardcoded keys, persistent HMAC pseudonymization, rate limiting, and live decoy trap routes (<code>/trap/wp-admin</code>, <code>/trap/.env</code>, <code>/trap/api/v1/users</code>, etc.) capturing real requests straight into the adaptive pipeline.</li>
+      <li><strong>True Self-Auditing + Decoy Consistency Engine:</strong> Automated consistency checks (header/banner fingerprint coherence, canary-token integrity, egress-policy drift, stale-context detection) alongside live endpoint health checks and the SHA-256 tamper-evident ledger.</li>
+      <li><strong>Upgraded ML &amp; Evaluation Lab:</strong> Real CSV dataset upload &amp; training right in the browser (plus the reproducible benchmark generator), strict disjoint <code>family_id</code> leakage checks, live <code>S(h|b,c)</code> weight sandboxing, B1–B4 baseline &amp; 3-way ablation charts, and a complete <code>python_lab/</code> export bundle (including the missing <code>context_registry.py</code>, <code>evaluate.py</code>, and real <code>vuln_api</code> decoy Dockerfile).</li>
+      <li><strong>Overhauled Command-Center UI:</strong> High-contrast dark SOC interface with a live Attack-to-Decoy Topology Map, Kill-Chain Timeline, Explainable Decision Inspector, Consistency Auditor, ML Lab, Policy Studio, Evaluation Suite, and Monitored Sites hub.</li>
+    </ul>
+  </div>
+</body>
+</html>

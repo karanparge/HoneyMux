@@ -1,0 +1,6 @@
+{
+  "name": "AegisDecept — Context-Aware Adaptive Cyber Deception",
+  "description": "Self-auditing adaptive cyber deception SOC platform with PostgreSQL persistence, Firebase Auth RBAC, live canary trap routes, Decoy Consistency Engine, trained ML behaviour profiling with CSV upload, weighted honeypot selection S(h|b,c), SHA-256 hash-chained audit ledger, and complete Python/Docker lab bundle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

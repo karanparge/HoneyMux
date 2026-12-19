@@ -1,0 +1,146 @@
+import { Router } from 'express';
+import { createRateLimiter } from '../../middleware/rateLimit.ts';
+import { ensureSeeded, ingestEventAndEvaluate } from '../services/pipelineService.ts';
+
+export const trapRouter = Router();
+
+const trapLimiter = createRateLimiter({
+  windowMs: 60_000,
+  maxRequests: 60,
+});
+
+function extractClientIp(req: { headers: Record<string, unknown>; socket: { remoteAddress?: string } }): string {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) return fwd.split(',')[0].trim();
+  return req.socket.remoteAddress || '127.0.0.1';
+}
+
+// Health check target for real internal decoy probes (does NOT create threat alerts)
+trapRouter.get('/health', (req, res) => {
+  const decoy = typeof req.query.decoy === 'string' ? req.query.decoy : 'vuln_web_api';
+  res.setHeader('Server', 'nginx/1.24.0 (Ubuntu)');
+  res.json({
+    status: 'healthy',
+    decoy,
+    banner: 'nginx/1.24.0 (Ubuntu)',
+    egress_policy: 'strict_egress_deny',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+trapRouter.all('/.env', trapLimiter, async (req, res) => {
+  if (req.headers['x-aegis-health-probe'] !== '1') {
+    try {
+      await ensureSeeded();
+      await ingestEventAndEvaluate({
+        websiteId: 'live_trap_gateway',
+        websiteName: 'Live Canary Trap Gateway',
+        sourceLabel: 'decoy_trap',
+        sourceIp: extractClientIp(req),
+        path: '/trap/.env',
+        method: req.method,
+        payload: `${req.method} /trap/.env`,
+        decoyId: 'vuln_web_api',
+        targetService: 'http_api',
+        eventType: 'canary_env_probe',
+      });
+    } catch (err) {
+      console.error('Trap /.env logging failed:', err);
+    }
+  }
+  res.setHeader('Server', 'nginx/1.24.0 (Ubuntu)');
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.send(
+    [
+      '# SANDBOXED DECOY CANARY — SYNTHETIC HONEY CREDENTIALS ONLY',
+      'APP_ENV=staging',
+      'AWS_ACCESS_KEY_ID=AKIA_CANARY_LAB_0042',
+      'AWS_SECRET_ACCESS_KEY=CANARY_HONEY_TOKEN_DO_NOT_USE',
+      'DB_HOST=10.255.0.99',
+      'DB_USER=decoy_readonly',
+    ].join('\n'),
+  );
+});
+
+trapRouter.all('/wp-admin', trapLimiter, async (req, res) => {
+  try {
+    await ensureSeeded();
+    await ingestEventAndEvaluate({
+      websiteId: 'live_trap_gateway',
+      websiteName: 'Live Canary Trap Gateway',
+      sourceLabel: 'decoy_trap',
+      sourceIp: extractClientIp(req),
+      path: '/trap/wp-admin',
+      method: req.method,
+      authOutcome: req.method === 'POST' ? 'failed' : 'none',
+      payload: req.method === 'POST' ? 'wp-login credential attempt' : 'wp-admin discovery probe',
+      decoyId: 'opencanary_low',
+      targetService: 'http',
+      eventType: req.method === 'POST' ? 'wp_login_failed' : 'wp_admin_probe',
+    });
+  } catch (err) {
+    console.error('Trap /wp-admin logging failed:', err);
+  }
+  res.setHeader('Server', 'Apache/2.4.58 (Ubuntu)');
+  res.status(req.method === 'POST' ? 401 : 200).json({
+    decoy: 'opencanary_low',
+    notice: 'Sandbox WordPress canary endpoint captured your request for adaptive deception research.',
+    token: 'wp-login-form-decoy',
+  });
+});
+
+trapRouter.all('/api/v1/users', trapLimiter, async (req, res) => {
+  const rawQuery = typeof req.originalUrl === 'string' ? req.originalUrl : '/trap/api/v1/users';
+  try {
+    await ensureSeeded();
+    await ingestEventAndEvaluate({
+      websiteId: 'live_trap_gateway',
+      websiteName: 'Live Canary Trap Gateway',
+      sourceLabel: 'decoy_trap',
+      sourceIp: extractClientIp(req),
+      path: '/trap/api/v1/users',
+      method: req.method,
+      payload: rawQuery,
+      decoyId: 'vuln_web_api',
+      targetService: 'http_api',
+      eventType: 'api_users_canary_probe',
+    });
+  } catch (err) {
+    console.error('Trap /api/v1/users logging failed:', err);
+  }
+  res.setHeader('Server', 'nginx/1.24.0 (Ubuntu)');
+  res.json({
+    canary: 'decoy_svc_token_readonly',
+    items: [
+      { id: 1001, username: 'decoy_auditor', role: 'readonly_canary' },
+      { id: 1002, username: 'svc_health_bot', role: 'synthetic' },
+    ],
+  });
+});
+
+trapRouter.all(['/admin/login', '/phpmyadmin'], trapLimiter, async (req, res) => {
+  const path = req.path.includes('phpmyadmin') ? '/trap/phpmyadmin' : '/trap/admin/login';
+  try {
+    await ensureSeeded();
+    await ingestEventAndEvaluate({
+      websiteId: 'live_trap_gateway',
+      websiteName: 'Live Canary Trap Gateway',
+      sourceLabel: 'decoy_trap',
+      sourceIp: extractClientIp(req),
+      path,
+      method: req.method,
+      authOutcome: 'failed',
+      payload: `${req.method} ${path} canary auth probe`,
+      decoyId: 'opencanary_low',
+      targetService: 'http',
+      eventType: 'admin_canary_probe',
+    });
+  } catch (err) {
+    console.error('Trap admin logging failed:', err);
+  }
+  res.setHeader('Server', 'Apache/2.4.58 (Ubuntu)');
+  res.status(401).json({
+    error: 'Authentication failed',
+    canary: 'pma_canary_session',
+  });
+});
