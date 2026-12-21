@@ -41,6 +41,7 @@ import {
 } from '../../engine/consistencyEngine.ts';
 import {
   detectExploitIndicator,
+  detectRequestAnomalies,
   normalizePathCategory,
 } from '../../engine/eventCollector.ts';
 import {
@@ -384,6 +385,26 @@ export async function runPipelineForAllSessions(): Promise<{
   return { sessions, decisions: appended };
 }
 
+const DOS_WINDOW_MS = 60_000;
+const DOS_FLOOD_THRESHOLD = 15;
+const sourceRequestTimestamps = new Map<string, number[]>();
+
+function recordAndCountSourceRequests(sourcePseudonym: string, nowMs: number): number {
+  const cutoff = nowMs - DOS_WINDOW_MS;
+  const list = (sourceRequestTimestamps.get(sourcePseudonym) || []).filter((ts) => ts >= cutoff);
+  list.push(nowMs);
+  sourceRequestTimestamps.set(sourcePseudonym, list);
+  // Periodic light cleanup to prevent unbounded growth in long-running instances
+  if (sourceRequestTimestamps.size > 1000) {
+    for (const [key, timestamps] of sourceRequestTimestamps.entries()) {
+      const fresh = timestamps.filter((ts) => ts >= cutoff);
+      if (fresh.length === 0) sourceRequestTimestamps.delete(key);
+      else sourceRequestTimestamps.set(key, fresh);
+    }
+  }
+  return list.length;
+}
+
 export async function ingestEventAndEvaluate(params: {
   websiteId: string;
   websiteName: string;
@@ -397,6 +418,8 @@ export async function ingestEventAndEvaluate(params: {
   targetService?: string;
   decoyId?: string;
   eventType?: string;
+  originMismatch?: boolean;
+  csrfValid?: boolean;
 }): Promise<{
   event: NormalizedEvent;
   suspicious: boolean;
@@ -405,7 +428,17 @@ export async function ingestEventAndEvaluate(params: {
   selectedDecoy: string;
 }> {
   const now = new Date();
-  const exploit = detectExploitIndicator(`${params.path} ${params.payload || ''}`);
+  const sourcePseudonym = pseudonymizeIp(params.sourceIp);
+  const requestsInLastMinute = recordAndCountSourceRequests(sourcePseudonym, now.getTime());
+  const sigExploit = detectExploitIndicator(`${params.path} ${params.payload || ''}`);
+  const anomalyExploit = detectRequestAnomalies({
+    method: params.method,
+    originMismatch: params.originMismatch,
+    csrfValid: params.csrfValid,
+    requestsInLastMinute,
+    dosThresholdPerMinute: DOS_FLOOD_THRESHOLD,
+  });
+  const exploit = sigExploit.matched ? sigExploit : anomalyExploit;
   const pathCategory = normalizePathCategory(params.path);
   const authOutcome = params.authOutcome || 'none';
   const isCanaryPath =
@@ -418,7 +451,7 @@ export async function ingestEventAndEvaluate(params: {
     event_id: crypto.randomUUID(),
     event_time: now.toISOString(),
     ingestion_time: now.toISOString(),
-    source_pseudonym: pseudonymizeIp(params.sourceIp),
+    source_pseudonym: sourcePseudonym,
     decoy_id: params.decoyId || 'vuln_web_api',
     target_service: params.targetService || 'http_api',
     event_type: params.eventType || `${(params.method || 'GET').toLowerCase()}_request`,

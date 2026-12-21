@@ -12,6 +12,8 @@ const EXPLOIT_RULES: Array<{ name: string; regex: RegExp }> = [
   { name: 'path_traversal', regex: /(\.\.\/|\.\.\\|\/etc\/passwd|win\.ini|\.env\b)/i },
   { name: 'xss', regex: /(<script\b|javascript:|onerror\s*=|onload\s*=)/i },
   { name: 'cmd_injection', regex: /(;\s*(cat|id|whoami|wget|curl)\b|\|\s*(sh|bash)\b)/i },
+  { name: 'open_redirect', regex: /((?:redirect|redirect_uri|next|return|return_to|goto|url)\s*=\s*(?:https?:\/\/|\/\/|https?%3a%2f%2f))/i },
+  { name: 'api_abuse', regex: /(["']?(?:is_?admin|isadmin|role)["']?\s*[:=]\s*["']?(?:true|admin|superadmin|root)|limit\s*=\s*(?:[5-9]\d{2,}|\d{4,})|\/api\/v\d+\/(?:internal|debug|export-all|admin))/i },
 ];
 
 export function detectExploitIndicator(text: string): { matched: boolean; type: string } {
@@ -19,6 +21,25 @@ export function detectExploitIndicator(text: string): { matched: boolean; type: 
     if (rule.regex.test(text || '')) {
       return { matched: true, type: rule.name };
     }
+  }
+  return { matched: false, type: 'none' };
+}
+
+export function detectRequestAnomalies(opts: {
+  method?: string;
+  originMismatch?: boolean;
+  csrfValid?: boolean;
+  requestsInLastMinute?: number;
+  dosThresholdPerMinute?: number;
+}): { matched: boolean; type: string } {
+  const method = (opts.method || 'GET').toUpperCase();
+  const isStateChanging = method === 'POST' || method === 'PUT' || method === 'PATCH' || method === 'DELETE';
+  if (isStateChanging && (opts.originMismatch === true || opts.csrfValid === false)) {
+    return { matched: true, type: 'csrf_probe' };
+  }
+  const threshold = opts.dosThresholdPerMinute ?? 15;
+  if ((opts.requestsInLastMinute ?? 0) >= threshold) {
+    return { matched: true, type: 'dos_http_flood' };
   }
   return { matched: false, type: 'none' };
 }

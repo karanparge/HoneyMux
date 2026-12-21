@@ -89,6 +89,8 @@ const ingestSiteSchema = z.object({
   auth_outcome: z.enum(['none', 'failed', 'success']).optional(),
   command_family: z.string().max(60).optional(),
   event_type: z.string().max(100).optional(),
+  origin_mismatch: z.boolean().optional(),
+  csrf_valid: z.boolean().optional(),
 });
 
 const csvTrainSchema = z.object({
@@ -194,6 +196,8 @@ apiRouter.post('/ingest/site', ingestLimiter, async (req, res) => {
       authOutcome: parsed.data.auth_outcome,
       commandFamily: parsed.data.command_family,
       eventType: parsed.data.event_type,
+      originMismatch: parsed.data.origin_mismatch,
+      csrfValid: parsed.data.csrf_valid,
       decoyId: ((matchedSite.assignedDecoys as string[])[0]) || 'vuln_web_api',
     });
 
@@ -201,6 +205,7 @@ apiRouter.post('/ingest/site', ingestLimiter, async (req, res) => {
       status: 'ingested',
       event_id: result.event.event_id,
       suspicious: result.suspicious,
+      attack_type: result.event.features.exploit_type || 'none',
       selected_decoy: result.selectedDecoy,
       alert_created: Boolean(result.alertCreated),
     });

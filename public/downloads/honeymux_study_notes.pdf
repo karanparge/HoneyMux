@@ -1,0 +1,1997 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R ] /Count 4 >>
+endobj
+5 0 obj
+<< /Length 9824 >>
+stream
+q
+0.60 w
+0.040 0.080 0.140 rg
+0.00 737.89 595.28 104.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 737.89 595.28 3.00 re
+f
+Q
+q
+0.400 0.870 0.800 rg
+BT /F2 7.20 Tf 1 0 0 1 40.00 816.89 Tm (CYBER DECEPTION PLATFORM  |  VIVA & EXAMINER STUDY NOTES) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 24.00 Tf 1 0 0 1 40.00 788.89 Tm (HoneyMux) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 9.80 Tf 1 0 0 1 40.00 769.89 Tm (Context-Aware Adaptive Cyber Deception & Self-Auditing Honeypot Management) Tj ET
+Q
+q
+0.580 0.680 0.780 rg
+BT /F1 7.80 Tf 1 0 0 1 40.00 752.89 Tm (Basics-First Reference: Architecture, 11 Detected Attacks, Tech Stack, ML Models, Formula & Security) Tj ET
+Q
+q
+0.70 w
+0.930 0.980 0.970 rg
+0.580 0.840 0.800 RG
+40.00 667.99 515.28 55.90 re
+B
+Q
+q
+0.60 w
+0.030 0.420 0.400 rg
+40.00 667.99 2.80 55.90 re
+f
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 8.00 Tf 1 0 0 1 49.00 709.89 Tm (Quick 2-Line Summary \(Start Your Viva With This\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.70 Tf 1 0 0 1 49.00 698.39 Tm (HoneyMux is a self-auditing, adaptive cyber deception web platform. Instead of pointing every attacker at one fixed honeypot, it profiles) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.70 Tf 1 0 0 1 49.00 688.09 Tm (attacker behavior using machine learning, checks live network context, selects the best matching safe decoy using an explainable scoring) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.70 Tf 1 0 0 1 49.00 677.79 Tm (formula, and records every decision in a tamper-evident SHA-256 hash-chained PostgreSQL ledger.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 643.99 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 47.27 647.69 Tm (1) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 647.29 Tm (What Problem Does HoneyMux Solve?) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 640.99 m 555.28 640.99 l S Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.80 Tf 1 0 0 1 42.00 626.19 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.80 Tf 1 0 0 1 50.00 626.19 Tm (Traditional static honeypots fail: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 178.93 626.19 Tm (They deploy one fixed trap regardless of whether the attacker is port-scanning, guessing passwords,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 50.00 615.69 Tm (exploiting an API, or running post-compromise commands.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.80 Tf 1 0 0 1 42.00 603.19 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.80 Tf 1 0 0 1 50.00 603.19 Tm (No explanation or audit trail: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 163.20 603.19 Tm (Basic tools redirect traffic without recording why a decoy was picked, which alternatives were rejected, or) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 50.00 592.69 Tm (whether past logs were tampered with.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.80 Tf 1 0 0 1 42.00 580.19 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.80 Tf 1 0 0 1 50.00 580.19 Tm (No decoy drift checking: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 147.01 580.19 Tm (If service banners, OS fingerprints, or canary markers fall out of sync, attackers quickly realize they are inside a) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 50.00 569.69 Tm (fake system.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.80 Tf 1 0 0 1 42.00 557.19 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.80 Tf 1 0 0 1 50.00 557.19 Tm (HoneyMux approach: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 133.94 557.19 Tm (Combines attacker behavior profiling, environment context awareness, automated decoy consistency auditing, strict) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.80 Tf 1 0 0 1 50.00 546.69 Tm (RBAC security, and reproducible ML evaluation in one SOC dashboard.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 523.99 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 527.69 Tm (2) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 527.29 Tm (End-to-End Pipeline \(6 Simple Steps\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 520.99 m 555.28 520.99 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 497.59 515.28 16.40 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 45.00 502.49 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 147.00 502.49 Tm (Module) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 275.00 502.49 Tm (What Happens) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 452.59 515.28 45.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 486.79 Tm (1. Event Collection) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 486.79 Tm (traps.ts / api.ts) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 486.79 Tm (Receives events from connected websites \(POST /api/ingest/site with) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 477.29 Tm (X-Aegis-Key, plus optional origin_mismatch / csrf_valid flags\) or live canary) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 467.79 Tm (URLs \(/trap/.env, /trap/wp-admin, /trap/api/v1/users, /trap/admin/login,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 458.29 Tm (/trap/phpmyadmin\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 407.59 515.28 45.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 441.79 Tm (2. Privacy & Detection) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 441.79 Tm (crypto.ts / eventCollector.ts) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 441.79 Tm (Converts raw IPs into HMAC-SHA256 pseudonyms \(src_9a3f1c...\). Checks 11) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 432.29 Tm (core attack types \(Port Scanning, Brute Force, SQLi, XSS, Path Traversal, Cmd) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 422.79 Tm (Injection, DoS/HTTP Flood, CSRF, SSRF, API Abuse, Open Redirect\) plus) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 413.29 Tm (bonus NoSQLi & XXE.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 372.09 515.28 35.50 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 396.79 Tm (3. Session & Features) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 396.79 Tm (sessionManager.ts /) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 387.29 Tm (featureExtractor.ts) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 396.79 Tm (Groups events from the same source into sessions \(15-min inactivity timeout\) and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 387.29 Tm (computes 12 numeric behavior features \(event rate, auth failure ratio, exploits,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 377.79 Tm (depth score, etc.\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 346.09 515.28 26.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 361.29 Tm (4. Behavior Profiling) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 361.29 Tm (behaviourProfiler.ts / mlModel.ts) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 361.29 Tm (Classifies each session into: reconnaissance, credential_probing, exploitation,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 351.79 Tm (post_compromise, benign, or unknown \(when confidence is low or anomalous\).) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 310.59 515.28 35.50 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 335.29 Tm (5. Decoy Selection) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 335.29 Tm (selectionPolicy.ts /) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 325.79 Tm (contextRegistry.ts) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 335.29 Tm (Combines behavior profile with live context \(zone, criticality, alert severity,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 325.79 Tm (CPU/RAM, containment\) using S\(h | b, c\) and picks the best healthy, allowlisted) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 316.29 Tm (decoy.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 275.09 515.28 35.50 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 299.79 Tm (6. Hash-Chained Audit) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 147.00 299.79 Tm (auditService.ts / PostgreSQL) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 299.79 Tm (Saves chosen decoy, rejected candidates, reason codes, context snapshot, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 290.29 Tm (weights into a SHA-256 hash-chained PostgreSQL ledger \(prev_hash +) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 275.00 280.79 Tm (record_hash\).) Tj ET
+Q
+q
+0.70 w
+0.930 0.980 0.970 rg
+0.580 0.840 0.800 RG
+40.00 213.19 515.28 55.90 re
+B
+Q
+q
+0.60 w
+0.030 0.420 0.400 rg
+40.00 213.19 2.80 55.90 re
+f
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 8.00 Tf 1 0 0 1 49.00 255.09 Tm (Quick Analogy for Examiners) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.70 Tf 1 0 0 1 49.00 243.59 Tm (Think of HoneyMux like a smart security guard at a building with 4 fake rooms. First the guard watches how a visitor behaves \(scanning) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.70 Tf 1 0 0 1 49.00 233.29 Tm (doors, trying passwords, picking locks\). Then the guard checks how sensitive the building is right now, sends the visitor into the most) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.70 Tf 1 0 0 1 49.00 222.99 Tm (believable safe fake room, and writes down the exact reason in a locked, tamper-proof logbook.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 40.00 26 m 555.28 26 l S Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 40.00 15 Tm (HoneyMux Study Notes - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 520.56 15 Tm (Page 1 of 4) Tj ET Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 13196 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 815.89 595.28 26.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 815.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 40.00 825.39 Tm (HoneyMux - Complete Architecture & Viva Study Notes) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.20 Tf 1 0 0 1 456.86 825.39 Tm (M.Tech Dissertation Reference) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 781.89 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 785.59 Tm (3) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 785.19 Tm (Technology Stack \(Software, Frameworks & Libraries\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 778.89 m 555.28 778.89 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 756.19 515.28 15.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 760.79 Tm (Layer) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 133.00 760.79 Tm (Technologies Used) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 285.00 760.79 Tm (Role in HoneyMux) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 731.39 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 745.79 Tm (Frontend UI) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 745.79 Tm (React 19, TypeScript, Vite, Tailwind CSS) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 736.59 Tm (v4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 745.79 Tm (Fast single-page dark SOC Command Center with modular view components.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 706.59 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 720.99 Tm (Charts & Icons) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 720.99 Tm (Recharts, Lucide React) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 720.99 Tm (Interactive traffic timelines, confusion matrices, feature importance, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 711.79 Tm (baseline/ablation bar charts.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 681.79 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 696.19 Tm (Backend API) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 696.19 Tm (Node.js, Express, TypeScript \(tsx\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 696.19 Tm (Modular REST API \(server.ts, /api/*, /trap/*\), security headers, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 686.99 Tm (sliding-window rate limiting.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 656.99 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 671.39 Tm (Validation & Export) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 671.39 Tm (Zod, JSZip) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 671.39 Tm (Strict schema validation on incoming JSON payloads and downloadable ZIP) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 662.19 Tm (exports for offline Python Lab.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 613.79 515.28 43.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 646.59 Tm (Database & ORM) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 646.59 Tm (PostgreSQL \(Cloud SQL\), Drizzle ORM) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 646.59 Tm (Transactional relational storage across 13 tables: users, allowed_operators,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 637.39 Tm (websites, events, selection_decisions, security_alerts, decoy_interactions,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 628.19 Tm (ml_models, policy_configs, context_history, consistency_checks,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 618.99 Tm (self_audit_runs, evaluation_runs.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 579.79 515.28 34.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 603.39 Tm (Auth & RBAC) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 603.39 Tm (Firebase Auth \(Google OIDC\) + Firebase) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 594.19 Tm (Admin SDK) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 603.39 Tm (Cryptographic identity verification backed by a default-deny email allowlist) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 594.19 Tm (\(locked to pargekaran22@gmail.com as admin\) with admin / analyst / viewer) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 584.99 Tm (roles.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 554.99 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 569.39 Tm (Offline Companion) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 133.00 569.39 Tm (Python 3, Docker Compose \(python_lab/\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 569.39 Tm (Independent Python implementations of all 8 core modules plus vuln_api decoy) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 285.00 560.19 Tm (Dockerfile for offline academic reproducibility.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 530.99 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 534.69 Tm (4) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 534.29 Tm (The 4 Honeypots / Decoys Managed) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 527.99 m 555.28 527.99 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 505.29 515.28 15.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 509.89 Tm (Decoy ID) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 141.00 509.89 Tm (Interaction Tier) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 215.00 509.89 Tm (Best Suited For) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 427.00 509.89 Tm (Safety Guardrail) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 480.49 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 494.89 Tm (opencanary_low) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 141.00 494.89 Tm (Low) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 494.89 Tm (Port scanning \(reconnaissance\), HTTP flood/scan bursts,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 485.69 Tm (benign & unknown) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 427.00 494.89 Tm (Low cost, default safe fallback) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 455.69 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 470.09 Tm (cowrie_ssh) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 141.00 470.09 Tm (Medium) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 470.09 Tm (Brute force \(credential probing\) & post-compromise shell) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 460.89 Tm (commands) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 427.00 470.09 Tm (Sandboxed SSH/Telnet emulation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 430.89 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 445.29 Tm (vuln_web_api) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 141.00 445.29 Tm (Medium) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 445.29 Tm (Web/API attacks: SQLi, XSS, Path Traversal, Cmd) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 436.09 Tm (Injection, SSRF, Open Redirect, CSRF, API Abuse) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 427.00 445.29 Tm (Isolated decoy API + honey tokens) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 406.09 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 420.49 Tm (isolated_kvm_vm) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 141.00 420.49 Tm (High) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 215.00 420.49 Tm (Deep post-compromise attacker exploration) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 427.00 420.49 Tm (Blocked unless explicitly approved) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 427.00 411.29 Tm (\(Scope Gate 5.6\)) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 382.09 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 385.79 Tm (5) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 385.39 Tm (Machine Learning Models & Profiling) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 379.09 m 555.28 379.09 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 40.00 364.49 Tm (HoneyMux supports 3 switchable classifiers plus an unsupervised anomaly detector, all operating on the same 12 engineered session features.) Tj ET
+Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 343.59 515.28 15.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 348.19 Tm (Model / Mode) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 161.00 348.19 Tm (Type) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 259.00 348.19 Tm (How It Works & Why We Use It) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 318.79 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 333.19 Tm (rule_engine_v1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 161.00 333.19 Tm (Interpretable Rules) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 333.19 Tm (Transparent if/else threshold rules. Serves as a deterministic baseline and safe fallback) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 323.99 Tm (when ML confidence is unavailable.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 293.99 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 308.39 Tm (logreg_ml_v1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 161.00 308.39 Tm (Supervised Linear ML) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 308.39 Tm (Multinomial Logistic Regression outputting calibrated probabilities over the 5 active) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 299.19 Tm (stages. Fast, lightweight, interpretable ML baseline.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 269.19 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 283.59 Tm (gbdt_lightgbm_v1 \(Default\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 161.00 283.59 Tm (Supervised Tree) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 161.00 274.39 Tm (Ensemble) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 283.59 Tm (Gradient Boosted Decision Trees where each tree corrects errors of prior trees.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 274.39 Tm (Captures non-linear interactions and exposes feature importances.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 244.39 515.28 24.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 258.79 Tm (K-Means Detector) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 161.00 258.79 Tm (Unsupervised Anomaly) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 258.79 Tm (Measures distance from known training clusters. Flags unusual/novel sessions as) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 259.00 249.59 Tm (unknown instead of forcing a wrong attack label.) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.80 Tf 1 0 0 1 40.00 230.89 Tm (The 12 Behavioral Session Features) Tj ET
+Q
+q
+0.370 0.420 0.490 rg
+BT /F3 6.70 Tf 1 0 0 1 40.00 221.69 Tm (event_count, unique_services, connection_rate_per_min, window_events_per_min, auth_attempts, auth_failure_ratio,) Tj ET
+Q
+q
+0.370 0.420 0.490 rg
+BT /F3 6.70 Tf 1 0 0 1 40.00 212.89 Tm (request_path_diversity, exploit_pattern_count, command_family_count, session_duration_sec, stage_transitions,) Tj ET
+Q
+q
+0.370 0.420 0.490 rg
+BT /F3 6.70 Tf 1 0 0 1 40.00 204.09 Tm (session_depth_score) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 191.59 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 191.59 Tm (Real & synthetic training: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 147.27 191.59 Tm (Supports both the reproducible benchmark generator \(aligned to CIC-IDS2018, UNSW-NB15, and HoneyNet/CTU-13) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 50.00 181.99 Tm (distributions\) AND real CSV dataset upload directly inside ML Behaviour Lab.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 170.89 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 170.89 Tm (Leakage-free evaluation: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 144.65 170.89 Tm (Training, validation, and test splits are separated by disjoint family_id groups \(zero overlap\) so accuracy scores are) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 50.00 161.29 Tm (honest and free from data leakage.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 40.00 26 m 555.28 26 l S Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 40.00 15 Tm (HoneyMux Study Notes - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 519.21 15 Tm (Page 2 of 4) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 11428 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 815.89 595.28 26.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 815.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 40.00 825.39 Tm (HoneyMux - Complete Architecture & Viva Study Notes) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.20 Tf 1 0 0 1 456.86 825.39 Tm (M.Tech Dissertation Reference) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 781.89 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 785.59 Tm (6) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 785.19 Tm (Honeypot Selection Formula S\(h | b, c\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 778.89 m 555.28 778.89 l S Q
+q
+0.70 w
+0.960 0.970 0.985 rg
+0.830 0.860 0.900 RG
+40.00 724.89 515.28 47.00 re
+B
+Q
+q
+0.60 w
+0.040 0.080 0.140 rg
+40.00 724.89 2.80 47.00 re
+f
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 8.00 Tf 1 0 0 1 49.00 757.89 Tm (Weighted Multi-Factor Ranking Function) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F3 7.90 Tf 1 0 0 1 49.00 746.39 Tm (S\(h | b, c\) = w1 * B\(h, b\) + w2 * C\(h, c\) + w3 * T\(h\) - w4 * K\(h\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F3 7.90 Tf 1 0 0 1 49.00 735.39 Tm (Default normalized weights:  w1 = 0.40   w2 = 0.30   w3 = 0.20   w4 = 0.10) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 711.49 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 711.49 Tm (h \(candidate decoy\): ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 126.60 711.49 Tm (Each eligible honeypot from the approved catalogue \(must be allowlisted and pass health check\).) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 700.59 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 700.59 Tm (B\(h, b\) - Behaviour Fit: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 138.32 700.59 Tm (How well decoy h matches predicted attacker stage b \(from BEHAVIOUR_FIT_MATRIX, e.g. vuln_web_api = 0.95 for) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 50.00 690.99 Tm (exploitation; cowrie_ssh = 0.95 for credential_probing\).) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 680.09 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 680.09 Tm (C\(h, c\) - Context Relevance: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 157.73 680.09 Tm (Scores zone match \(0.35\), targeted service match \(0.32\), asset criticality & alert severity alignment \(0.25\), and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 50.00 670.49 Tm (time-window/exposed-service fit \(0.08\).) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 659.59 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 659.59 Tm (T\(h\) - Telemetry Value: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 138.92 659.59 Tm (Expected depth and usefulness of intelligence gathered by engaging the attacker on decoy h.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.40 Tf 1 0 0 1 42.00 648.69 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.40 Tf 1 0 0 1 50.00 648.69 Tm (K\(h\) - Cost / Risk Penalty: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.40 Tf 1 0 0 1 151.15 648.69 Tm (Subtracts score for high resource load or containment risk so low-value probes do not waste expensive decoys.) Tj ET
+Q
+q
+0.70 w
+1.000 0.970 0.900 rg
+0.880 0.720 0.340 RG
+40.00 599.99 515.28 44.00 re
+B
+Q
+q
+0.60 w
+0.480 0.300 0.040 rg
+40.00 599.99 2.80 44.00 re
+f
+Q
+q
+0.480 0.300 0.040 rg
+BT /F2 8.00 Tf 1 0 0 1 49.00 629.99 Tm (Examiner Tip \(Important Distinction\)) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 49.00 618.49 Tm (S\(h | b, c\) is a ranking score, NOT a probability. High-interaction decoys are filtered out automatically whenever Scope Gate 5.6 approval or) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 49.00 608.99 Tm (containment rules are not satisfied.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 575.99 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 579.69 Tm (7) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 579.29 Tm (All 11 Attacks Detected by HoneyMux) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 572.99 m 555.28 572.99 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 551.09 515.28 14.90 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 555.29 Tm (Attack Type) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 181.00 555.29 Tm (Detection Method / Trigger Examples) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 536.49 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 541.09 Tm (1. Port Scanning) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 541.09 Tm (OpenCanary port_probe logs across FTP/SSH/HTTP/ports -> reconnaissance stage) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 521.89 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 526.49 Tm (2. Brute Force) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 526.49 Tm (Repeated failed auth_outcome=failed logins \(web/admin/Cowrie SSH\) -> credential_probing) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 507.29 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 511.89 Tm (3. SQL Injection \(sqli\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 511.89 Tm (UNION SELECT, OR '1'='1', DROP TABLE, trailing SQL comments \(--\)) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 492.69 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 497.29 Tm (4. XSS \(xss\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 497.29 Tm (<script>, javascript:, onerror=, onload= payload patterns) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 478.09 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 482.69 Tm (5. Path Traversal) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 482.69 Tm (../, ..\\, /etc/passwd, win.ini, .env secret probing) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 463.49 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 468.09 Tm (6. Command Injection) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 468.09 Tm (; cat , ; id , ; whoami , ; wget , ; curl , | sh, | bash) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 448.89 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 453.49 Tm (7. DoS / HTTP Flood) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 453.49 Tm (App-layer sliding 60s burst detector \(>=15 req/min per pseudonym -> dos_http_flood\) + 429 rate limit) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 434.29 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 438.89 Tm (8. CSRF \(csrf_probe\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 438.89 Tm (origin_mismatch=true or csrf_valid=false on POST/PUT/PATCH/DELETE requests) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 419.69 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 424.29 Tm (9. SSRF \(ssrf\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 424.29 Tm (localhost, 127.0.0.1, 169.254.169.254 \(metadata\), file://, gopher://) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 405.09 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 409.69 Tm (10. API Abuse \(api_abuse\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 409.69 Tm (Role/isAdmin mass-assignment tampering, huge limit= scraping, /internal|/debug|/export-all|/admin) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 390.49 515.28 14.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 395.09 Tm (11. Open Redirect) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 181.00 395.09 Tm (next=, redirect=, return=, goto=, url= pointing to external http\(s\):// or // URLs) Tj ET
+Q
+q
+0.370 0.420 0.490 rg
+BT /F1 7.10 Tf 1 0 0 1 40.00 377.39 Tm (Bonus signatures also active: NoSQL Injection \($ne, $gt, $where, $regex\) and XXE \(<!DOCTYPE, <!ENTITY, file://\). Post-compromise shell commands) Tj ET
+Q
+q
+0.370 0.420 0.490 rg
+BT /F1 7.10 Tf 1 0 0 1 40.00 368.19 Tm (grouped into host_discovery, priv_esc_or_download, and credential_or_file_enum.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 345.09 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 348.79 Tm (8) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 348.39 Tm (Decoy Consistency & Self-Auditing Engine) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 342.09 m 555.28 342.09 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 319.99 515.28 15.10 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 324.29 Tm (Check Control) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 197.00 324.29 Tm (What It Verifies) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 296.19 515.28 23.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 309.89 Tm (HTTP / SSH Banner Coherence) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 309.89 Tm (Detects header or banner drift against expected OS/service baselines \(Apache/2.4.58, OpenSSH_8.9p1,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 300.89 Tm (nginx/1.24.0\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 281.39 515.28 14.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 286.09 Tm (OS Fingerprint Consistency) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 286.09 Tm (Confirms decoy OS and service versions do not contradict each other across endpoints.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 257.59 515.28 23.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 271.29 Tm (Canary Token Integrity) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 271.29 Tm (Verifies synthetic honey markers remain intact \(AKIA_CANARY_LAB_0042, wp-login-form-decoy,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 262.29 Tm (decoy_svc_token_readonly, pma_canary_session\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 242.79 515.28 14.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 247.49 Tm (Egress Isolation) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 247.49 Tm (Confirms strict egress-deny policy so compromised decoys cannot pivot to attack external systems.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 227.99 515.28 14.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 232.69 Tm (Context Freshness) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 232.69 Tm (Flags stale or missing environment context snapshots before adaptive decisions use them.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 213.19 515.28 14.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.20 Tf 1 0 0 1 45.00 217.89 Tm (Rollback Readiness) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.20 Tf 1 0 0 1 197.00 217.89 Tm (Verifies snapshot/recovery controls and safe fallback behavior are active.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 40.00 26 m 555.28 26 l S Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 40.00 15 Tm (HoneyMux Study Notes - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 519.21 15 Tm (Page 3 of 4) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 11888 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 815.89 595.28 26.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 815.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 40.00 825.39 Tm (HoneyMux - Complete Architecture & Viva Study Notes) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.20 Tf 1 0 0 1 456.86 825.39 Tm (M.Tech Dissertation Reference) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 781.89 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 46.38 785.59 Tm (9) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 785.19 Tm (Evaluation Suite: Baselines & Ablation Study) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 778.89 m 555.28 778.89 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 755.69 515.28 16.20 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 45.00 760.49 Tm (Policy Key) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 181.00 760.49 Tm (Label) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 299.00 760.49 Tm (Purpose) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 739.49 515.28 16.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 744.99 Tm (B1_Static) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 181.00 744.99 Tm (Static Assignment) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 299.00 744.99 Tm (Always assigns one fixed honeypot regardless of traffic.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 723.29 515.28 16.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 728.79 Tm (B2_Simple_Rules) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 181.00 728.79 Tm (Simple Service Rules) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 299.00 728.79 Tm (Selects decoys using only basic service-name matching rules.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 707.09 515.28 16.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 712.59 Tm (B3_Behaviour_Only) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 181.00 712.59 Tm (Behaviour-Only \(w2 = 0\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 299.00 712.59 Tm (Ablation study: keeps attacker profiling, removes environment context.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 690.89 515.28 16.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 696.39 Tm (B4_Context_Only) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 181.00 696.39 Tm (Context-Only \(w1 = 0\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 299.00 696.39 Tm (Ablation study: keeps environment context, removes attacker profiling.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 665.29 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 680.19 Tm (P_Proposed_Context_Aware) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 181.00 680.19 Tm (Proposed Context-Aware) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 299.00 680.19 Tm (Full HoneyMux policy combining behavior profile, context, telemetry, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 299.00 670.79 Tm (cost/risk penalty.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 641.29 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 44.65 644.99 Tm (10) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 644.59 Tm (Security, Privacy & Operational Controls) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 638.29 m 555.28 638.29 l S Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 623.69 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 623.69 Tm (Default-Deny Access Allowlist: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 173.12 623.69 Tm (Only verified operator emails listed in allowed_operators \(currently pargekaran22@gmail.com as admin\) can) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 613.59 Tm (enter HoneyMux. Unlisted accounts receive HTTP 403 and see zero SOC data.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 601.49 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 601.49 Tm (Role-Based Access Control \(RBAC\): ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 194.52 601.49 Tm (admin \(keys, allowlist, reset\), analyst \(run pipeline, ML training, checks, evaluations\), viewer \(read-only) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 591.39 Tm (access for examiners/guides\).) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 579.29 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 579.29 Tm (CSPRNG Hashed Webhook Keys: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 181.17 579.29 Tm (Keys are generated with crypto.randomBytes\(24\), revealed once on creation/rotation, stored only as) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 569.19 Tm (SHA-256 hashes, and verified with timingSafeEqual.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 557.09 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 557.09 Tm (HMAC-SHA256 IP Pseudonymization: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 199.80 557.09 Tm (Protects visitor privacy without storing raw IPs. Set a persistent LAB_PSEUDONYM_SALT env var) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 546.99 Tm (in deployment so pseudonyms stay stable across restarts.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 534.89 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 534.89 Tm (Tamper-Evident Audit Chain: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 163.67 534.89 Tm (Each decision stores prev_hash and record_hash \(SHA-256\). Includes a one-click Verify Chain check and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 524.79 Tm (Tamper Self-Test in the UI.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 512.69 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 512.69 Tm (Rate Limiting & Input Hardening: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 177.53 512.69 Tm (Sliding-window rate limits \(429 Too Many Requests\) on trap and ingest routes, Zod payload validation, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 502.59 Tm (strict security headers.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 490.49 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 490.49 Tm (Standalone Target Website Separation: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 201.01 490.49 Tm (External websites \(like NovaCampus Portal\) stay completely separate and opt in using their secret) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 480.39 Tm (X-Aegis-Key header. HoneyMux cannot monitor arbitrary third-party sites like google.com.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 456.39 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 45.54 460.09 Tm (11) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 459.69 Tm (Key Viva Questions & Crisp Answers) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 453.39 m 555.28 453.39 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+40.00 430.19 515.28 16.20 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 45.00 434.99 Tm (Likely Examiner Question) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.40 Tf 1 0 0 1 221.00 434.99 Tm (Short Answer) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 404.59 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 419.49 Tm (Why not use one static honeypot?) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 419.49 Tm (Static traps only catch one attack style and miss context; HoneyMux adapts the decoy to attacker) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 410.09 Tm (stage, criticality, zone, and safety policy.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 378.99 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 393.89 Tm (Why GBDT instead of only rules?) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 393.89 Tm (Rules cannot capture subtle combinations across 12 numeric features. We keep rules as a baseline) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 384.49 Tm (and fallback while GBDT handles non-linear patterns.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 353.39 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 368.29 Tm (How do you prevent ML data leakage?) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 368.29 Tm (We split train, validation, and test sets by disjoint family_id groups so scenarios from the same) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 358.89 Tm (attack family never appear in both train and test.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 327.79 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 342.69 Tm (How do you prove logs were not edited?) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 342.69 Tm (Every decision links to the previous record via SHA-256 \(prev_hash -> record_hash\). Changing) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 333.29 Tm (even one field breaks chain verification immediately.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+40.00 302.19 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 317.09 Tm (Can HoneyMux stop massive DDoS floods?) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 317.09 Tm (True network-layer DDoS needs upstream CDN/firewall filtering; HoneyMux detects) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 307.69 Tm (application-layer HTTP flood bursts \(>=15 req/min\) and applies rate limits.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+40.00 276.59 515.28 25.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 291.49 Tm (Can HoneyMux monitor google.com by) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 45.00 282.09 Tm (URL?) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 291.49 Tm (No. No deception tool can read server traffic it does not own. Websites must opt in using their) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 221.00 282.09 Tm (authorized one-time X-Aegis-Key integration.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+40.00 252.59 18.00 14.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 8.20 Tf 1 0 0 1 44.65 256.29 Tm (12) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 11.00 Tf 1 0 0 1 65.00 255.89 Tm (Offline Python Lab Companion \(python_lab/\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.90 w 40.00 249.59 m 555.28 249.59 l S Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 234.99 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 234.99 Tm (Core Python modules \(8 files\): ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 168.00 234.99 Tm (event_collector.py, feature_extractor.py, behaviour_profiler.py, context_registry.py, selection_policy.py,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 224.89 Tm (audit_logger.py, train_model.py, evaluate.py.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 42.00 212.79 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.60 Tf 1 0 0 1 50.00 212.79 Tm (Containerized decoy lab: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 147.12 212.79 Tm (Includes docker-compose.yml and decoys/vuln_api/ \(Dockerfile + app.py\). Downloadable anytime from Evaluation &) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.60 Tf 1 0 0 1 50.00 202.69 Tm (Audit -> Download Python Lab ZIP.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 40.00 26 m 555.28 26 l S Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 40.00 15 Tm (HoneyMux Study Notes - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 7.1 Tf 1 0 0 1 519.21 15 Tm (Page 4 of 4) Tj ET Q
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000388 00000 n 
+0000010264 00000 n 
+0000010416 00000 n 
+0000023665 00000 n 
+0000023817 00000 n 
+0000035298 00000 n 
+0000035451 00000 n 
+0000047393 00000 n 
+0000047547 00000 n 
+trailer
+<< /Size 14 /Root 13 0 R >>
+startxref
+47597
+%%EOF
