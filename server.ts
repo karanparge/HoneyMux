@@ -39,8 +39,12 @@ async function startServer() {
     });
   }
 
-  app.listen(port, '0.0.0.0', () => {
+  const server = app.listen(port, '0.0.0.0', () => {
     console.log(`HoneyMux server listening on http://0.0.0.0:${port}`);
+  });
+  server.on('error', (err) => {
+    console.error('HTTP server error:', err);
+    process.exit(1);
   });
 }
 

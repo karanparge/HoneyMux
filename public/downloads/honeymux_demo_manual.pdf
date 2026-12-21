@@ -1,0 +1,3351 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R ] /Count 6 >>
+endobj
+5 0 obj
+<< /Length 12381 >>
+stream
+q
+0.60 w
+0.040 0.080 0.140 rg
+0.00 739.89 595.28 102.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 739.89 595.28 3.00 re
+f
+Q
+q
+0.400 0.870 0.800 rg
+BT /F2 7.20 Tf 1 0 0 1 38.00 817.89 Tm (HONEYMUX  |  PRACTICAL RUNBOOK & VIVA DEMO SCRIPT) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 21.50 Tf 1 0 0 1 38.00 789.89 Tm (Demo Manual & Local Setup Guide) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 9.40 Tf 1 0 0 1 38.00 771.89 Tm (From Running HoneyMux on Your Own Laptop to Demonstrating Every Single UI Window) Tj ET
+Q
+q
+0.580 0.680 0.780 rg
+BT /F1 7.70 Tf 1 0 0 1 38.00 754.89 Tm (Part A: Local Installation & Troubleshooting   |   Part B: Click-by-Click Walkthrough \(All 6 Windows\)) Tj ET
+Q
+q
+0.65 w
+0.930 0.980 0.970 rg
+0.580 0.840 0.800 RG
+38.00 675.59 519.28 51.30 re
+B
+Q
+q
+0.60 w
+0.030 0.420 0.400 rg
+38.00 675.59 2.60 51.30 re
+f
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 46.50 714.39 Tm (How to Use This Manual \(Your Complete Viva Practice Kit\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 703.89 Tm (Part A \(Pages 1-2\) walks you through installing and running HoneyMux on your own laptop \(http://localhost:3000\) with PostgreSQL and Firebase) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 694.29 Tm (Auth. Part B \(Pages 3-6\) is a click-by-click live demo script covering every single button across all 6 windows in about 8-10 minutes. Practice it once) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 684.69 Tm (on your laptop, then you can also record a 3-minute backup video with Win + G or OBS Studio.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 656.09 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 44.57 659.49 Tm (0) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 658.99 Tm (Full Demo Timeline at a Glance \(8-10 Minutes\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 653.09 m 557.28 653.09 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 633.79 519.28 14.30 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 637.89 Tm (Order) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 80.50 637.89 Tm (Screen / Window) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 198.50 637.89 Tm (Time) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 240.50 637.89 Tm (Main Story You Show the Examiner) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 619.09 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 623.99 Tm (0) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 623.99 Tm (Sign-In & Sidebar) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 623.99 Tm (0:45) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 623.99 Tm (Default-deny operator lock \(Verify Operator Identity\) & 6-tab SOC layout.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 604.39 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 609.29 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 609.29 Tm (Command Center) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 609.29 Tm (2:00) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 609.29 Tm (4 KPI cards, live topology map, canary trap hit \(/trap/.env\), Multi-Stage simulation.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 589.69 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 594.59 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 594.59 Tm (Consistency & Health) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 594.59 Tm (1:30) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 594.59 Tm (6 automated checks, Simulate Banner Drift, live HTTP health probe, recovery.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 574.99 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 579.89 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 579.89 Tm (Policy & Context) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 579.89 Tm (1:30) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 579.89 Tm (Drag S\(h|b,c\) weights, toggle Scope Gate 5.6, watch decoy choice change live.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 560.29 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 565.19 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 565.19 Tm (ML Behaviour Lab) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 565.19 Tm (1:30) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 565.19 Tm (Compare GBDT vs LogReg vs Rules, confusion matrix, zero-leakage CSV training.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 545.59 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 550.49 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 550.49 Tm (Evaluation & Audit) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 550.49 Tm (1:30) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 550.49 Tm (B1-B4 vs Proposed chart, SHA-256 Verify Chain, Tamper Self-Test, Python Lab ZIP.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 530.89 519.28 14.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 535.79 Tm (6) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 80.50 535.79 Tm (Websites & RBAC) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 198.50 535.79 Tm (1:15) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 240.50 535.79 Tm (Add a website \(10-slot limit\), one-time X-Aegis-Key, default-deny allowlist.) Tj ET
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 500.39 519.28 26.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 500.39 4.00 26.00 re
+f
+Q
+q
+0.400 0.870 0.800 rg
+BT /F2 9.00 Tf 1 0 0 1 49.00 513.89 Tm (PART A  -  LOCAL SETUP GUIDE) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.20 Tf 1 0 0 1 49.00 504.89 Tm (Step-by-step instructions to download, configure, and run HoneyMux locally on Windows, macOS, or Linux) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 479.89 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 42.28 483.29 Tm (A1) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 482.79 Tm (Install Required Software \(One-Time Setup\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 476.89 m 557.28 476.89 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 457.79 519.28 14.10 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 461.79 Tm (Tool) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 144.50 461.79 Tm (Version) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 218.50 461.79 Tm (Why You Need It / Download Link) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 443.39 519.28 14.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 448.09 Tm (Node.js \(LTS\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 144.50 448.09 Tm (v20 or v22+) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 218.50 448.09 Tm (Runs the React frontend and Express TypeScript backend \(nodejs.org\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 428.99 519.28 14.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 433.69 Tm (PostgreSQL) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 144.50 433.69 Tm (v15 or v16+) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 218.50 433.69 Tm (Stores all 13 HoneyMux tables locally \(postgresql.org/download\).) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 414.59 519.28 14.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 419.29 Tm (Git) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 144.50 419.29 Tm (Latest) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 218.50 419.29 Tm (Downloads/clones your HoneyMux repo from GitHub \(git-scm.com\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 400.19 519.28 14.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 404.89 Tm (Python 3 \(Optional\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 144.50 404.89 Tm (v3.10+) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 218.50 404.89 Tm (Only needed if you run the offline python_lab/ academic companion.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 385.79 519.28 14.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 390.49 Tm (Docker \(Optional\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 144.50 390.49 Tm (Desktop) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.90 Tf 1 0 0 1 218.50 390.49 Tm (Only needed if you run the containerized vuln_api decoy in python_lab/.) Tj ET
+Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 324.09 519.28 57.20 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 324.09 2.40 57.20 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 371.89 Tm (TERMINAL CHECK) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 360.69 Tm (# Verify installations in your terminal \(PowerShell / Terminal\):) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 352.79 Tm (node -v        # expect v20.x or v22.x) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 344.89 Tm (npm -v         # expect 10.x+) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 336.99 Tm (git --version) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 329.09 Tm (psql --version # expect psql \(PostgreSQL\) 15.x or 16.x) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 306.09 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 309.49 Tm (A2) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 308.99 Tm (Get the HoneyMux Code & Install Dependencies) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 303.09 m 557.28 303.09 l S Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.30 Tf 1 0 0 1 40.00 290.79 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 47.00 290.79 Tm (Option A \(GitHub - Recommended\): ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 177.24 290.79 Tm (In AI Studio, click the GitHub sync button to push the project to your repo, then clone it onto your laptop with the) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 47.00 281.49 Tm (command below.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.30 Tf 1 0 0 1 40.00 270.79 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.30 Tf 1 0 0 1 47.00 270.79 Tm (Option B \(ZIP Download\): ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 144.12 270.79 Tm (Download the project ZIP, unzip it into a simple folder \(e.g., C:\\Projects\\honeymux or ~/projects/honeymux\), and open a) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 47.00 261.49 Tm (terminal inside that folder.) Tj ET
+Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 216.69 519.28 41.40 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 216.69 2.40 41.40 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 248.69 Tm (DOWNLOAD & INSTALL PACKAGES) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 237.49 Tm (git clone https://github.com/karanparge/<your-repo-name>.git honeymux) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 229.59 Tm (cd honeymux) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 221.69 Tm (npm install) Tj ET
+Q
+q
+0.65 w
+1.000 0.970 0.900 rg
+0.880 0.720 0.340 RG
+38.00 161.89 519.28 51.30 re
+B
+Q
+q
+0.60 w
+0.480 0.300 0.040 rg
+38.00 161.89 2.60 51.30 re
+f
+Q
+q
+0.480 0.300 0.040 rg
+BT /F2 7.60 Tf 1 0 0 1 46.50 200.69 Tm (Important Local Note: Two Things Stay Cloud-Connected) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 190.19 Tm (HoneyMux runs completely locally on port 3000 with your local PostgreSQL database. Only Google sign-in verification \(Firebase Auth\) needs internet) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 180.59 Tm (access, plus a one-time Firebase service-account JSON file so the local Express backend can verify your Google token safely \(explained in Step) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 170.99 Tm (A5\).) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 38.00 24 m 557.28 24 l S Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 38.00 13.5 Tm (HoneyMux Demo Manual & Local Setup Guide - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 523.54 13.5 Tm (Page 1 of 6) Tj ET Q
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 11849 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 816.89 595.28 25.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 816.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 38.00 825.89 Tm (HoneyMux - Hands-On Demo Manual & Local Setup Guide) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.00 Tf 1 0 0 1 427.50 825.89 Tm (Part A: Local Setup  |  Part B: Live Demo) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 792.39 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 795.79 Tm (A3) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 795.29 Tm (Create Your Local PostgreSQL Database & User) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 789.39 m 557.28 789.39 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 778.29 Tm (Open pgAdmin or psql as the default postgres superuser, then run these SQL statements once:) Tj ET
+Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 704.79 519.28 70.10 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 704.79 2.40 70.10 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 765.89 Tm (SQL - CREATE LOCAL DATABASE \(RUN ONCE\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 754.79 Tm (psql -U postgres) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 747.19 Tm (CREATE DATABASE honeymux;) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 739.59 Tm (CREATE USER honeymux_user WITH PASSWORD 'PickAStrongLocalPassword123!';) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 731.99 Tm (GRANT ALL PRIVILEGES ON DATABASE honeymux TO honeymux_user;) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 724.39 Tm (\\c honeymux) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 716.79 Tm (GRANT ALL ON SCHEMA public TO honeymux_user;) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 709.19 Tm (\\q) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 689.29 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 692.69 Tm (A4) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 692.19 Tm (Create Your .env File in the Project Root) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 686.29 m 557.28 686.29 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 675.19 Tm (Copy .env.example to .env \(never commit .env to GitHub!\). First generate a random pseudonym salt:) Tj ET
+Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 647.69 519.28 24.10 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 647.69 2.40 24.10 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 662.99 Tm (GENERATE LAB_PSEUDONYM_SALT) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 651.89 Tm (node -e "console.log\(require\('crypto'\).randomBytes\(32\).toString\('hex'\)\)") Tj ET
+Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 544.69 519.28 100.50 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 544.69 2.40 100.50 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 636.19 Tm (.env  \(SAVE IN PROJECT ROOT NEXT TO package.json - USE DISCRETE SQL_* VARS, NOT DATABASE_URL\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 625.09 Tm (PORT=3000) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 617.49 Tm (APP_URL="http://localhost:3000") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 609.89 Tm (SQL_HOST="127.0.0.1") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 602.29 Tm (SQL_DB_NAME="honeymux") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 594.69 Tm (SQL_USER="honeymux_user") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 587.09 Tm (SQL_PASSWORD="PickAStrongLocalPassword123!") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 579.49 Tm (SQL_ADMIN_USER="postgres") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 571.89 Tm (SQL_ADMIN_PASSWORD="<your-postgres-superuser-password>") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 564.29 Tm (LAB_PSEUDONYM_SALT="<paste-64-char-hex-from-above>") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 556.69 Tm (INITIAL_ADMIN_EMAIL="pargekaran22@gmail.com") Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 549.09 Tm (GOOGLE_APPLICATION_CREDENTIALS="./serviceAccountKey.json") Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 529.19 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 532.59 Tm (A5) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 532.09 Tm (Allow localhost in Firebase Auth \(5-Minute One-Time Setup\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 526.19 m 557.28 526.19 l S Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.10 Tf 1 0 0 1 40.00 515.09 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.10 Tf 1 0 0 1 47.00 515.09 Tm (1. Authorized Domain: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 127.13 515.09 Tm (Open console.firebase.google.com -> your project \(projectId is in firebase-applet-config.json\) -> Authentication -> Settings ->) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 47.00 506.19 Tm (Authorized domains -> Add domain -> localhost.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.10 Tf 1 0 0 1 40.00 496.09 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.10 Tf 1 0 0 1 47.00 496.09 Tm (2. Service Account Key: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 137.09 496.09 Tm (In Firebase Console -> Project settings -> Service accounts -> Generate new private key. Save the JSON file as) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 47.00 487.19 Tm (serviceAccountKey.json in your project root \(add to .gitignore!\).) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.10 Tf 1 0 0 1 40.00 477.09 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.10 Tf 1 0 0 1 47.00 477.09 Tm (3. Sign-In Provider: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 120.41 477.09 Tm (Confirm Google is enabled under Authentication -> Sign-in method.) Tj ET
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.10 Tf 1 0 0 1 40.00 466.99 Tm (-) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 7.10 Tf 1 0 0 1 47.00 466.99 Tm (4. Security Reminder: ) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 127.45 466.99 Tm (Never share or upload serviceAccountKey.json or .env to GitHub.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 450.39 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 453.79 Tm (A6) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 453.29 Tm (Push Database Tables & Start HoneyMux Locally) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 447.39 m 557.28 447.39 l S Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 403.39 519.28 40.00 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 403.39 2.40 40.00 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 434.39 Tm (PUSH SCHEMA & LAUNCH APP) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 423.29 Tm (npx drizzle-kit push --config=src/db/drizzle.config.ts   # creates all 13 PostgreSQL tables) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 415.59 Tm (npm run dev                                              # starts Express + Vite on port 3000) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.40 Tf 1 0 0 1 46.00 407.89 Tm (# Expected: HoneyMux server listening on http://0.0.0.0:3000) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.00 Tf 1 0 0 1 38.00 394.39 Tm (Open http://localhost:3000 in Chrome, click Verify Operator Identity, and sign in with pargekaran22@gmail.com. Sample sites, events, ML benchmark, and initial) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.00 Tf 1 0 0 1 38.00 385.49 Tm (decisions auto-seed on first load!) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 368.59 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 371.99 Tm (A7) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 371.49 Tm (Common Local Errors & Instant Fixes) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 365.59 m 557.28 365.59 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 348.79 519.28 12.80 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.80 Tf 1 0 0 1 42.50 352.19 Tm (Error / Symptom) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.80 Tf 1 0 0 1 178.50 352.19 Tm (Cause) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.80 Tf 1 0 0 1 324.50 352.19 Tm (Quick Fix) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 336.19 519.28 12.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 339.99 Tm (EADDRINUSE: port 3000) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 339.99 Tm (Another server is using port 3000.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 339.99 Tm (Stop the old process or set PORT=3001 in .env.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 315.39 519.28 20.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 327.39 Tm (ECONNREFUSED 127.0.0.1:5432) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 327.39 Tm (PostgreSQL service is stopped.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 327.39 Tm (Start PostgreSQL \(Services app on Windows or brew services start) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 319.19 Tm (postgresql\).) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 294.59 519.28 20.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 306.59 Tm (SQL_ADMIN_USER must be set) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 306.59 Tm (Missing var in .env for drizzle-kit.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 306.59 Tm (Check SQL_HOST, SQL_DB_NAME, SQL_ADMIN_USER,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 298.39 Tm (SQL_ADMIN_PASSWORD in .env.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 273.79 519.28 20.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 285.79 Tm (HTTP 401 Invalid token) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 285.79 Tm (Missing local Firebase Admin creds.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 285.79 Tm (Ensure GOOGLE_APPLICATION_CREDENTIALS points to valid) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 277.59 Tm (serviceAccountKey.json.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 252.99 519.28 20.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 264.99 Tm (HTTP 403 Access Restricted) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 264.99 Tm (Signed in with unlisted Gmail.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 264.99 Tm (Sign in with pargekaran22@gmail.com \(or approve email in Websites &) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 256.79 Tm (RBAC\).) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 232.19 519.28 20.80 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 244.19 Tm (Popup blocked / domain error) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 244.19 Tm (localhost not in Firebase domains.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 244.19 Tm (Add localhost in Firebase Console -> Authentication -> Settings ->) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 235.99 Tm (Authorized domains.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 219.59 519.28 12.60 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.60 Tf 1 0 0 1 42.50 223.39 Tm (Different IP pseudonyms) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 178.50 223.39 Tm (LAB_PSEUDONYM_SALT changed.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.60 Tf 1 0 0 1 324.50 223.39 Tm (Keep one fixed 64-char hex salt in .env across restarts.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 38.00 24 m 557.28 24 l S Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 38.00 13.5 Tm (HoneyMux Demo Manual & Local Setup Guide - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 522.23 13.5 Tm (Page 2 of 6) Tj ET Q
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 13049 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 816.89 595.28 25.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 816.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 38.00 825.89 Tm (HoneyMux - Hands-On Demo Manual & Local Setup Guide) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.00 Tf 1 0 0 1 427.50 825.89 Tm (Part A: Local Setup  |  Part B: Live Demo) Tj ET
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 778.89 519.28 26.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 778.89 4.00 26.00 re
+f
+Q
+q
+0.400 0.870 0.800 rg
+BT /F2 9.00 Tf 1 0 0 1 49.00 792.39 Tm (PART B  -  CLICK-BY-CLICK LIVE DEMO SCRIPT) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.20 Tf 1 0 0 1 49.00 783.39 Tm (Follow this exact order in front of your examiner. Every button label matches the real HoneyMux UI.) Tj ET
+Q
+q
+0.65 w
+1.000 0.970 0.900 rg
+0.880 0.720 0.340 RG
+38.00 721.59 519.28 51.30 re
+B
+Q
+q
+0.60 w
+0.480 0.300 0.040 rg
+38.00 721.59 2.60 51.30 re
+f
+Q
+q
+0.480 0.300 0.040 rg
+BT /F2 7.60 Tf 1 0 0 1 46.50 760.39 Tm (Pre-Demo Check \(Do This 2 Minutes Before Your Viva\)) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 749.89 Tm (1\) Confirm you are signed in as pargekaran22@gmail.com \(Role: Admin\).   2\) Check Command Center KPI card #4 \(Audit Chain Integrity\) - if it says) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 740.29 Tm ('Chain broken', open Evaluation & Audit -> Verify Chain first so you know why.   3\) Check Decoy Consistency card - if it says 'Review' \(e.g., 98.0\),) Tj ET
+Q
+q
+0.480 0.300 0.040 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 730.69 Tm (open Consistency & Health and click Run Consistency Audit to refresh.) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 702.09 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 705.49 Tm (B0) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 704.99 Tm (Screen 0: Sign-In Lock Screen & Left Navigation Bar) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 699.09 m 557.28 699.09 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 679.99 519.28 14.10 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 683.99 Tm (Step / Element) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 150.50 683.99 Tm (What You Do) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 278.50 683.99 Tm (What to Expect & What to Say) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 656.99 519.28 23.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.80 Tf 1 0 0 1 42.50 670.39 Tm (1. Lock Screen) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 670.39 Tm (Show the sign-in screen before) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 661.69 Tm (clicking.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 670.39 Tm (Explain: 'HoneyMux uses Firebase Google OIDC plus a strict default-deny PostgreSQL) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 661.69 Tm (allowlist. Only approved operator emails enter; unlisted accounts get HTTP 403.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 633.99 519.28 23.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.80 Tf 1 0 0 1 42.50 647.39 Tm (2. Verify Operator Identity) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 647.39 Tm (Click the button and pick your Google) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 638.69 Tm (account.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 647.39 Tm (App verifies token server-side, checks allowed_operators, loads your role \(Admin\), and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 638.69 Tm (opens Command Center.) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 602.29 519.28 31.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.80 Tf 1 0 0 1 42.50 624.39 Tm (3. Left Navigation Bar) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 624.39 Tm (Hover down the 6 tabs briefly.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 624.39 Tm (Read the 6 pillars: Command Center, Consistency & Health, Policy & Context, ML) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 615.69 Tm (Behaviour Lab, Evaluation & Audit, Websites & RBAC. Bottom shows your verified) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 606.99 Tm (email + role + Sign out.) Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 579.29 519.28 23.00 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.80 Tf 1 0 0 1 42.50 592.69 Tm (4. Top Header Bar) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 592.69 Tm (Point to breadcrumb & Run Pipeline) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 150.50 583.99 Tm (button.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 592.69 Tm (Note Run Pipeline runs the 6-step pipeline anytime from any tab \(enabled for Admin and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.80 Tf 1 0 0 1 278.50 583.99 Tm (Analyst only\).) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 560.29 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 42.28 563.69 Tm (B1) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 563.19 Tm (Window 1: Command Center \(Your Main Live Dashboard\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 557.29 m 557.28 557.29 l S Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 538.59 519.28 13.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 542.39 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 66.50 542.39 Tm (Click / Action) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 180.50 542.39 Tm (What Changes on Screen) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 364.50 542.39 Tm (1-Line Viva Explanation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 499.39 519.28 39.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 529.29 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 529.29 Tm (Point to the 4 KPI Cards \(top row\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 529.29 Tm (Captured Telemetry \(events, suspicious, sessions, traps) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 520.79 Tm (hit\), GBDT Test Macro-F1 \(100.0% on synthetic split\),) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 512.29 Tm (Decoy Consistency \(/100\), Audit Chain Integrity \(record) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 503.79 Tm (count + latency\).) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 529.29 Tm ('This row gives the operator a 2-second health check across) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 520.79 Tm (traffic, ML accuracy, decoy believability, and log integrity.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 468.69 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 490.09 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 490.09 Tm (Hover Live Attack-to-Decoy) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 481.59 Tm (Topology) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 490.09 Tm (Shows Ingress -> ML Profiler & Selector \(Zone, v1.0.x,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 481.59 Tm (CPU%, Gate 5.6\) -> 4 decoy boxes with hit counts.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 473.09 Tm (Dashed red line = Isolated KVM VM locked.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 490.09 Tm ('Attackers enter on the left, get profiled in the middle, and are) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 481.59 Tm (routed safely to the best allowed decoy. High-interaction) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 473.09 Tm (KVM stays locked by Scope Gate 5.6.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 446.49 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 459.39 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 459.39 Tm (Point to Telemetry Volume chart) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 459.39 Tm (Stacked area chart: Blue = Normal, Amber = Suspicious,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 450.89 Tm (Red = Exploits over time.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 459.39 Tm ('We separate normal traffic from suspicious probes and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 450.89 Tm (exploit payloads so bursts stand out immediately.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 415.79 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 437.19 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 437.19 Tm (Click Test Hit on /trap/.env) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 437.19 Tm (Fires real HTTP GET to /trap/.env -> banner confirms) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 428.69 Tm (capture -> KPI count & traps hit increment -> Vuln Web) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 420.19 Tm (API count updates.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 437.19 Tm ('This isn't a fake chart. Clicking Test Hit sends a real HTTP) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 428.69 Tm (request to our sandboxed .env canary with fake AWS keys.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 393.59 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 406.49 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 406.49 Tm (Click external link icon next to) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 397.99 Tm (/trap/.env) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 406.49 Tm (Opens /trap/.env in a new tab displaying synthetic) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 397.99 Tm (AKIA_CANARY_LAB_0042 honey credentials.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 406.49 Tm ('This is the exact believable fake file an attacker sees while) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 397.99 Tm (HoneyMux silently profiles them.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 362.89 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 384.29 Tm (6) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 384.29 Tm (Click Multi-Stage Attack in) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 375.79 Tm (Simulator) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 384.29 Tm (Injects a multi-event sequence -> green status banner) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 375.79 Tm (shows events ingested & chained decisions logged ->) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 367.29 Tm (chart spikes.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 384.29 Tm ('We can also replay realistic multi-stage attacks from Stage I) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 375.79 Tm (testbed scenarios safely without attacking any real server.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 332.19 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 353.59 Tm (7) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 353.59 Tm (Scroll to Recent Security Alerts) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 345.09 Tm (-> click Acknowledge) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 353.59 Tm (Open alert changes from Open to Acknowledged; top) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 180.50 345.09 Tm (header open count drops by 1.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 353.59 Tm ('Every alert shows severity, pseudonymized source \(no raw) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 345.09 Tm (IP stored\), and the chosen decoy. Analysts can acknowledge) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 364.50 336.59 Tm (handled alerts.') Tj ET
+Q
+q
+0.65 w
+0.930 0.980 0.970 rg
+0.580 0.840 0.800 RG
+38.00 285.99 519.28 41.70 re
+B
+Q
+q
+0.60 w
+0.030 0.420 0.400 rg
+38.00 285.99 2.60 41.70 re
+f
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 46.50 315.19 Tm (Extra Tip During Window 1 Demo) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 304.69 Tm (Notice multiple alert rows share the same source pseudonym \(e.g., src_7a9f095f1b46\). Point that out! It proves HoneyMux tracks repeat behavior by) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 295.09 Tm (HMAC-SHA256 pseudonym inside a 15-minute session window without ever storing the visitor's real IP address.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 38.00 24 m 557.28 24 l S Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 38.00 13.5 Tm (HoneyMux Demo Manual & Local Setup Guide - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 522.23 13.5 Tm (Page 3 of 6) Tj ET Q
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 14099 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 816.89 595.28 25.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 816.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 38.00 825.89 Tm (HoneyMux - Hands-On Demo Manual & Local Setup Guide) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.00 Tf 1 0 0 1 427.50 825.89 Tm (Part A: Local Setup  |  Part B: Live Demo) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 790.39 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 793.79 Tm (B2) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 793.29 Tm (Window 2: Consistency & Health \(Self-Auditing Engine\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 787.39 m 557.28 787.39 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 775.29 Tm (Click 'Consistency & Health' in the left sidebar. This window proves HoneyMux continuously checks its own honeypots for drift and safety.) Tj ET
+Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 757.19 519.28 13.90 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 761.09 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 66.50 761.09 Tm (Click / Action) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 186.50 761.09 Tm (What Changes on Screen) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 370.50 761.09 Tm (1-Line Viva Explanation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 717.79 519.28 39.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 747.79 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 747.79 Tm (Point to Overall Coherence Score) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 739.29 Tm (& Six-Control Matrix) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 747.79 Tm (Displays large score \(/100\), status, last checked time,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 739.29 Tm (and all 6 controls \(Banner Coherence, OS Fingerprint,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 730.79 Tm (Canary Integrity, Egress Isolation, Context Freshness,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 722.29 Tm (Rollback Readiness\).) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 747.79 Tm ('If a decoy's fake SSH or Apache banner drifts out of sync,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 739.29 Tm (smart attackers notice immediately. We audit 6 controls) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 730.79 Tm (automatically.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 686.89 519.28 30.90 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 708.39 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 708.39 Tm (Click Simulate Banner Drift \(amber) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 699.89 Tm (button\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 708.39 Tm (Red 'Active Drift Findings' table appears showing Decoy) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 699.89 Tm (ID, Finding, Observed value, and Expected Baseline.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 691.39 Tm (Score drops.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 708.39 Tm ('Watch what happens when I inject a banner) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 699.89 Tm (mismatch-HoneyMux immediately detects the drift, lowers) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 691.39 Tm (the score, and logs the exact mismatch.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 655.99 519.28 30.90 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 677.49 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 677.49 Tm (Click Run Consistency Audit \(teal) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 668.99 Tm (button\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 677.49 Tm (Re-runs all 6 clean checks, clears the simulated drift) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 668.99 Tm (finding, saves result to PostgreSQL, and updates score) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 660.49 Tm (back up.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 677.49 Tm ('Re-running the audit verifies clean state again and records) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 668.99 Tm (the check history.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 625.09 519.28 30.90 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 646.59 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 646.59 Tm (Click Probe Decoy Health) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 646.59 Tm (Executes real HTTP health probes against sandboxed) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 638.09 Tm (decoy endpoints and fills Latency \(ms\) + HTTP 200) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 629.59 Tm (status for each decoy.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 646.59 Tm ('These are real HTTP latency checks, not static labels,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 638.09 Tm (updating context version automatically.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 602.69 519.28 22.40 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 615.69 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 615.69 Tm (Scroll to Platform Self-Audit Log ->) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 607.19 Tm (click Re-run Self-Audit) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 615.69 Tm (Shows pass/warning checks with green checkmarks or) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 607.19 Tm (amber warning icons.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 615.69 Tm ('Even the SOC platform audits its own operational) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 607.19 Tm (controls.') Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 583.69 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 587.09 Tm (B3) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 586.59 Tm (Window 3: Policy & Context \(Counterfactual Studio\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 580.69 m 557.28 580.69 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 568.59 Tm (Click 'Policy & Context' in the left sidebar. This is the visual proof of your formula S\(h | b, c\) = w1*B\(h,b\) + w2*C\(h,c\) + w3*T\(h\) - w4*K\(h\).) Tj ET
+Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 550.69 519.28 13.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 554.49 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 66.50 554.49 Tm (Click / Action) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 194.50 554.49 Tm (What Changes on Screen) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 368.50 554.49 Tm (1-Line Viva Explanation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 528.49 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 541.39 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 541.39 Tm (Choose a Target Session to Inspect) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 541.39 Tm (Recommended Selection, Stage, Confidence %, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 532.89 Tm (Rationale text update to explain that session.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 541.39 Tm ('Pick any real attacker session and HoneyMux explains) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 532.89 Tm (step by step why it chose that decoy.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 506.29 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 519.19 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 519.19 Tm (Switch Profiler Model dropdown) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 510.69 Tm (\(GBDT / LogReg / Rule\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 519.19 Tm (Live preview re-scores immediately using the) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 510.69 Tm (selected profiler.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 519.19 Tm ('Operators can compare or fall back between GBDT,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 510.69 Tm (Logistic Regression, and transparent rules.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 475.59 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 496.99 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 496.99 Tm (Point to Stacked Bar Chart \(right side\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 496.99 Tm (Horizontal stacked bars show Teal \(w1*B Behaviour\),) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 488.49 Tm (Blue \(w2*C Context\), Purple \(w3*T Telemetry\), and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 479.99 Tm (Red \(-w4*K Cost/Risk\).) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 496.99 Tm ('This makes the ranking formula completely explainable-not) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 488.49 Tm (a black box. Notice the note: S is a ranking score, not a) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 479.99 Tm (probability.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 453.39 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 466.29 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 466.29 Tm (Drag Host CPU Utilization slider) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 457.79 Tm (above 85%) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 466.29 Tm (CPU percentage turns red; high-cost decoys lose) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 457.79 Tm (score due to penalty K\(h\).) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 466.29 Tm ('When host load spikes, K\(h\) penalizes expensive decoys) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 457.79 Tm (so we protect infrastructure.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 422.69 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 444.09 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 444.09 Tm (Toggle Approve High-Interaction KVM) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 435.59 Tm (VM \(Scope Gate 5.6\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 444.09 Tm (Watch isolated_kvm_vm move in/out of 'Gated &) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 435.59 Tm (Rejected Candidates' list below the chart.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 444.09 Tm ('By default, high-interaction KVM is blocked for safety.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 435.59 Tm (Checking Scope Gate 5.6 simulates explicit admin) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 427.09 Tm (approval.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 400.49 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 413.39 Tm (6) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 413.39 Tm (Toggle Simulate Missing Context) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 404.89 Tm (Fallback) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 413.39 Tm (Triggers safe fallback behavior when environment) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 404.89 Tm (context is missing/stale.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 413.39 Tm ('If telemetry context ever goes stale, HoneyMux fails safely) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 404.89 Tm (instead of crashing or guessing blindly.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 369.79 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 391.19 Tm (7) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 391.19 Tm (Change Network Zone or w1-w4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 382.69 Tm (sliders -> click Save Policy & Context) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 391.19 Tm (Normalizes weights, saves policy + new context) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 382.69 Tm (version to PostgreSQL \(Admin only\). Reset defaults) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 194.50 374.19 Tm (before ending demo if desired.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 391.19 Tm ('All sliders run live counterfactual simulations without) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 382.69 Tm (breaking production; only clicking Save persists them.') Tj ET
+Q
+q
+0.65 w
+0.930 0.980 0.970 rg
+0.580 0.840 0.800 RG
+38.00 323.59 519.28 41.70 re
+B
+Q
+q
+0.60 w
+0.030 0.420 0.400 rg
+38.00 323.59 2.60 41.70 re
+f
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 46.50 352.79 Tm (Easy Reset Tip After Playing With Sliders) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 342.29 Tm (If you drag sliders just to show the examiner and DON'T click Save Policy & Context, nothing permanently changes in PostgreSQL. Just switch tabs) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 332.69 Tm (and come back-your clean default weights \(w1=0.40, w2=0.30, w3=0.20, w4=0.10\) remain untouched.) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 38.00 24 m 557.28 24 l S Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 38.00 13.5 Tm (HoneyMux Demo Manual & Local Setup Guide - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 522.23 13.5 Tm (Page 4 of 6) Tj ET Q
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 14115 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 816.89 595.28 25.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 816.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 38.00 825.89 Tm (HoneyMux - Hands-On Demo Manual & Local Setup Guide) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.00 Tf 1 0 0 1 427.50 825.89 Tm (Part A: Local Setup  |  Part B: Live Demo) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 790.39 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 793.79 Tm (B4) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 793.29 Tm (Window 4: ML Behaviour Lab \(Models, Leakage-Free CSV Training\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 787.39 m 557.28 787.39 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 775.29 Tm (Click 'ML Behaviour Lab' in the left sidebar. Here you prove HoneyMux's machine learning pipeline is transparent, reproducible, and leakage-free.) Tj ET
+Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 757.39 519.28 13.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 761.19 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 66.50 761.19 Tm (Click / Action) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 186.50 761.19 Tm (What Changes on Screen) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 366.50 761.19 Tm (1-Line Viva Explanation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 726.69 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 748.09 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 748.09 Tm (Compare the 3 Model Cards \(top\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 748.09 Tm (Shows Macro-F1 & Accuracy for GBDT) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 739.59 Tm (\(LightGBM-style\), L2 Multinomial LogReg, and Rule) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 731.09 Tm (Engine v1.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 748.09 Tm ('We compare our primary tree ensemble against both a linear) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 739.59 Tm (ML model and a simple rule baseline on the exact same 12) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 731.09 Tm (features.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 695.99 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 717.39 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 717.39 Tm (Keep seed 42 -> click Retrain) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 708.89 Tm (Benchmark) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 717.39 Tm (Retrains all models reproducibly and updates) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 708.89 Tm (PostgreSQL metrics. Green banner confirms) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 700.39 Tm (completion.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 717.39 Tm ('Anyone can enter the same random seed \(42\) and reproduce) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 708.89 Tm (identical dissertation results.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 665.29 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 686.69 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 686.69 Tm (Point to Top Feature Importances) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 678.19 Tm (chart) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 686.69 Tm (Horizontal bars rank the top 8 of 12 session features;) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 678.19 Tm (subtitle confirms 'Zero leakage verified'.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 686.69 Tm ('We know exactly which features drive predictions, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 678.19 Tm (train/test sets are split by disjoint family_id so there's zero) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 669.69 Tm (data leakage.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 643.09 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 655.99 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 655.99 Tm (Point to Confusion Matrix) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 655.99 Tm (Diagonal teal cells = correct classifications;) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 647.49 Tm (off-diagonal red = mistakes \(none on clean benchmark\).) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 655.99 Tm ('Rows are actual attack stages; columns are predicted) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 647.49 Tm (stages. Strong teal diagonal means accurate profiling.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 612.39 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 633.79 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 633.79 Tm (Click Load Sample CSV -> Train) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 625.29 Tm (on CSV) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 633.79 Tm (Loads CIC-IDS/UNSW-aligned sample rows into the) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 625.29 Tm (textbox, trains a fresh model, updates Confusion Matrix) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 616.79 Tm (to show 'CSV: sample_cic_aligned.csv'.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 633.79 Tm ('You can also upload real external CSV datasets right here;) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 625.29 Tm (HoneyMux checks schema, splits by family_id, and stores) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 616.79 Tm (metrics.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 590.19 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 603.09 Tm (6) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 603.09 Tm (Click Show GBDT \(top-right of) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 594.59 Tm (matrix\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 603.09 Tm (Switches Confusion Matrix cleanly back to the default) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 186.50 594.59 Tm (GBDT benchmark view.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 603.09 Tm ('Quick toggle between your custom dataset and the primary) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 366.50 594.59 Tm (benchmark model.') Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 571.19 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 574.59 Tm (B5) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 574.09 Tm (Window 5: Evaluation & Audit \(Baselines, Hash Chain & Python Lab\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 568.19 m 557.28 568.19 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 556.09 Tm (Click 'Evaluation & Audit' in the left sidebar. This is your strongest academic-proof window for examiners.) Tj ET
+Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 538.19 519.28 13.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 541.99 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 66.50 541.99 Tm (Click / Action) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 190.50 541.99 Tm (What Changes on Screen) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 368.50 541.99 Tm (1-Line Viva Explanation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 507.49 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 528.89 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 528.89 Tm (Click Run Held-Out Evaluation) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 528.89 Tm (Populates the bar chart comparing B1_Static,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 520.39 Tm (B2_Simple_Rules, B3_Behaviour_Only,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 511.89 Tm (B4_Context_Only vs P_Proposed_Context_Aware.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 528.89 Tm ('This ablation study proves removing either behavior) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 520.39 Tm (profiling \(B3\) or context awareness \(B4\) drops selection) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 511.89 Tm (accuracy compared to our full formula \(P\).') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 485.29 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 498.19 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 498.19 Tm (Click Export CSV) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 498.19 Tm (Downloads honeymux_evaluation.csv for thesis tables) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 489.69 Tm (or Excel plots.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 498.19 Tm ('All evaluation results export directly to CSV for Stage II) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 489.69 Tm (report charts.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 454.59 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 475.99 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 475.99 Tm (Click Verify Chain) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 475.99 Tm (Runs live sequential SHA-256 verification across all) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 467.49 Tm (PostgreSQL decisions; shows green VALID or red) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 458.99 Tm (BROKEN.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 475.99 Tm ('Every decision hashes its own fields together with the) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 467.49 Tm (previous record's hash \(prev_hash -> record_hash\).') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 423.89 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 445.29 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 445.29 Tm (Click Run Tamper Self-Test \(amber) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 436.79 Tm (button\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 445.29 Tm (Temporarily alters a copy of one record in memory and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 436.79 Tm (displays amber proof: altered index X -> valid=false.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 445.29 Tm ('Even changing one single character inside an audit log) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 436.79 Tm (breaks the hash chain immediately-proof of) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 428.29 Tm (tamper-evidence.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 401.69 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 414.59 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 414.59 Tm (Click Export JSONL) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 414.59 Tm (Downloads honeymux_audit_decisions.jsonl \(full) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 406.09 Tm (chained ledger backup\).) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 414.59 Tm ('Examiners or external auditors can re-verify the chain) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 406.09 Tm (offline.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 379.49 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 392.39 Tm (6) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 392.39 Tm (Point to Stage I/II Compliance Matrix) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 392.39 Tm (Lists each dissertation requirement, corresponding) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 383.89 Tm (module, and status.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 392.39 Tm ('Maps our live implementation directly back to every section) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 383.89 Tm (of our Stage I report.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 357.29 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 370.19 Tm (7) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 370.19 Tm (Click Inspect Offline Python Files) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 370.19 Tm (Opens an in-page code viewer showing all 8 Python) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 361.69 Tm (companion modules and decoy Dockerfile.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 370.19 Tm ('Every core module is also replicated independently in) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 361.69 Tm (Python.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 335.09 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 347.99 Tm (8) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 347.99 Tm (Click Download Python Lab ZIP) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 347.99 Tm (Downloads honeymux-python-lab.zip ready to run) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 190.50 339.49 Tm (offline with Python or Docker.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 368.50 347.99 Tm ('One-click downloadable reproducibility bundle.') Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 38.00 24 m 557.28 24 l S Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 38.00 13.5 Tm (HoneyMux Demo Manual & Local Setup Guide - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 522.23 13.5 Tm (Page 5 of 6) Tj ET Q
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 11795 >>
+stream
+q
+0.60 w
+0.080 0.150 0.240 rg
+0.00 816.89 595.28 25.00 re
+f
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+0.00 816.89 595.28 1.50 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.30 Tf 1 0 0 1 38.00 825.89 Tm (HoneyMux - Hands-On Demo Manual & Local Setup Guide) Tj ET
+Q
+q
+0.780 0.850 0.920 rg
+BT /F1 7.00 Tf 1 0 0 1 427.50 825.89 Tm (Part A: Local Setup  |  Part B: Live Demo) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 790.39 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 793.79 Tm (B6) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 793.29 Tm (Window 6: Websites & RBAC \(External Integrations & Access Lock\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 787.39 m 557.28 787.39 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 775.29 Tm (Click 'Websites & RBAC' in the left sidebar. Here you connect real/test websites and control who can access HoneyMux.) Tj ET
+Q
+q
+0.50 w
+0.080 0.150 0.240 rg
+0.080 0.150 0.240 RG
+38.00 757.39 519.28 13.70 re
+B
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 42.50 761.19 Tm (Step) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 66.50 761.19 Tm (Click / Action) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 196.50 761.19 Tm (What Changes on Screen) Tj ET
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 6.90 Tf 1 0 0 1 370.50 761.19 Tm (1-Line Viva Explanation) Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 726.69 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 748.09 Tm (1) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 748.09 Tm (Fill Add a Website form \(e.g.,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 739.59 Tm (NovaCampus Portal, localhost:4000,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 731.09 Tm (local_lab\) -> Add Website) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 748.09 Tm (Slot counter increases \(e.g. 4/10\). Amber banner) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 739.59 Tm (reveals the one-time secret X-Aegis-Key + Copy curl) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 731.09 Tm (button.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 748.09 Tm ('Keys are CSPRNG-generated, revealed only once, and) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 739.59 Tm (stored as SHA-256 hashes verified with timingSafeEqual.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 704.49 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 717.39 Tm (2) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 717.39 Tm (Click Copy curl \(before dismissing!\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 717.39 Tm (Copies ready-to-paste curl test command targeting) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 708.89 Tm (POST /api/ingest/site with X-Aegis-Key.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 717.39 Tm ('Any authorized website backend can push suspicious) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 708.89 Tm (events \(including CSRF/DoS flags\) using this one header.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 682.29 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 695.19 Tm (3) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 695.19 Tm (On any row, click Probe) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 695.19 Tm (Sends a test attack event into the ingestion pipeline;) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 686.69 Tm (Events & Suspicious counts increment immediately.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 695.19 Tm ('Quick smoke test proving the ingestion route works end to) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 686.69 Tm (end.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 660.09 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 672.99 Tm (4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 672.99 Tm (Point to Rotate Key & Remove buttons) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 672.99 Tm (Admin-only lifecycle controls: Rotate Key replaces) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 664.49 Tm (compromised keys; Remove deletes a site.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 672.99 Tm ('Full key lifecycle management, capped at 10 sites and 90) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 664.49 Tm (events/min per IP for lab safety.') Tj ET
+Q
+q
+0.40 w
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+38.00 629.39 519.28 30.70 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 650.79 Tm (5) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 650.79 Tm (Point to Approved Operators) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 642.29 Tm (\(Default-Deny Allowlist\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 650.79 Tm (Shows pargekaran22@gmail.com locked as Owner) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 642.29 Tm (\(admin\). Add examiner email as viewer \(read-only\)) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 633.79 Tm (before viva if needed, then Revoke afterward.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 650.79 Tm ('Even if someone signs in with a valid Google account,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 642.29 Tm (they get HTTP 403 unless listed right here.') Tj ET
+Q
+q
+0.40 w
+0.975 0.982 0.992 rg
+0.830 0.860 0.900 RG
+38.00 607.19 519.28 22.20 re
+B
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 6.70 Tf 1 0 0 1 42.50 620.09 Tm (6) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 620.09 Tm (Point to RBAC Operator Access) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 66.50 611.59 Tm (Control) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 620.09 Tm (Dropdown changes roles live between viewer,) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 196.50 611.59 Tm (analyst, and admin for active operators.) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 620.09 Tm ('Least-privilege RBAC: examiners can get read-only) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 6.70 Tf 1 0 0 1 370.50 611.59 Tm (viewer access without risking accidental edits.') Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 588.19 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 591.59 Tm (B7) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 591.09 Tm (Test All New Attack Detectors via Terminal \(Optional Wow Factor!\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 585.19 m 557.28 585.19 l S Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.10 Tf 1 0 0 1 38.00 573.09 Tm (After clicking Add Website and copying your real X-Aegis-Key, paste any of these commands to trigger live alerts straight into Command Center:) Tj ET
+Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 410.99 519.28 157.90 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 410.99 2.40 157.90 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 559.09 Tm (OPTIONAL LIVE TERMINAL DEMO \(REPLACE YOUR_KEY\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 547.89 Tm (# 1. Open Redirect \(should match open_redirect -> vuln_web_api\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 539.69 Tm (curl -X POST http://localhost:3000/api/ingest/site -H "Content-Type: application/json" \\) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 531.49 Tm (  -H "X-Aegis-Key: YOUR_KEY" -d '{"path":"/login","payload":"?next=https://evil.example"}') Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 523.29 Tm () Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 515.09 Tm (# 2. API Abuse \(mass assignment / scraping -> api_abuse\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 506.89 Tm (curl -X POST http://localhost:3000/api/ingest/site -H "Content-Type: application/json" \\) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 498.69 Tm (  -H "X-Aegis-Key: YOUR_KEY" -d '{"path":"/api/users","payload":"role=admin&limit=9999"}') Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 490.49 Tm () Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 482.29 Tm (# 3. CSRF Probe \(invalid token on POST -> csrf_probe\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 474.09 Tm (curl -X POST http://localhost:3000/api/ingest/site -H "Content-Type: application/json" \\) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 465.89 Tm (  -H "X-Aegis-Key: YOUR_KEY" -d '{"path":"/transfer","method":"POST","csrf_valid":false}') Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 457.69 Tm () Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 449.49 Tm (# 4. DoS / HTTP Flood \(run 16 times inside 60s -> dos_http_flood\)) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 441.29 Tm (for i in $\(seq 1 16\); do) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 433.09 Tm (  curl -s -X POST http://localhost:3000/api/ingest/site -H "Content-Type: application/json" \\) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 424.89 Tm (    -H "X-Aegis-Key: YOUR_KEY" -d '{"path":"/home","method":"GET"}' > /dev/null) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 416.69 Tm (done) Tj ET
+Q
+q
+0.60 w
+0.040 0.560 0.520 rg
+38.00 392.49 18.00 13.00 re
+f
+Q
+q
+1.000 1.000 1.000 rg
+BT /F2 7.60 Tf 1 0 0 1 41.46 395.89 Tm (B8) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F2 10.10 Tf 1 0 0 1 63.00 395.39 Tm (Running the Offline Python Lab \(python_lab/\)) Tj ET
+Q
+q
+0.040 0.560 0.520 RG
+0.85 w 38.00 389.49 m 557.28 389.49 l S Q
+q
+0.60 w
+0.940 0.955 0.975 rg
+0.800 0.840 0.890 RG
+38.00 324.99 519.28 59.50 re
+B
+Q
+q
+0.60 w
+0.080 0.150 0.240 rg
+38.00 324.99 2.40 59.50 re
+f
+Q
+q
+0.370 0.420 0.490 rg
+BT /F2 6.50 Tf 1 0 0 1 46.00 374.69 Tm (OFFLINE ACADEMIC REPRODUCIBILITY) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 363.49 Tm (cd python_lab) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 355.29 Tm (pip install -r requirements.txt) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 347.09 Tm (python src/train_model.py        # trains offline benchmark models) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 338.89 Tm (python src/evaluate.py           # runs B1-B4 vs P offline evaluation) Tj ET
+Q
+q
+0.040 0.080 0.140 rg
+BT /F3 6.50 Tf 1 0 0 1 46.00 330.69 Tm (docker compose up --build        # \(optional\) launches containerized vuln_api decoy) Tj ET
+Q
+q
+0.65 w
+0.930 0.980 0.970 rg
+0.580 0.840 0.800 RG
+38.00 269.19 519.28 51.30 re
+B
+Q
+q
+0.60 w
+0.030 0.420 0.400 rg
+38.00 269.19 2.60 51.30 re
+f
+Q
+q
+0.030 0.420 0.400 rg
+BT /F2 7.60 Tf 1 0 0 1 46.50 307.99 Tm (Bonus: Record a 3-Minute Backup Video Before Your Viva) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 297.49 Tm (Open HoneyMux in Chrome full-screen \(F11\) and follow Steps B0 -> B6 using this PDF on your phone or second screen. On Windows press Win + G) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 287.89 Tm (\(Xbox Game Bar\) or Win + Alt + R to start/stop recording; on macOS press Cmd + Shift + 5; or use OBS Studio for crisp 1080p audio. Save the .mp4) Tj ET
+Q
+q
+0.100 0.130 0.180 rg
+BT /F1 7.30 Tf 1 0 0 1 46.50 278.29 Tm (on your desktop AND Google Drive so even if college Wi-Fi drops, your full demo is ready!) Tj ET
+Q
+q 0.830 0.860 0.900 RG 0.5 w 38.00 24 m 557.28 24 l S Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 38.00 13.5 Tm (HoneyMux Demo Manual & Local Setup Guide - M.Tech Stage I/II Cyber Deception) Tj ET Q
+q 0.370 0.420 0.490 rg BT /F1 6.9 Tf 1 0 0 1 522.23 13.5 Tm (Page 6 of 6) Tj ET Q
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000402 00000 n 
+0000012836 00000 n 
+0000012988 00000 n 
+0000024890 00000 n 
+0000025042 00000 n 
+0000038144 00000 n 
+0000038297 00000 n 
+0000052450 00000 n 
+0000052604 00000 n 
+0000066773 00000 n 
+0000066927 00000 n 
+0000078776 00000 n 
+0000078930 00000 n 
+trailer
+<< /Size 18 /Root 17 0 R >>
+startxref
+78980
+%%EOF
