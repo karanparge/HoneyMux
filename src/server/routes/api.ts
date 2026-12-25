@@ -7,17 +7,26 @@ import JSZip from 'jszip';
 import { z } from 'zod';
 import { db } from '../../db/index.ts';
 import {
+  aiExplanations,
   allowedOperators,
+  baitAssets,
+  baitInteractions,
   consistencyChecks,
   contextHistory,
   decoyInteractions,
   evaluationRuns,
   events,
+  incidentEvents,
+  incidents,
+  investigationNotes,
   mlModels,
   policyConfigs,
+  replayEvents,
+  replaySnapshots,
   securityAlerts,
   selectionDecisions,
   selfAuditRuns,
+  sessionHistory,
   users,
   websites,
 } from '../../db/schema.ts';
@@ -68,6 +77,8 @@ import {
   runPipelineForAllSessions,
   runSelfAuditAndPersist,
 } from '../services/pipelineService.ts';
+import { getV2OverviewSnapshot } from '../services/v2PipelineService.ts';
+import { v2AuthRouter, v2PublicRouter } from './v2Api.ts';
 
 export const apiRouter = Router();
 
@@ -215,10 +226,14 @@ apiRouter.post('/ingest/site', ingestLimiter, async (req, res) => {
   }
 });
 
+// Public machine-to-machine active bait sync (X-Aegis-Key authenticated)
+apiRouter.use(v2PublicRouter);
+
 // ===========================================================================
 // 2. All routes below require Firebase Auth JWT verification
 // ===========================================================================
 apiRouter.use(requireAuth);
+apiRouter.use(v2AuthRouter);
 
 apiRouter.get('/auth/me', async (req: AuthRequest, res) => {
   await ensureSeeded();
@@ -384,6 +399,7 @@ apiRouter.get('/overview', async (req: AuthRequest, res) => {
       consistencyRows,
       evalRows,
       chain,
+      v2Snapshot,
     ] = await Promise.all([
       loadActiveContext(),
       loadContextHistoryList(25),
@@ -398,6 +414,7 @@ apiRouter.get('/overview', async (req: AuthRequest, res) => {
       db.select().from(consistencyChecks).orderBy(desc(consistencyChecks.checkedAt)).limit(10),
       db.select().from(evaluationRuns).orderBy(desc(evaluationRuns.ranAt)).limit(5),
       verifyStoredAuditChain(),
+      getV2OverviewSnapshot(),
     ]);
 
     const filteredEvents = websiteFilter
@@ -468,6 +485,7 @@ apiRouter.get('/overview', async (req: AuthRequest, res) => {
       decisions: decisions.slice().reverse(),
       websites: siteRows.map(rowToWebsite),
       recentEvents: filteredEvents.slice(-80).reverse(),
+      v2: v2Snapshot,
       alerts: filteredAlerts.map((a) => ({
         id: a.id,
         website_id: a.websiteId,
@@ -1067,6 +1085,15 @@ apiRouter.get('/export/python-zip', async (_req, res: Response) => {
 apiRouter.post('/lab/reset', requireRole('admin'), mutationLimiter, async (_req, res) => {
   try {
     await db.transaction(async (tx) => {
+      await tx.delete(replaySnapshots);
+      await tx.delete(replayEvents);
+      await tx.delete(baitInteractions);
+      await tx.delete(aiExplanations);
+      await tx.delete(investigationNotes);
+      await tx.delete(incidentEvents);
+      await tx.delete(incidents);
+      await tx.delete(sessionHistory);
+      await tx.delete(baitAssets);
       await tx.delete(decoyInteractions);
       await tx.delete(securityAlerts);
       await tx.delete(selectionDecisions);

@@ -1,5 +1,10 @@
 import { Router } from 'express';
 import { createRateLimiter } from '../../middleware/rateLimit.ts';
+import {
+  findBaitByPath,
+  findBaitBySlug,
+  renderSyntheticBaitResponse,
+} from '../services/baitService.ts';
 import { ensureSeeded, ingestEventAndEvaluate } from '../services/pipelineService.ts';
 
 export const trapRouter = Router();
@@ -28,10 +33,51 @@ trapRouter.get('/health', (req, res) => {
   });
 });
 
+// Dynamic HoneyMux 2.0 Digital Bait route (returns 404 when inactive/retired)
+trapRouter.all('/bait/:slug', trapLimiter, async (req, res) => {
+  try {
+    await ensureSeeded();
+    const slug = String(req.params.slug || '').trim();
+    const asset = await findBaitBySlug(slug);
+    if (!asset || asset.status !== 'active') {
+      res.status(404).json({ error: 'Not found' });
+      return;
+    }
+
+    await ingestEventAndEvaluate({
+      websiteId: asset.website_id || 'live_trap_gateway',
+      websiteName: asset.website_name || 'Live Canary Trap Gateway',
+      sourceLabel: 'decoy_trap',
+      sourceIp: extractClientIp(req),
+      path: `/trap/bait/${asset.slug}`,
+      method: req.method,
+      payload: `${req.method} ${asset.resource_path} [token=${asset.tracking_token}]`,
+      decoyId: asset.asset_type === 'fake_admin_portal' ? 'opencanary_low' : 'vuln_web_api',
+      targetService: 'http_api',
+      eventType: 'bait_asset_interaction',
+      matchedBait: asset,
+    });
+
+    const rendered = renderSyntheticBaitResponse(asset);
+    res.setHeader('Server', 'nginx/1.24.0 (Ubuntu)');
+    res.setHeader('Content-Type', rendered.contentType);
+    res.status(rendered.statusCode).send(rendered.body);
+  } catch (err) {
+    console.error('Dynamic bait route error:', err);
+    res.status(500).json({ error: 'Bait endpoint unavailable.' });
+  }
+});
+
 trapRouter.all('/.env', trapLimiter, async (req, res) => {
-  if (req.headers['x-aegis-health-probe'] !== '1') {
+  const isHealthProbe = req.headers['x-aegis-health-probe'] === '1';
+  if (!isHealthProbe) {
     try {
       await ensureSeeded();
+      const bait = await findBaitByPath('/trap/.env');
+      if (bait && bait.status !== 'active') {
+        res.status(404).send('Not found');
+        return;
+      }
       await ingestEventAndEvaluate({
         websiteId: 'live_trap_gateway',
         websiteName: 'Live Canary Trap Gateway',
@@ -43,6 +89,7 @@ trapRouter.all('/.env', trapLimiter, async (req, res) => {
         decoyId: 'vuln_web_api',
         targetService: 'http_api',
         eventType: 'canary_env_probe',
+        matchedBait: bait,
       });
     } catch (err) {
       console.error('Trap /.env logging failed:', err);
@@ -65,6 +112,11 @@ trapRouter.all('/.env', trapLimiter, async (req, res) => {
 trapRouter.all('/wp-admin', trapLimiter, async (req, res) => {
   try {
     await ensureSeeded();
+    const bait = await findBaitByPath('/trap/wp-admin');
+    if (bait && bait.status !== 'active') {
+      res.status(404).json({ error: 'Not found' });
+      return;
+    }
     await ingestEventAndEvaluate({
       websiteId: 'live_trap_gateway',
       websiteName: 'Live Canary Trap Gateway',
@@ -77,6 +129,7 @@ trapRouter.all('/wp-admin', trapLimiter, async (req, res) => {
       decoyId: 'opencanary_low',
       targetService: 'http',
       eventType: req.method === 'POST' ? 'wp_login_failed' : 'wp_admin_probe',
+      matchedBait: bait,
     });
   } catch (err) {
     console.error('Trap /wp-admin logging failed:', err);
@@ -93,6 +146,11 @@ trapRouter.all('/api/v1/users', trapLimiter, async (req, res) => {
   const rawQuery = typeof req.originalUrl === 'string' ? req.originalUrl : '/trap/api/v1/users';
   try {
     await ensureSeeded();
+    const bait = await findBaitByPath('/trap/api/v1/users');
+    if (bait && bait.status !== 'active') {
+      res.status(404).json({ error: 'Not found' });
+      return;
+    }
     await ingestEventAndEvaluate({
       websiteId: 'live_trap_gateway',
       websiteName: 'Live Canary Trap Gateway',
@@ -104,6 +162,7 @@ trapRouter.all('/api/v1/users', trapLimiter, async (req, res) => {
       decoyId: 'vuln_web_api',
       targetService: 'http_api',
       eventType: 'api_users_canary_probe',
+      matchedBait: bait,
     });
   } catch (err) {
     console.error('Trap /api/v1/users logging failed:', err);
@@ -122,6 +181,11 @@ trapRouter.all(['/admin/login', '/phpmyadmin'], trapLimiter, async (req, res) =>
   const path = req.path.includes('phpmyadmin') ? '/trap/phpmyadmin' : '/trap/admin/login';
   try {
     await ensureSeeded();
+    const bait = await findBaitByPath('/trap/phpmyadmin');
+    if (path === '/trap/phpmyadmin' && bait && bait.status !== 'active') {
+      res.status(404).json({ error: 'Not found' });
+      return;
+    }
     await ingestEventAndEvaluate({
       websiteId: 'live_trap_gateway',
       websiteName: 'Live Canary Trap Gateway',
@@ -134,6 +198,7 @@ trapRouter.all(['/admin/login', '/phpmyadmin'], trapLimiter, async (req, res) =>
       decoyId: 'opencanary_low',
       targetService: 'http',
       eventType: 'admin_canary_probe',
+      matchedBait: path === '/trap/phpmyadmin' ? bait : null,
     });
   } catch (err) {
     console.error('Trap admin logging failed:', err);

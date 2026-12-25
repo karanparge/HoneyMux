@@ -114,7 +114,7 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
             type="button"
             disabled={!canMutate || busy !== null}
             onClick={() => void runEval()}
-            className="px-3.5 py-2 rounded-lg bg-[#14B8A6] hover:bg-[#0D9488] text-[#042F2E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
+            className="px-3.5 py-2 rounded-lg hm-btn-primary text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
           >
             <Play className="w-3.5 h-3.5" />
             <span>{busy === 'eval' ? 'Running...' : 'Run Held-Out Evaluation'}</span>
@@ -122,7 +122,7 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
           <button
             type="button"
             onClick={() => void downloadAuthenticated('/api/export/python-zip', 'honeymux-python-lab.zip')}
-            className="px-3.5 py-2 rounded-lg border border-[#334155] hover:border-[#14B8A6] text-xs text-[#F1F5F9] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="px-3.5 py-2 rounded-lg bg-slate-900/60 border border-slate-400/15 hover:border-[#2DD4BF]/50 text-xs text-[#F1F5F9] transition-colors font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download Python Lab ZIP</span>
@@ -131,13 +131,13 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
       </div>
 
       {message && (
-        <div className="bg-[#0F2526] border border-[#115E59] text-[#CCFBF1] rounded-lg px-4 py-3 text-xs">
+        <div className="bg-[#0F2526]/90 border border-[#14B8A6]/35 text-[#CCFBF1] rounded-xl px-4 py-3 text-xs">
           {message}
         </div>
       )}
 
       {/* Baseline Chart */}
-      <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg p-5">
+      <div className="hm-surface rounded-xl p-5">
         <div className="flex items-baseline justify-between mb-4">
           <div>
             <h3 className="text-sm font-semibold text-[#F1F5F9]">Baseline &amp; Ablation Comparison</h3>
@@ -175,7 +175,7 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
       </div>
 
       {/* Audit Chain Verifier */}
-      <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg p-5 space-y-4">
+      <div className="hm-surface rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold text-[#F1F5F9]">SHA-256 Hash-Chained Audit Ledger</h3>
@@ -224,7 +224,7 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
           )}
         </div>
 
-        <div className="overflow-x-auto border-t border-[#1E293B] pt-3">
+        <div className="overflow-x-auto border-t border-slate-400/10 pt-3">
           <table className="w-full text-[11px]">
             <thead className="text-[#64748B]">
               <tr>
@@ -234,7 +234,7 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
                 <th className="text-left py-2 pr-3 font-medium">SHA-256 Hash</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1E293B] font-mono">
+            <tbody className="divide-y divide-slate-400/8 font-mono">
               {data.decisions.slice(0, 8).map((d) => (
                 <tr key={d.decision_id}>
                   <td className="py-2 pr-3 text-[#94A3B8]">{new Date(d.logged_at).toLocaleTimeString()}</td>
@@ -249,8 +249,8 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
       </div>
 
       {/* Report Compliance Matrix & Python Inspector */}
-      <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#1E293B] flex items-center justify-between gap-2">
+      <div className="hm-surface rounded-xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-400/10 flex items-center justify-between gap-2">
           <h3 className="text-sm font-semibold text-[#F1F5F9]">Stage I/II Compliance Matrix</h3>
           <button
             type="button"
@@ -260,7 +260,7 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
             Inspect Offline Python Files
           </button>
         </div>
-        <div className="divide-y divide-[#1E293B]">
+        <div className="divide-y divide-slate-400/8">
           {data.compliance.map((c) => (
             <div key={c.section} className="px-5 py-3 text-xs flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div className="min-w-0">
@@ -275,8 +275,8 @@ export function EvaluationAuditView({ data, onRefresh }: EvaluationAuditViewProp
       </div>
 
       {pythonFiles.length > 0 && (
-        <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-          <div className="px-4 py-2.5 border-b border-[#1E293B] flex flex-wrap gap-1.5 bg-[#0B111C]">
+        <div className="hm-surface rounded-xl overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-slate-400/10 flex flex-wrap gap-1.5 bg-[#0B111C]">
             {pythonFiles.map((f) => (
               <button
                 key={f.path}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, KeyRound, Play, Copy, Check, UserPlus, Trash2 } from 'lucide-react';
+import { Plus, KeyRound, Play, Copy, Check, UserPlus, Trash2, ExternalLink, Download, Globe } from 'lucide-react';
 import type { OverviewPayload, UserRole } from '../types/api.ts';
 import { authFetch } from '../lib/firebase.ts';
 
@@ -186,14 +186,50 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold text-[#F1F5F9]">Monitored Websites &amp; RBAC Access</h2>
+        <h2 className="font-display text-2xl font-bold tracking-tight text-[#F8FAFC]">Monitored Websites &amp; RBAC Access</h2>
         <p className="text-xs text-[#94A3B8] mt-1">
           Register your own sites, open the silent test targets, and control who can access HoneyMux
         </p>
       </div>
 
+      {/* Featured Standalone Target: NovaCampus University */}
+      <div className="hm-surface hm-glow-teal rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-[#14B8A6]/12 border border-[#14B8A6]/30 flex items-center justify-center text-[#5EEAD4] shrink-0">
+            <Globe className="w-5 h-5" />
+          </div>
+          <div className="space-y-1 min-w-0">
+            <div className="font-display text-base font-bold text-[#F8FAFC]">
+              NovaCampus University — Standalone Target
+            </div>
+            <p className="text-xs text-[#94A3B8] max-w-2xl leading-relaxed">
+              Full-featured research university website with 18-course searchable catalog, student &amp; faculty portal login, admissions form, built-in canaries, and dynamic Digital Bait Studio sync. Live preview forwards suspicious searches and failed logins straight into HoneyMux.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="/novacampus/"
+            target="_blank"
+            rel="noreferrer"
+            className="hm-btn-primary px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>Open Live Preview</span>
+          </a>
+          <a
+            href="/downloads/novacampus-portal.zip"
+            download="novacampus-portal.zip"
+            className="px-3.5 py-2 rounded-lg bg-slate-900/60 border border-slate-400/20 hover:border-[#2DD4BF]/50 text-xs font-medium text-[#E2E8F0] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download Standalone (.zip)</span>
+          </a>
+        </div>
+      </div>
+
       {message && (
-        <div className="bg-[#0F2526] border border-[#115E59] text-[#CCFBF1] rounded-lg px-4 py-3 text-xs">
+        <div className="bg-[#0F2526]/90 border border-[#14B8A6]/35 text-[#CCFBF1] rounded-xl px-4 py-3 text-xs">
           {message}
         </div>
       )}
@@ -233,8 +269,8 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
 
       {/* Add a Website Corner + Lab-Scale Limits */}
       {canMutate && (
-        <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#1E293B] flex flex-wrap items-center justify-between gap-2">
+        <div className="hm-surface rounded-xl overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-slate-400/10 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-semibold text-[#F1F5F9]">Add a Website</h3>
               <p className="text-[11px] text-[#94A3B8] mt-0.5">
@@ -257,7 +293,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Student Research Portal"
-                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
               />
             </div>
             <div className="md:col-span-4">
@@ -268,7 +304,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 placeholder="portal.example.edu"
-                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
               />
             </div>
             <div className="md:col-span-2">
@@ -276,7 +312,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
               <select
                 value={environment}
                 onChange={(e) => setEnvironment(e.target.value as 'staging' | 'local_lab' | 'production_demo')}
-                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
               >
                 <option value="staging">staging</option>
                 <option value="local_lab">local_lab</option>
@@ -287,14 +323,14 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
               <button
                 type="submit"
                 disabled={busy || atLimit}
-                className="w-full px-4 py-2 rounded-md bg-[#14B8A6] hover:bg-[#0D9488] text-[#042F2E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="w-full px-4 py-2 rounded-md hm-btn-primary text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{atLimit ? 'Limit Reached (10/10)' : 'Add Website'}</span>
               </button>
             </div>
           </form>
-          <div className="px-5 py-3 bg-[#0B111C] border-t border-[#1E293B] text-[11px] text-[#94A3B8] flex flex-wrap gap-x-6 gap-y-1">
+          <div className="px-5 py-3 bg-[#0B111C] border-t border-slate-400/10 text-[11px] text-[#94A3B8] flex flex-wrap gap-x-6 gap-y-1">
             <span>Limit: max 10 sites per lab instance</span>
             <span>Traffic cap: 90 events/min per source IP</span>
             <span>Integration required: external sites must send logs using their secret key (cannot spy on sites you do not own)</span>
@@ -303,10 +339,10 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
       )}
 
       {/* Monitored Websites Table */}
-      <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
+      <div className="hm-surface rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="bg-[#0B111C] text-[#94A3B8] border-b border-[#1E293B]">
+            <thead className="bg-[#0B111C]/75 text-[#94A3B8] border-b border-slate-400/10">
               <tr>
                 <th className="text-left px-5 py-3 font-medium">Website</th>
                 <th className="text-left px-4 py-3 font-medium">Hashed Key Prefix</th>
@@ -315,9 +351,9 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
                 <th className="text-right px-5 py-3 font-medium">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1E293B]">
+            <tbody className="divide-y divide-slate-400/8">
               {data.websites.map((w) => (
-                <tr key={w.id} className="hover:bg-[#111827]">
+                <tr key={w.id} className="hover:bg-slate-800/35 transition-colors">
                   <td className="px-5 py-3">
                     <div className="font-medium text-[#F1F5F9]">{w.name}</div>
                     <div className="font-mono text-[11px] text-[#64748B]">{w.domain}</div>
@@ -371,8 +407,8 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
       </div>
 
       {isAdmin && (
-        <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#1E293B]">
+        <div className="hm-surface rounded-xl overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-slate-400/10">
             <div className="text-sm font-semibold text-[#F1F5F9]">
               Approved Operators (Default-Deny Allowlist)
             </div>
@@ -382,7 +418,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
           </div>
           <form
             onSubmit={(e) => void handleApproveOperator(e)}
-            className="px-5 py-4 border-b border-[#1E293B] bg-[#0B111C] grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+            className="px-5 py-4 border-b border-slate-400/10 bg-[#0B111C] grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
           >
             <div className="md:col-span-6">
               <label className="block text-xs text-[#94A3B8] mb-1">Operator Email</label>
@@ -392,7 +428,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
                 value={newOpEmail}
                 onChange={(e) => setNewOpEmail(e.target.value)}
                 placeholder="examiner@university.edu"
-                className="w-full px-3 py-2 rounded-md bg-[#0E1420] border border-[#1E293B] text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
               />
             </div>
             <div className="md:col-span-3">
@@ -400,7 +436,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
               <select
                 value={newOpRole}
                 onChange={(e) => setNewOpRole(e.target.value as UserRole)}
-                className="w-full px-3 py-2 rounded-md bg-[#0E1420] border border-[#1E293B] text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9] focus:outline-none focus:border-[#14B8A6]"
               >
                 <option value="viewer">viewer (read-only)</option>
                 <option value="analyst">analyst</option>
@@ -410,14 +446,14 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
             <div className="md:col-span-3">
               <button
                 type="submit"
-                className="w-full px-4 py-2 rounded-md bg-[#14B8A6] hover:bg-[#0D9488] text-[#042F2E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="w-full px-4 py-2 rounded-md hm-btn-primary text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Approve Email</span>
               </button>
             </div>
           </form>
-          <div className="divide-y divide-[#1E293B] text-xs">
+          <div className="divide-y divide-slate-400/8 text-xs">
             {operators.map((op) => (
               <div key={op.email} className="px-5 py-3 flex items-center justify-between gap-4">
                 <div className="min-w-0">
@@ -450,11 +486,11 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
       )}
 
       {isAdmin && adminUsers.length > 0 && (
-        <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#1E293B] text-sm font-semibold text-[#F1F5F9]">
+        <div className="hm-surface rounded-xl overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-slate-400/10 text-sm font-semibold text-[#F1F5F9]">
             RBAC Operator Access Control
           </div>
-          <div className="divide-y divide-[#1E293B] text-xs">
+          <div className="divide-y divide-slate-400/8 text-xs">
             {adminUsers.map((u) => (
               <div key={u.uid} className="px-5 py-3 flex items-center justify-between gap-4">
                 <div>
@@ -464,7 +500,7 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
                 <select
                   value={u.role}
                   onChange={(e) => void handleRoleChange(u.uid, e.target.value as UserRole)}
-                  className="px-2.5 py-1.5 rounded bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9]"
+                  className="px-2.5 py-1.5 rounded bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9]"
                 >
                   <option value="admin">admin</option>
                   <option value="analyst">analyst</option>

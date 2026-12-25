@@ -1,0 +1,460 @@
+{
+  "schools": [
+    {
+      "id": "engineering",
+      "name": "School of Engineering & Computing",
+      "dean": "Prof. Marcus Thorne",
+      "students": 4280,
+      "programs": 24,
+      "highlight": "Home to the Autonomous Systems Lab, Distributed Computing Center, and Applied Cryptography Group.",
+      "image": "/images/robotics-lab.jpg"
+    },
+    {
+      "id": "sciences",
+      "name": "College of Life & Health Sciences",
+      "dean": "Dr. Priya Subramanian",
+      "students": 3640,
+      "programs": 19,
+      "highlight": "Cross-disciplinary biomedical engineering, genomic medicine, and sustainable ecology programs.",
+      "image": "/images/biomed-research.jpg"
+    },
+    {
+      "id": "architecture",
+      "name": "Faculty of Architecture & Design",
+      "dean": "Prof. Hannah Lindqvist",
+      "students": 1820,
+      "programs": 14,
+      "highlight": "Timber fabrication studios, urban climate planning, and acoustic engineering workshops.",
+      "image": "/images/lecture-hall.jpg"
+    },
+    {
+      "id": "economics",
+      "name": "School of Economics & Public Policy",
+      "dean": "Dr. David Okafor",
+      "students": 4460,
+      "programs": 29,
+      "highlight": "Empirical macroeconomics, technology governance, and global energy market research.",
+      "image": "/images/library-atrium.jpg"
+    }
+  ],
+  "courses": [
+    {
+      "code": "CS-301",
+      "title": "Distributed Systems & Consensus",
+      "school": "engineering",
+      "department": "Computer Science",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Prof. Alan Kowalski",
+      "schedule": "Mon / Wed 10:30–11:50 · Turing Hall 210",
+      "seats": "64 / 72 enrolled",
+      "summary": "Fault-tolerant replication, Raft consensus, logical clocks, sharding, and real-world storage engines.",
+      "prerequisites": "CS-204 Systems Programming",
+      "syllabus": [
+        "Weeks 1–3: RPC architectures, failure models, and vector clocks",
+        "Weeks 4–6: Leader election, Raft consensus, and log compaction",
+        "Weeks 7–9: Linearizability, Spanner, and multi-region transactions",
+        "Weeks 10–12: Byzantine fault tolerance and capstone evaluation"
+      ]
+    },
+    {
+      "code": "CS-342",
+      "title": "Network Security & Cyber Deception",
+      "school": "engineering",
+      "department": "Computer Science",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Dr. Elena Vance",
+      "schedule": "Tue / Thu 13:30–14:50 · Turing Hall 108",
+      "seats": "48 / 50 enrolled",
+      "summary": "Hands-on intrusion analysis, adaptive honeypot architectures, telemetry correlation, and incident response.",
+      "prerequisites": "CS-220 Computer Networks",
+      "syllabus": [
+        "Weeks 1–3: Threat modeling, packet inspection, and authentication hardening",
+        "Weeks 4–6: Low- and medium-interaction deception systems & canary tokens",
+        "Weeks 7–9: Behavioural profiling, session reconstruction, and audit chains",
+        "Weeks 10–12: Red-team tabletop exercises and defense reporting"
+      ]
+    },
+    {
+      "code": "CS-415",
+      "title": "Machine Learning for Security Telemetry",
+      "school": "engineering",
+      "department": "Computer Science",
+      "level": "Graduate",
+      "credits": 3,
+      "instructor": "Dr. Elena Vance",
+      "schedule": "Fri 14:00–16:45 · AI Pavilion 302",
+      "seats": "26 / 30 enrolled",
+      "summary": "Gradient boosted trees, uncertainty calibration, anomaly detection, and adversarial robustness on real logs.",
+      "prerequisites": "STAT-210 & CS-310 Machine Learning",
+      "syllabus": [
+        "Weeks 1–4: Leakage-free dataset splits and behavioural feature engineering",
+        "Weeks 5–8: GBDT vs. calibrated linear baselines on imbalanced alerts",
+        "Weeks 9–12: Explainable incident summaries and evaluation protocols"
+      ]
+    },
+    {
+      "code": "ME-280",
+      "title": "Autonomous Manipulation & Robotics",
+      "school": "engineering",
+      "department": "Mechanical Engineering",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Prof. Kenji Takahashi",
+      "schedule": "Mon / Wed 14:00–15:20 · Robotics Lab B1",
+      "seats": "31 / 36 enrolled",
+      "summary": "Kinematics, inverse dynamics, computer vision grasping, and real-time trajectory control with 6-DOF arms.",
+      "prerequisites": "MATH-201 Linear Algebra",
+      "syllabus": [
+        "Weeks 1–3: Rigid body transforms and forward kinematics",
+        "Weeks 4–6: Jacobians, inverse kinematics, and workspace singularities",
+        "Weeks 7–9: Force feedback control and vision-guided picking",
+        "Weeks 10–12: Physical laboratory integration project"
+      ]
+    },
+    {
+      "code": "EE-318",
+      "title": "Embedded Systems & Sensor Networks",
+      "school": "engineering",
+      "department": "Electrical Engineering",
+      "level": "Undergraduate",
+      "credits": 3,
+      "instructor": "Dr. Nadia Benali",
+      "schedule": "Tue / Thu 10:00–11:20 · Maxwell Hall 114",
+      "seats": "42 / 48 enrolled",
+      "summary": "Low-power ARM firmware, RTOS scheduling, wireless telemetry, and secure OTA bootloaders.",
+      "prerequisites": "EE-201 Digital Logic",
+      "syllabus": [
+        "Weeks 1–4: Bare-metal peripherals, DMA, and interrupt latency",
+        "Weeks 5–8: Deterministic RTOS scheduling and power envelopes",
+        "Weeks 9–12: Signed firmware updates and field reliability testing"
+      ]
+    },
+    {
+      "code": "MATH-240",
+      "title": "Applied Probability & Stochastic Processes",
+      "school": "engineering",
+      "department": "Applied Mathematics",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Prof. Samuel Green",
+      "schedule": "Mon / Wed / Fri 09:00–09:50 · Euler 105",
+      "seats": "95 / 110 enrolled",
+      "summary": "Markov chains, Poisson arrivals, queuing theory, and Bayesian inference with computing applications.",
+      "prerequisites": "MATH-120 Multivariable Calculus",
+      "syllabus": [
+        "Weeks 1–4: Conditional expectation and limit theorems",
+        "Weeks 5–8: Discrete & continuous-time Markov chains",
+        "Weeks 9–12: Martingales, queues, and Monte Carlo simulation"
+      ]
+    },
+    {
+      "code": "BIO-210",
+      "title": "Cellular & Molecular Engineering",
+      "school": "sciences",
+      "department": "Biomedical Engineering",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Dr. Priya Subramanian",
+      "schedule": "Mon / Wed 11:00–12:20 · Franklin Wing 220",
+      "seats": "54 / 60 enrolled",
+      "summary": "Synthetic gene circuits, CRISPR screening methods, fluorescence microscopy, and tissue scaffolds.",
+      "prerequisites": "BIO-105 General Biology",
+      "syllabus": [
+        "Weeks 1–4: Gene expression modeling and promoter design",
+        "Weeks 5–8: Quantitative imaging and microfluidic assays",
+        "Weeks 9–12: Biosafety ethics and translational therapeutics"
+      ]
+    },
+    {
+      "code": "BIO-408",
+      "title": "Optical Microscopy & Bio-Imaging",
+      "school": "sciences",
+      "department": "Biomedical Engineering",
+      "level": "Graduate",
+      "credits": 3,
+      "instructor": "Dr. Martin Alvarez",
+      "schedule": "Tue 15:00–17:45 · Franklin Wing 410",
+      "seats": "18 / 22 enrolled",
+      "summary": "Confocal, two-photon, and super-resolution imaging techniques paired with computational reconstruction.",
+      "prerequisites": "PHYS-202 Optics or consent",
+      "syllabus": [
+        "Weeks 1–4: Fourier optics and point-spread functions",
+        "Weeks 5–8: Live-cell fluorescence and phototoxicity trade-offs",
+        "Weeks 9–12: Deconvolution and image segmentation pipelines"
+      ]
+    },
+    {
+      "code": "ENV-225",
+      "title": "Climate Systems & Energy Transition",
+      "school": "sciences",
+      "department": "Environmental Science",
+      "level": "Undergraduate",
+      "credits": 3,
+      "instructor": "Prof. Claire Donovan",
+      "schedule": "Tue / Thu 11:30–12:50 · Observatory 101",
+      "seats": "76 / 85 enrolled",
+      "summary": "Radiative forcing, grid-scale storage modeling, watershed resilience, and regional decarbonization paths.",
+      "prerequisites": "None",
+      "syllabus": [
+        "Weeks 1–4: Atmospheric energy balance and ocean circulation",
+        "Weeks 5–8: Solar, wind, and battery dispatch simulation",
+        "Weeks 9–12: Municipal policy evaluation studio"
+      ]
+    },
+    {
+      "code": "MED-305",
+      "title": "Clinical Data Science & Privacy",
+      "school": "sciences",
+      "department": "Health Informatics",
+      "level": "Graduate",
+      "credits": 3,
+      "instructor": "Dr. Rachel Osei",
+      "schedule": "Wed 16:00–18:45 · Medical Commons 204",
+      "seats": "24 / 28 enrolled",
+      "summary": "De-identification standards, federated hospital modeling, HIPAA compliance, and longitudinal survival analysis.",
+      "prerequisites": "STAT-210 Applied Statistics",
+      "syllabus": [
+        "Weeks 1–4: Electronic health records and pseudonymization",
+        "Weeks 5–8: Survival curves and causal confounding",
+        "Weeks 9–12: Regulatory auditing and algorithmic fairness"
+      ]
+    },
+    {
+      "code": "ARCH-204",
+      "title": "Sustainable Timber & Acoustics Studio",
+      "school": "architecture",
+      "department": "Architecture",
+      "level": "Undergraduate",
+      "credits": 5,
+      "instructor": "Prof. Hannah Lindqvist",
+      "schedule": "Mon / Thu 13:30–16:30 · North Studio 3",
+      "seats": "22 / 24 enrolled",
+      "summary": "Mass-timber structural joinery, daylight modeling, and room acoustics for civic gathering spaces.",
+      "prerequisites": "ARCH-102 Spatial Composition",
+      "syllabus": [
+        "Weeks 1–4: Cross-laminated timber load paths and mockups",
+        "Weeks 5–8: Reverberation time measurement and baffle geometry",
+        "Weeks 9–12: Final juried architectural exhibition"
+      ]
+    },
+    {
+      "code": "ARCH-312",
+      "title": "Urban Infrastructure & Resilient Cities",
+      "school": "architecture",
+      "department": "Urban Planning",
+      "level": "Undergraduate",
+      "credits": 3,
+      "instructor": "Prof. Daniel Park",
+      "schedule": "Tue / Thu 09:00–10:20 · North Studio 1",
+      "seats": "39 / 45 enrolled",
+      "summary": "Transit corridors, passive cooling, public squares, and participatory housing policy in growing metros.",
+      "prerequisites": "ARCH-110 History of Cities",
+      "syllabus": [
+        "Weeks 1–4: Mobility mapping and pedestrian microclimates",
+        "Weeks 5–8: Stormwater parks and adaptive reuse zoning",
+        "Weeks 9–12: Regional development proposal review"
+      ]
+    },
+    {
+      "code": "DES-402",
+      "title": "Computational Fabrication & Robotics",
+      "school": "architecture",
+      "department": "Industrial Design",
+      "level": "Graduate",
+      "credits": 4,
+      "instructor": "Prof. Lukas Weber",
+      "schedule": "Fri 09:30–12:30 · Fab Lab Annex",
+      "seats": "14 / 16 enrolled",
+      "summary": "Parametric geometry, CNC milling, and robotic ceramic extrusion for custom architectural components.",
+      "prerequisites": "Portfolio review",
+      "syllabus": [
+        "Weeks 1–4: Parametric toolpaths and material tolerances",
+        "Weeks 5–8: Prototype milling and structural testing",
+        "Weeks 9–12: Full-scale pavilion assembly"
+      ]
+    },
+    {
+      "code": "ECON-202",
+      "title": "Empirical Macroeconomics & Monetary Policy",
+      "school": "economics",
+      "department": "Economics",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Dr. David Okafor",
+      "schedule": "Mon / Wed 13:00–14:20 · Keynes Hall 120",
+      "seats": "88 / 100 enrolled",
+      "summary": "Inflation dynamics, central bank instruments, sovereign debt, and reproducible time-series econometrics.",
+      "prerequisites": "ECON-101 Principles of Economics",
+      "syllabus": [
+        "Weeks 1–4: National accounting and labor market friction",
+        "Weeks 5–8: Interest rate rules and exchange rate regimes",
+        "Weeks 9–12: Policy memo workshop on live macro data"
+      ]
+    },
+    {
+      "code": "ECON-340",
+      "title": "Markets, Platforms & Antitrust",
+      "school": "economics",
+      "department": "Economics",
+      "level": "Undergraduate",
+      "credits": 3,
+      "instructor": "Prof. Sophia Chen",
+      "schedule": "Tue / Thu 15:00–16:20 · Keynes Hall 208",
+      "seats": "52 / 60 enrolled",
+      "summary": "Two-sided digital markets, auction design, network effects, and comparative competition enforcement.",
+      "prerequisites": "ECON-201 Microeconomics",
+      "syllabus": [
+        "Weeks 1–4: Platform pricing and switching costs",
+        "Weeks 5–8: Merger simulation and ad auction mechanics",
+        "Weeks 9–12: Case studies across EU and US rulings"
+      ]
+    },
+    {
+      "code": "POL-410",
+      "title": "Cybersecurity Governance & Digital Rights",
+      "school": "economics",
+      "department": "Public Policy",
+      "level": "Graduate",
+      "credits": 3,
+      "instructor": "Prof. Henrik Lind",
+      "schedule": "Thu 17:00–19:30 · Civic Center 305",
+      "seats": "29 / 32 enrolled",
+      "summary": "Incident disclosure mandates, cross-border data treaties, critical infrastructure resilience, and privacy law.",
+      "prerequisites": "None",
+      "syllabus": [
+        "Weeks 1–4: Global breach reporting regimes and GDPR/NIS2",
+        "Weeks 5–8: Vulnerability disclosure safe harbors",
+        "Weeks 9–12: Mock parliamentary policy hearing"
+      ]
+    },
+    {
+      "code": "STAT-210",
+      "title": "Statistical Inference & Causal Design",
+      "school": "economics",
+      "department": "Statistics",
+      "level": "Undergraduate",
+      "credits": 4,
+      "instructor": "Dr. Amit Patel",
+      "schedule": "Mon / Wed 09:30–10:50 · Euler 214",
+      "seats": "104 / 115 enrolled",
+      "summary": "Confidence calibration, regression diagnostics, randomized trials, and difference-in-differences estimation.",
+      "prerequisites": "MATH-105 Calculus I",
+      "syllabus": [
+        "Weeks 1–4: Sampling distributions and hypothesis testing",
+        "Weeks 5–8: Linear models, heteroskedasticity, and bootstrap",
+        "Weeks 9–12: Natural experiments and policy evaluation"
+      ]
+    },
+    {
+      "code": "HIST-218",
+      "title": "Science, Industry & Modern Society",
+      "school": "economics",
+      "department": "History & Humanities",
+      "level": "Undergraduate",
+      "credits": 3,
+      "instructor": "Prof. Eleanor Brooks",
+      "schedule": "Tue / Thu 14:00–15:20 · Main Hall 112",
+      "seats": "61 / 70 enrolled",
+      "summary": "How telegraph networks, public laboratories, and open computing standards reshaped civic institutions.",
+      "prerequisites": "None",
+      "syllabus": [
+        "Weeks 1–4: Nineteenth-century metrology and rail standards",
+        "Weeks 5–8: Mid-century university research partnerships",
+        "Weeks 9–12: Digital archives and contemporary institutions"
+      ]
+    }
+  ],
+  "research": [
+    {
+      "id": "cyber-deception",
+      "title": "Adaptive Cyber Deception & Privacy Lab",
+      "lead": "Dr. Elena Vance",
+      "funding": "$6.4M NSF & Industry Grants",
+      "focus": "Designing auditable honeypot routing engines, deterministic-plus-AI attack stories, and zero-PII session replay frameworks for academic and civic networks.",
+      "paper": "Vance et al. (2026) — \"Tamper-Evident Adaptive Decoy Selection Under Resource Gates\"",
+      "image": "/images/library-atrium.jpg"
+    },
+    {
+      "id": "robotics",
+      "title": "Center for Autonomous Systems",
+      "lead": "Prof. Kenji Takahashi",
+      "funding": "$11.2M Multi-Year Endowment",
+      "focus": "Dexterous manipulation, safe human-robot collaboration, and tactile sensing for clean-room manufacturing and laboratory automation.",
+      "paper": "Takahashi & Patel (2025) — \"Compliant Grasping with Low-Latency Tactile Priors\"",
+      "image": "/images/robotics-lab.jpg"
+    },
+    {
+      "id": "biomed",
+      "title": "Biomedical Imaging & Therapeutics Institute",
+      "lead": "Dr. Priya Subramanian",
+      "funding": "$14.8M NIH Collaborative Award",
+      "focus": "Next-generation optical microscopy, organ-on-a-chip diagnostics, and privacy-preserving longitudinal clinical datasets.",
+      "paper": "Subramanian et al. (2026) — \"Real-Time Subcellular Dynamics in Synthetic Micro-Tissues\"",
+      "image": "/images/biomed-research.jpg"
+    },
+    {
+      "id": "architecture",
+      "title": "Low-Carbon Architecture & Acoustics Lab",
+      "lead": "Prof. Hannah Lindqvist",
+      "funding": "$4.9M Sustainable Cities Fund",
+      "focus": "Engineered cross-laminated timber spans, natural ventilation modeling, and quiet civic auditoriums built for 100-year service life.",
+      "paper": "Lindqvist & Weber (2025) — \"Acoustic Attenuation Profiles of Slatted White Oak Shells\"",
+      "image": "/images/lecture-hall.jpg"
+    }
+  ],
+  "events": [
+    {
+      "date": "May 04",
+      "time": "16:00",
+      "title": "Annual Research & Innovation Symposium",
+      "location": "Main Auditorium · Open to Public",
+      "category": "Symposium"
+    },
+    {
+      "date": "May 09",
+      "time": "10:00",
+      "title": "Spring Undergraduate Campus Open House",
+      "location": "Student Union Courtyard",
+      "category": "Admissions"
+    },
+    {
+      "date": "May 14",
+      "time": "14:30",
+      "title": "Public Lecture: Auditable AI in Critical Infrastructure",
+      "location": "Turing Hall 108",
+      "category": "Lecture"
+    },
+    {
+      "date": "May 21",
+      "time": "18:00",
+      "title": "Architecture Studio Final Timber Exhibition",
+      "location": "North Studio Pavilion",
+      "category": "Exhibition"
+    }
+  ],
+  "resources": [
+    {
+      "code": "DOC-2026-01",
+      "title": "Academic Calendar 2026–2027",
+      "detail": "Term dates, registration deadlines, and examination schedules",
+      "format": "PDF · 1.2 MB",
+      "href": "/api/catalog"
+    },
+    {
+      "code": "DOC-2026-02",
+      "title": "Undergraduate Course Handbook",
+      "detail": "Degree requirements, credit transfers, and academic advising policies",
+      "format": "JSON/Web · Live",
+      "href": "/api/catalog"
+    },
+    {
+      "code": "DOC-2026-03",
+      "title": "Campus Safety & Responsible Research Policy",
+      "detail": "Ethical guidelines for authorized lab testing and privacy compliance",
+      "format": "PDF · 640 KB",
+      "href": "/api/status"
+    }
+  ]
+}

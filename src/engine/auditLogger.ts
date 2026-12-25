@@ -7,10 +7,27 @@ import type {
 
 export const GENESIS_HASH = '0'.repeat(64);
 
+function canonicalizeValue(value: unknown): unknown {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(canonicalizeValue);
+  const record = value as Record<string, unknown>;
+  const sorted: Record<string, unknown> = {};
+  for (const key of Object.keys(record).sort()) {
+    const val = record[key];
+    if (val !== undefined) {
+      sorted[key] = canonicalizeValue(val);
+    }
+  }
+  return sorted;
+}
+
 export function computeRecordHash(
   payload: Omit<DecisionRecord, 'record_hash'>,
 ): string {
-  return crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex');
+  return crypto
+    .createHash('sha256')
+    .update(JSON.stringify(canonicalizeValue(payload)))
+    .digest('hex');
 }
 
 export function createChainedDecisionRecord(

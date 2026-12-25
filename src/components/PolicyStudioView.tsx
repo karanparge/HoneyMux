@@ -136,7 +136,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
           type="button"
           disabled={!isAdmin || saving}
           onClick={() => void handleSave()}
-          className="px-4 py-2 rounded-lg bg-[#14B8A6] hover:bg-[#0D9488] text-[#042F2E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-45"
+          className="px-4 py-2 rounded-lg hm-btn-primary text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-45"
         >
           <Save className="w-3.5 h-3.5" />
           <span>{saving ? 'Saving...' : 'Save Policy & Context'}</span>
@@ -144,20 +144,20 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
       </div>
 
       {!isAdmin && (
-        <div className="text-xs text-[#94A3B8] bg-[#0E1420] border border-[#1E293B] rounded-lg px-4 py-2.5">
+        <div className="text-xs text-[#94A3B8] hm-surface rounded-xl px-4 py-2.5">
           Interactive simulation is open to all roles. Saving permanent changes requires Admin role.
         </div>
       )}
 
       {message && (
-        <div className="bg-[#0F2526] border border-[#115E59] text-[#CCFBF1] rounded-lg px-4 py-3 text-xs">
+        <div className="bg-[#0F2526]/90 border border-[#14B8A6]/35 text-[#CCFBF1] rounded-xl px-4 py-3 text-xs">
           {message}
         </div>
       )}
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Sliders Panel */}
-        <div className="xl:col-span-5 bg-[#0E1420] border border-[#1E293B] rounded-lg p-5 space-y-5">
+        <div className="xl:col-span-5 hm-surface rounded-xl p-5 space-y-5">
           <div>
             <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
               Target Session to Inspect
@@ -165,7 +165,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
             <select
               value={selectedSessionId}
               onChange={(e) => setSelectedSessionId(e.target.value)}
-              className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9] font-mono focus:outline-none focus:border-[#14B8A6]"
+              className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9] font-mono focus:outline-none focus:border-[#14B8A6]"
             >
               {data.sessions.map((s) => (
                 <option key={s.session_id} value={s.session_id}>
@@ -181,7 +181,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
               <select
                 value={profilerMode}
                 onChange={(e) => setProfilerMode(e.target.value as typeof profilerMode)}
-                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9]"
               >
                 <option value="gbdt_lightgbm_v1">GBDT (LightGBM-style)</option>
                 <option value="logreg_ml_v1">Multinomial LogReg</option>
@@ -193,7 +193,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
               <select
                 value={zone}
                 onChange={(e) => setZone(e.target.value as typeof zone)}
-                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-[#1E293B] text-xs text-[#F1F5F9]"
+                className="w-full px-3 py-2 rounded-md bg-[#0B111C] border border-slate-400/15 text-xs text-[#F1F5F9]"
               >
                 <option value="dmz">dmz</option>
                 <option value="internal">internal</option>
@@ -202,7 +202,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
             </div>
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-[#1E293B]">
+          <div className="space-y-3 pt-2 border-t border-slate-400/10">
             <div className="text-xs font-semibold text-[#E2E8F0]">Scoring Weights</div>
             {([
               ['w1', 'w1 · Behaviour Fit B(h,b)'],
@@ -230,7 +230,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
             ))}
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-[#1E293B]">
+          <div className="space-y-3 pt-2 border-t border-slate-400/10">
             <div className="text-xs font-semibold text-[#E2E8F0]">Environment Context</div>
             {[
               { label: 'Host CPU Utilization', val: cpu, set: setCpu },
@@ -281,7 +281,7 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
 
         {/* Live Breakdown & Explainability */}
         <div className="xl:col-span-7 space-y-6">
-          <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg p-5">
+          <div className="hm-surface rounded-xl p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
               <div>
                 <div className="text-xs text-[#94A3B8]">Recommended Selection</div>
@@ -328,11 +328,11 @@ export function PolicyStudioView({ data, onRefresh }: PolicyStudioViewProps) {
             </div>
           </div>
 
-          <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-            <div className="px-5 py-3 border-b border-[#1E293B] text-sm font-semibold text-[#F1F5F9]">
+          <div className="hm-surface rounded-xl overflow-hidden">
+            <div className="px-5 py-3 border-b border-slate-400/10 text-sm font-semibold text-[#F1F5F9]">
               Gated &amp; Rejected Candidates
             </div>
-            <div className="divide-y divide-[#1E293B] text-xs">
+            <div className="divide-y divide-slate-400/8 text-xs">
               {(preview?.decision.rejected_candidates || []).length === 0 ? (
                 <div className="px-5 py-4 text-[#64748B]">
                   All candidate decoys passed allowlist, health, CPU, and Scope Gate 5.6 checks.

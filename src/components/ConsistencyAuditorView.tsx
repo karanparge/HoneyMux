@@ -91,7 +91,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
             type="button"
             disabled={!canMutate || busy !== null}
             onClick={() => void runConsistency(false)}
-            className="px-3.5 py-2 rounded-lg bg-[#14B8A6] hover:bg-[#0D9488] text-[#042F2E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
+            className="px-3.5 py-2 rounded-lg hm-btn-primary text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${busy === 'consistency' ? 'animate-spin' : ''}`} />
             <span>Run Consistency Audit</span>
@@ -118,7 +118,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
       </div>
 
       {message && (
-        <div className="bg-[#0F2526] border border-[#115E59] text-[#CCFBF1] rounded-lg px-4 py-3 text-xs">
+        <div className="bg-[#0F2526]/90 border border-[#14B8A6]/35 text-[#CCFBF1] rounded-xl px-4 py-3 text-xs">
           {message}
         </div>
       )}
@@ -126,7 +126,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
       {/* Consistency Summary */}
       {activeReport && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-4 bg-[#0E1420] border border-[#1E293B] rounded-lg p-6 flex flex-col justify-between">
+          <div className="lg:col-span-4 hm-surface rounded-xl p-6 flex flex-col justify-between">
             <div>
               <div className="text-xs text-[#94A3B8]">Overall Coherence Score</div>
               <div className="mt-3 font-mono text-5xl font-semibold tabular-nums text-[#F1F5F9]">
@@ -144,16 +144,16 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
                 Status: {activeReport.overall_status} · {activeReport.drift_findings.length} drift finding(s)
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#1E293B] text-xs text-[#64748B] font-mono">
+            <div className="mt-6 pt-4 border-t border-slate-400/10 text-xs text-[#64748B] font-mono">
               Last checked {new Date(activeReport.checked_at).toLocaleString()}
             </div>
           </div>
 
-          <div className="lg:col-span-8 bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-[#1E293B] text-sm font-semibold text-[#F1F5F9]">
+          <div className="lg:col-span-8 hm-surface rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-400/10 text-sm font-semibold text-[#F1F5F9]">
               Six-Control Consistency Matrix
             </div>
-            <div className="divide-y divide-[#1E293B]">
+            <div className="divide-y divide-slate-400/8">
               {activeReport.checks.map((chk) => (
                 <div key={chk.id} className="px-5 py-3.5 flex items-start justify-between gap-4">
                   <div className="min-w-0">
@@ -191,7 +191,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#0B111C] text-[#94A3B8] border-b border-[#1E293B]">
+              <thead className="bg-[#0B111C]/75 text-[#94A3B8] border-b border-slate-400/10">
                 <tr>
                   <th className="text-left px-5 py-2.5 font-medium">Decoy</th>
                   <th className="text-left px-4 py-2.5 font-medium">Finding</th>
@@ -199,7 +199,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
                   <th className="text-left px-5 py-2.5 font-medium">Expected Baseline</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1E293B]">
+              <tbody className="divide-y divide-slate-400/8">
                 {activeReport.drift_findings.map((f) => (
                   <tr key={f.id}>
                     <td className="px-5 py-3 font-mono text-[#F87171]">{f.decoy_id}</td>
@@ -215,8 +215,8 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
       )}
 
       {/* Live Health Probe Latencies */}
-      <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#1E293B] flex items-center justify-between">
+      <div className="hm-surface rounded-xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-400/10 flex items-center justify-between">
           <div>
             <div className="text-sm font-semibold text-[#F1F5F9]">Live HTTP Health Probe Results</div>
             <div className="text-xs text-[#94A3B8]">
@@ -226,7 +226,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="bg-[#0B111C] text-[#94A3B8] border-b border-[#1E293B]">
+            <thead className="bg-[#0B111C]/75 text-[#94A3B8] border-b border-slate-400/10">
               <tr>
                 <th className="text-left px-5 py-2.5 font-medium">Decoy ID</th>
                 <th className="text-left px-4 py-2.5 font-medium">Target</th>
@@ -235,7 +235,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
                 <th className="text-left px-5 py-2.5 font-medium">Note</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1E293B]">
+            <tbody className="divide-y divide-slate-400/8">
               {probeResults.length === 0 ? (
                 data.context.decoys.map((d) => (
                   <tr key={d.id}>
@@ -269,8 +269,8 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
       </div>
 
       {/* Latest Self-Audit Report */}
-      <div className="bg-[#0E1420] border border-[#1E293B] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#1E293B] flex items-center justify-between gap-2">
+      <div className="hm-surface rounded-xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-400/10 flex items-center justify-between gap-2">
           <div className="text-sm font-semibold text-[#F1F5F9]">Platform Self-Audit Log</div>
           <button
             type="button"
@@ -281,7 +281,7 @@ export function ConsistencyAuditorView({ data, onRefresh }: ConsistencyAuditorVi
             Re-run Self-Audit
           </button>
         </div>
-        <div className="divide-y divide-[#1E293B]">
+        <div className="divide-y divide-slate-400/8">
           {(data.selfAuditReports[0]?.checks || []).map((c) => (
             <div key={c.id} className="px-5 py-3 flex items-start justify-between gap-3 text-xs">
               <div className="flex items-start gap-2.5">

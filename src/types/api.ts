@@ -15,6 +15,7 @@ import type {
   TrafficTimelinePoint,
 } from './deception.ts';
 import type { DecoyConsistencyReport } from '../engine/consistencyEngine.ts';
+import type { V2OverviewSnapshot } from './v2.ts';
 
 export type UserRole = 'admin' | 'analyst' | 'viewer';
 
@@ -66,4 +67,5 @@ export interface OverviewPayload {
   latestEvaluation: EvaluationReport | null;
   trafficTimeline: TrafficTimelinePoint[];
   compliance: ReportComplianceItem[];
+  v2?: V2OverviewSnapshot;
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { ContextSnapshot, DecisionRecord } from '../types/deception.ts';
 
 interface TopologyMapProps {
@@ -8,13 +8,14 @@ interface TopologyMapProps {
 }
 
 const DECOY_COORDS: Record<string, { y: number; short: string; tierLabel: string }> = {
-  opencanary_low: { y: 42, short: 'OpenCanary', tierLabel: 'Low interaction' },
-  cowrie_ssh: { y: 112, short: 'Cowrie SSH', tierLabel: 'Medium interaction' },
-  vuln_web_api: { y: 182, short: 'Vuln Web API', tierLabel: 'Medium interaction' },
-  isolated_kvm_vm: { y: 252, short: 'Isolated KVM VM', tierLabel: 'High interaction' },
+  opencanary_low: { y: 28, short: 'OpenCanary', tierLabel: 'Low tier' },
+  cowrie_ssh: { y: 100, short: 'Cowrie SSH', tierLabel: 'Medium tier' },
+  vuln_web_api: { y: 172, short: 'Vuln Web API', tierLabel: 'Medium tier' },
+  isolated_kvm_vm: { y: 244, short: 'Isolated KVM VM', tierLabel: 'High tier' },
 };
 
 export function TopologyMap({ context, decisions, onSelectDecoy }: TopologyMapProps) {
+  const [hoveredDecoy, setHoveredDecoy] = useState<string | null>(null);
   const counts = new Map<string, number>();
   for (const d of decisions) {
     counts.set(d.selected_decoy, (counts.get(d.selected_decoy) || 0) + 1);
@@ -25,105 +26,206 @@ export function TopologyMap({ context, decisions, onSelectDecoy }: TopologyMapPr
   return (
     <div className="w-full overflow-x-auto">
       <svg
-        viewBox="0 0 820 300"
-        className="w-full min-w-[640px] h-[270px]"
+        viewBox="0 0 840 318"
+        className="w-full min-w-[660px] h-[288px]"
         role="img"
         aria-label="Live attack-to-decoy routing topology"
       >
-        {/* Left Node: Threat Sources */}
-        <rect x="16" y="102" width="150" height="92" rx="8" fill="#111827" stroke="#1E293B" />
-        <text x="32" y="130" fill="#94A3B8" fontSize="11" fontFamily="Public Sans, sans-serif">
+        <defs>
+          <radialGradient id="hmPlaneAura" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="#14B8A6" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#14B8A6" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="hmHubFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#132234" />
+            <stop offset="100%" stopColor="#0C1422" />
+          </linearGradient>
+          <linearGradient id="hmControlFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#0F2A2C" />
+            <stop offset="100%" stopColor="#0B1623" />
+          </linearGradient>
+          <linearGradient id="hmEdgeActive" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#14B8A6" stopOpacity="0.65" />
+          </linearGradient>
+          <linearGradient id="hmIngressEdge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+
+        {/* Ambient glow behind Adaptive Control Plane */}
+        <ellipse cx="362" cy="159" rx="145" ry="98" fill="url(#hmPlaneAura)" />
+
+        {/* Subtle alignment grid dots */}
+        <g opacity="0.25">
+          {[195, 225, 495, 525].map((gx) =>
+            [52, 106, 159, 212, 266].map((gy) => (
+              <circle key={`${gx}-${gy}`} cx={gx} cy={gy} r="1" fill="#64748B" />
+            )),
+          )}
+        </g>
+
+        {/* Left Node: Threat Ingress */}
+        <rect
+          x="14"
+          y="108"
+          width="162"
+          height="102"
+          rx="12"
+          fill="url(#hmHubFill)"
+          stroke="rgba(56, 189, 248, 0.28)"
+          strokeWidth="1.2"
+        />
+        <text x="32" y="136" fill="#7DD3FC" fontSize="10.5" fontWeight="600" fontFamily="Public Sans, sans-serif">
           Ingress Layer
         </text>
-        <text x="32" y="152" fill="#F1F5F9" fontSize="13" fontWeight="600" fontFamily="Manrope, sans-serif">
-          Probes &amp; Webhooks
+        <text x="32" y="159" fill="#F8FAFC" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          Probes &amp; Baits
         </text>
-        <text x="32" y="174" fill="#2DD4BF" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <text x="32" y="180" fill="#94A3B8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
           /trap/* · /api/ingest
         </text>
+        <text x="32" y="196" fill="#64748B" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
+          HMAC pseudonymized
+        </text>
 
-        {/* Center Node: Profiler + Consistency Gate */}
-        <rect x="260" y="90" width="210" height="116" rx="8" fill="#111827" stroke="#14B8A6" strokeWidth="1.2" />
-        <text x="278" y="118" fill="#2DD4BF" fontSize="11" fontFamily="Public Sans, sans-serif">
+        {/* Animated Ingress Connector */}
+        <path
+          d="M 176 159 C 216 159, 220 159, 256 159"
+          fill="none"
+          stroke="url(#hmIngressEdge)"
+          strokeWidth="2"
+          strokeOpacity="0.45"
+        />
+        <path
+          d="M 176 159 C 216 159, 220 159, 256 159"
+          fill="none"
+          stroke="#5EEAD4"
+          strokeWidth="2"
+          className="hm-flow-line"
+        />
+        <polygon points="251,154 261,159 251,164" fill="#5EEAD4" />
+
+        {/* Center Node: ML Profiler + Consistency Gate */}
+        <rect
+          x="261"
+          y="96"
+          width="210"
+          height="126"
+          rx="14"
+          fill="url(#hmControlFill)"
+          stroke="#14B8A6"
+          strokeOpacity="0.72"
+          strokeWidth="1.4"
+        />
+        <text x="281" y="125" fill="#5EEAD4" fontSize="10.5" fontWeight="600" fontFamily="Public Sans, sans-serif">
           Adaptive Control Plane
         </text>
-        <text x="278" y="142" fill="#F1F5F9" fontSize="14" fontWeight="600" fontFamily="Manrope, sans-serif">
-          ML Profiler &amp; Selector
+        <text x="281" y="149" fill="#F8FAFC" fontSize="15" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          ML Profiler &amp; Policy
         </text>
-        <text x="278" y="164" fill="#94A3B8" fontSize="11" fontFamily="JetBrains Mono, monospace">
+        <line x1="281" y1="163" x2="451" y2="163" stroke="rgba(148,163,184,0.14)" />
+        <text x="281" y="182" fill="#CBD5E1" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
           Zone: {context.network_zone} · v{context.context_version}
         </text>
-        <text x="278" y="186" fill="#94A3B8" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          CPU: {Math.round(context.host_cpu_utilization * 100)}% · Gate 5.6:{' '}
-          {context.high_interaction_approved ? 'open' : 'locked'}
+        <text x="281" y="201" fill="#94A3B8" fontSize="10.5" fontFamily="JetBrains Mono, monospace">
+          CPU {Math.round(context.host_cpu_utilization * 100)}% · Gate 5.6:{' '}
+          <tspan fill={context.high_interaction_approved ? '#34D399' : '#FBBF24'}>
+            {context.high_interaction_approved ? 'open' : 'locked'}
+          </tspan>
         </text>
 
-        {/* Ingress connector */}
-        <path
-          d="M 166 148 C 210 148, 215 148, 260 148"
-          fill="none"
-          stroke="#14B8A6"
-          strokeWidth="1.75"
-        />
-        <polygon points="256,143 265,148 256,153" fill="#14B8A6" />
-
-        {/* Right Nodes: Decoys */}
+        {/* Right Nodes: Sandboxed Decoys */}
         {context.decoys.map((decoy) => {
-          const meta = DECOY_COORDS[decoy.id] || { y: 150, short: decoy.name, tierLabel: decoy.tier };
+          const meta = DECOY_COORDS[decoy.id] || {
+            y: 150,
+            short: decoy.name,
+            tierLabel: decoy.tier,
+          };
           const hitCount = counts.get(decoy.id) || 0;
+          const sharePct = Math.round((hitCount / totalDecisions) * 100);
           const isSelected = decoy.id === latestDecoy;
+          const isHovered = decoy.id === hoveredDecoy;
           const isBlocked =
             !decoy.allowlisted ||
             !decoy.healthy ||
             (decoy.tier === 'high' && !context.high_interaction_approved);
           const stroke = isBlocked
-            ? '#EF4444'
-            : isSelected
-              ? '#14B8A6'
+            ? isHovered
+              ? '#F43F5E'
+              : 'rgba(244, 63, 94, 0.45)'
+            : isSelected || isHovered
+              ? '#2DD4BF'
               : hitCount > 0
-                ? '#334155'
-                : '#1E293B';
-          const pathWidth = isSelected ? 2.2 : Math.max(1, (hitCount / totalDecisions) * 3.5);
-          const cy = meta.y + 24;
+                ? 'rgba(148, 163, 184, 0.24)'
+                : 'rgba(148, 163, 184, 0.14)';
+          const baseWidth = isSelected ? 2.4 : Math.max(1.2, (hitCount / totalDecisions) * 4);
+          const cy = meta.y + 27;
+          const pathD = `M 471 159 C 522 159, 522 ${cy}, 564 ${cy}`;
 
           return (
             <g
               key={decoy.id}
               onClick={() => onSelectDecoy?.(decoy.id)}
+              onMouseEnter={() => setHoveredDecoy(decoy.id)}
+              onMouseLeave={() => setHoveredDecoy(null)}
               className="cursor-pointer"
             >
               <path
-                d={`M 470 148 C 520 148, 520 ${cy}, 574 ${cy}`}
+                d={pathD}
                 fill="none"
-                stroke={isBlocked ? '#7F1D1D' : isSelected ? '#14B8A6' : '#334155'}
-                strokeWidth={pathWidth}
-                strokeDasharray={isBlocked ? '4 4' : undefined}
+                stroke={
+                  isBlocked
+                    ? 'rgba(244, 63, 94, 0.38)'
+                    : isSelected
+                      ? 'url(#hmEdgeActive)'
+                      : 'rgba(148, 163, 184, 0.28)'
+                }
+                strokeWidth={baseWidth}
+                strokeDasharray={isBlocked ? '4 5' : undefined}
               />
+              {isSelected && !isBlocked && (
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke="#99F6E4"
+                  strokeWidth="2"
+                  className="hm-flow-line"
+                />
+              )}
+
               <rect
-                x="574"
+                x="564"
                 y={meta.y}
-                width="230"
-                height="48"
-                rx="8"
-                fill={isSelected ? '#0F2526' : '#111827'}
+                width="260"
+                height="54"
+                rx="11"
+                fill={
+                  isSelected
+                    ? '#0F2528'
+                    : isHovered
+                      ? '#131D2E'
+                      : '#0E1523'
+                }
                 stroke={stroke}
-                strokeWidth={isSelected ? 1.5 : 1}
+                strokeWidth={isSelected || isHovered ? 1.5 : 1}
               />
               <text
-                x="590"
-                y={meta.y + 20}
-                fill="#F1F5F9"
+                x="582"
+                y={meta.y + 22}
+                fill="#F8FAFC"
                 fontSize="12.5"
-                fontWeight="600"
-                fontFamily="Manrope, sans-serif"
+                fontWeight="700"
+                fontFamily="Plus Jakarta Sans, sans-serif"
               >
                 {meta.short}
               </text>
               <text
-                x="590"
-                y={meta.y + 36}
-                fill={isBlocked ? '#F87171' : '#94A3B8'}
-                fontSize="10.5"
+                x="582"
+                y={meta.y + 40}
+                fill={isBlocked ? '#FDA4AF' : '#94A3B8'}
+                fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
                 {isBlocked
@@ -135,15 +237,25 @@ export function TopologyMap({ context, decisions, onSelectDecoy }: TopologyMapPr
                   : `${meta.tierLabel} · ${decoy.egress_isolated ? 'isolated' : 'drift'}`}
               </text>
               <text
-                x="788"
-                y={meta.y + 28}
+                x="808"
+                y={meta.y + 24}
                 textAnchor="end"
-                fill={isSelected ? '#2DD4BF' : '#CBD5E1'}
-                fontSize="12"
-                fontWeight="600"
+                fill={isSelected ? '#5EEAD4' : '#E2E8F0'}
+                fontSize="13.5"
+                fontWeight="700"
                 fontFamily="JetBrains Mono, monospace"
               >
                 {hitCount}
+              </text>
+              <text
+                x="808"
+                y={meta.y + 40}
+                textAnchor="end"
+                fill="#64748B"
+                fontSize="9.5"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                {decisions.length > 0 ? `${sharePct}%` : '—'}
               </text>
             </g>
           );

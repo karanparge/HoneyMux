@@ -54,6 +54,8 @@ import {
   listDecisionsOrdered,
   verifyStoredAuditChain,
 } from './auditService.ts';
+import type { BaitAssetRecord } from '../../types/v2.ts';
+import { correlateEventToV2, ensureV2Seeded } from './v2PipelineService.ts';
 
 export type PublicWebsite = Omit<MonitoredWebsite, 'integration_key'> & {
   key_prefix: string;
@@ -420,12 +422,15 @@ export async function ingestEventAndEvaluate(params: {
   eventType?: string;
   originMismatch?: boolean;
   csrfValid?: boolean;
+  matchedBait?: BaitAssetRecord | null;
 }): Promise<{
   event: NormalizedEvent;
   suspicious: boolean;
   alertCreated: SecurityAlert | null;
   interactionCreated: DecoyInteraction | null;
   selectedDecoy: string;
+  incidentId?: string | null;
+  sessionId?: string;
 }> {
   const now = new Date();
   const sourcePseudonym = pseudonymizeIp(params.sourceIp);
@@ -596,12 +601,39 @@ export async function ingestEventAndEvaluate(params: {
     });
   }
 
+  let v2Result: { incidentId: string | null; sessionId: string; baitHit: boolean } = {
+    incidentId: null,
+    sessionId: miniSessions[0].session_id,
+    baitHit: false,
+  };
+  try {
+    v2Result = await correlateEventToV2({
+      eventId: event.event_id,
+      eventTime: now,
+      websiteId: params.websiteId === 'live_trap_gateway' ? null : params.websiteId,
+      websiteName: params.websiteName,
+      sourcePseudonym: event.source_pseudonym,
+      decoyId: event.decoy_id,
+      targetService: event.target_service,
+      eventType: event.event_type,
+      features: event.features as unknown as Record<string, unknown>,
+      selectedDecoy: decision.selected_decoy,
+      matchedBait: params.matchedBait,
+      suspiciousOverride: suspicious,
+      sessionIdOverride: miniSessions[0].session_id,
+    });
+  } catch (err) {
+    console.error('HoneyMux 2.0 event correlation error:', err);
+  }
+
   return {
     event,
     suspicious,
     alertCreated,
     interactionCreated,
     selectedDecoy: decision.selected_decoy,
+    incidentId: v2Result.incidentId,
+    sessionId: v2Result.sessionId,
   };
 }
 
@@ -611,6 +643,7 @@ export async function ensureSeeded(): Promise<void> {
     const existingCtx = await db.select({ v: contextHistory.contextVersion }).from(contextHistory).limit(1);
     if (existingCtx.length > 0) {
       await loadActiveMlBundle();
+      await ensureV2Seeded();
       return;
     }
 
@@ -804,6 +837,7 @@ export async function ensureSeeded(): Promise<void> {
     }
 
     await runSelfAuditAndPersist();
+    await ensureV2Seeded();
   })().finally(() => {
     seedPromise = null;
   });
