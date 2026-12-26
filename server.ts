@@ -17,8 +17,16 @@ async function startServer() {
   app.use(securityHeaders);
   app.use(express.json({ limit: '2mb' }));
 
-  // Public downloadable documentation/notes (e.g. study notes PDF)
-  app.use('/downloads', express.static(path.resolve(process.cwd(), 'public', 'downloads')));
+  // Public downloadable documentation/notes (supports ?dl=1 for forced attachment download)
+  app.use('/downloads', (req, res, next) => {
+    if (req.query.dl === '1') {
+      const safeName = path.basename(req.path || 'download');
+      if (safeName && safeName !== '/') {
+        res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+      }
+    }
+    next();
+  }, express.static(path.resolve(process.cwd(), 'public', 'downloads')));
 
   // Public sandboxed canary trap routes capturing real requests directly into PostgreSQL
   app.use('/trap', trapRouter);
