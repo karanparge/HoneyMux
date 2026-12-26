@@ -34,7 +34,6 @@ import {
   setTrainedModelBundle,
   trainAllModels,
 } from '../../engine/mlModel.ts';
-import { generateSyntheticEvents } from '../../engine/syntheticGenerator.ts';
 import {
   evaluateDecoyConsistency,
   type DecoyConsistencyReport,
@@ -45,7 +44,6 @@ import {
   normalizePathCategory,
 } from '../../engine/eventCollector.ts';
 import {
-  generateIntegrationKey,
   isPseudonymSaltPersistent,
   pseudonymizeIp,
 } from '../crypto.ts';
@@ -647,7 +645,6 @@ export async function ensureSeeded(): Promise<void> {
       return;
     }
 
-    const now = Date.now();
     const ctx = createDefaultContext();
     await db.insert(contextHistory).values({
       contextVersion: ctx.context_version,
@@ -679,162 +676,8 @@ export async function ensureSeeded(): Promise<void> {
       weights: policy.weights,
     }).onConflictDoNothing();
 
-    // Generate cryptographically random hashed keys (zero hardcoded secrets!)
-    const seedSites = [
-      {
-        id: 'acme-commerce',
-        name: 'ACME Storefront Portal',
-        domain: 'shop.university-lab.local',
-        environment: 'staging',
-        decoys: ['opencanary_low', 'vuln_web_api', 'cowrie_ssh'],
-      },
-      {
-        id: 'employee-sso',
-        name: 'Campus Identity Gateway',
-        domain: 'sso.university-lab.local',
-        environment: 'staging',
-        decoys: ['opencanary_low', 'cowrie_ssh'],
-      },
-      {
-        id: 'partner-api',
-        name: 'Partner API Mesh',
-        domain: 'api.university-lab.local',
-        environment: 'local_lab',
-        decoys: ['vuln_web_api'],
-      },
-    ];
-
-    for (const s of seedSites) {
-      const k = generateIntegrationKey();
-      await db.insert(websites).values({
-        id: s.id,
-        name: s.name,
-        domain: s.domain,
-        environment: s.environment,
-        status: 'online',
-        monitoringEnabled: true,
-        health: 'healthy',
-        lastEventAt: new Date(now - 2 * 60 * 1000),
-        eventSources: { web_middleware: true, auth_logs: true, api_gateway: true, decoy_telemetry: true },
-        assignedDecoys: s.decoys,
-        integrationKeyHash: k.keyHash,
-        keyPrefix: k.keyPrefix,
-        totalEventsCollected: 12,
-        suspiciousEventsCollected: 5,
-      }).onConflictDoNothing();
-    }
-
     const bundle = trainAllModels({ seed: 42 });
     await persistMlBundle(bundle, 'benchmark_synthetic');
-
-    const seededEvents: NormalizedEvent[] = [
-      ...generateSyntheticEvents('reconnaissance', '10.10.0.11', now - 22 * 60 * 1000).map((e) => ({
-        ...e,
-        website_id: 'acme-commerce',
-        website_name: 'ACME Storefront Portal',
-        source_label: 'aegis_middleware' as const,
-      })),
-      ...generateSyntheticEvents('credential_probing', '10.10.0.12', now - 16 * 60 * 1000).map((e) => ({
-        ...e,
-        website_id: 'employee-sso',
-        website_name: 'Campus Identity Gateway',
-        source_label: 'aegis_middleware' as const,
-      })),
-      ...generateSyntheticEvents('exploitation', '10.10.0.13', now - 10 * 60 * 1000).map((e) => ({
-        ...e,
-        website_id: 'partner-api',
-        website_name: 'Partner API Mesh',
-        source_label: 'aegis_middleware' as const,
-      })),
-      ...generateSyntheticEvents('post_compromise', '10.10.0.14', now - 6 * 60 * 1000).map((e) => ({
-        ...e,
-        website_id: 'employee-sso',
-        website_name: 'Campus Identity Gateway',
-        source_label: 'decoy_trap' as const,
-      })),
-      ...generateSyntheticEvents('benign', '10.10.0.15', now - 2 * 60 * 1000).map((e) => ({
-        ...e,
-        website_id: 'acme-commerce',
-        website_name: 'ACME Storefront Portal',
-        source_label: 'aegis_middleware' as const,
-      })),
-    ];
-
-    for (const ev of seededEvents) {
-      await db.insert(events).values({
-        eventId: ev.event_id,
-        websiteId: ev.website_id ?? null,
-        websiteName: ev.website_name ?? null,
-        sourceLabel: ev.source_label || 'aegis_middleware',
-        eventTime: new Date(ev.event_time),
-        ingestionTime: new Date(ev.ingestion_time),
-        sourcePseudonym: ev.source_pseudonym,
-        decoyId: ev.decoy_id,
-        targetService: ev.target_service,
-        eventType: ev.event_type,
-        features: ev.features,
-      }).onConflictDoNothing();
-    }
-
-    await runPipelineForAllSessions();
-
-    const seedAlerts = [
-      {
-        id: 'alt-seed-01',
-        websiteId: 'partner-api',
-        websiteName: 'Partner API Mesh',
-        title: 'SQL Injection probe on /api/v1/users',
-        severity: 'critical',
-        stage: 'exploitation',
-        sourcePseudonym: seededEvents.find((e) => e.features.exploit_indicator)?.source_pseudonym || 'src_seed01',
-        path: '/api/v1/users',
-        status: 'open',
-        recommendedDecoy: 'vuln_web_api',
-      },
-      {
-        id: 'alt-seed-02',
-        websiteId: 'employee-sso',
-        websiteName: 'Campus Identity Gateway',
-        title: 'Repeated SSH / login credential stuffing',
-        severity: 'high',
-        stage: 'credential_probing',
-        sourcePseudonym: seededEvents.find((e) => e.features.auth_outcome === 'failed')?.source_pseudonym || 'src_seed02',
-        path: '/auth/login',
-        status: 'open',
-        recommendedDecoy: 'cowrie_ssh',
-      },
-    ];
-    for (const a of seedAlerts) {
-      await db.insert(securityAlerts).values(a).onConflictDoNothing();
-    }
-
-    const seedInteractions = [
-      {
-        id: 'dec-seed-01',
-        websiteId: 'partner-api',
-        websiteName: 'Partner API Mesh',
-        decoyId: 'vuln_web_api',
-        decoyName: 'Vulnerable Web API Container',
-        trapPath: '/trap/api/v1/users',
-        action: 'Payload Captured & Isolated',
-        payloadSummary: "GET /trap/api/v1/users?id=1' UNION SELECT null--",
-        sourcePseudonym: seedAlerts[0].sourcePseudonym,
-      },
-      {
-        id: 'dec-seed-02',
-        websiteId: 'employee-sso',
-        websiteName: 'Campus Identity Gateway',
-        decoyId: 'cowrie_ssh',
-        decoyName: 'Cowrie SSH/Telnet Medium Decoy',
-        trapPath: '/ssh',
-        action: 'Brute-force Session Redirected',
-        payloadSummary: 'Repeated root login failures isolated in Cowrie medium-interaction shell',
-        sourcePseudonym: seedAlerts[1].sourcePseudonym,
-      },
-    ];
-    for (const di of seedInteractions) {
-      await db.insert(decoyInteractions).values(di).onConflictDoNothing();
-    }
 
     await runSelfAuditAndPersist();
     await ensureV2Seeded();

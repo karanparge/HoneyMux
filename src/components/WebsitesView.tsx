@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, KeyRound, Play, Copy, Check, UserPlus, Trash2, ExternalLink, Download, Globe } from 'lucide-react';
+import { Plus, KeyRound, Play, Copy, Check, UserPlus, Trash2 } from 'lucide-react';
 import type { OverviewPayload, UserRole } from '../types/api.ts';
 import { authFetch } from '../lib/firebase.ts';
 
@@ -190,42 +190,6 @@ export function WebsitesView({ data, onRefresh }: WebsitesViewProps) {
         <p className="text-xs text-[#94A3B8] mt-1">
           Register your own sites, open the silent test targets, and control who can access HoneyMux
         </p>
-      </div>
-
-      {/* Featured Standalone Target: NovaCampus University */}
-      <div className="hm-surface hm-glow-teal rounded-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div className="flex items-start gap-3.5 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#14B8A6]/12 border border-[#14B8A6]/30 flex items-center justify-center text-[#5EEAD4] shrink-0">
-            <Globe className="w-5 h-5" />
-          </div>
-          <div className="space-y-1 min-w-0">
-            <div className="font-display text-base font-bold text-[#F8FAFC]">
-              NovaCampus University — Standalone Target
-            </div>
-            <p className="text-xs text-[#94A3B8] max-w-2xl leading-relaxed">
-              Full-featured research university website with 18-course searchable catalog, student &amp; faculty portal login, admissions form, built-in canaries, and dynamic Digital Bait Studio sync. Live preview forwards suspicious searches and failed logins straight into HoneyMux.
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <a
-            href="/novacampus/"
-            target="_blank"
-            rel="noreferrer"
-            className="hm-btn-primary px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 whitespace-nowrap"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>Open Live Preview</span>
-          </a>
-          <a
-            href="/downloads/novacampus-portal.zip"
-            download="novacampus-portal.zip"
-            className="px-3.5 py-2 rounded-lg bg-slate-900/60 border border-slate-400/20 hover:border-[#2DD4BF]/50 text-xs font-medium text-[#E2E8F0] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download Standalone (.zip)</span>
-          </a>
-        </div>
       </div>
 
       {message && (

@@ -5,7 +5,6 @@ import { createServer as createViteServer } from 'vite';
 import { securityHeaders } from './src/middleware/rateLimit.ts';
 import { trapRouter } from './src/server/routes/traps.ts';
 import { apiRouter } from './src/server/routes/api.ts';
-import { novacampusPreviewRouter } from './src/server/routes/novacampusPreview.ts';
 
 async function startServer() {
   const app = express();
@@ -30,9 +29,6 @@ async function startServer() {
 
   // Public sandboxed canary trap routes capturing real requests directly into PostgreSQL
   app.use('/trap', trapRouter);
-
-  // Live preview of the standalone NovaCampus University website (telemetry wired into HoneyMux)
-  app.use('/novacampus', novacampusPreviewRouter);
 
   // Modular REST API (Firebase Auth RBAC + PostgreSQL persistence)
   app.use('/api', apiRouter);
