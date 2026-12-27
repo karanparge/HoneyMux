@@ -170,8 +170,11 @@ export function buildDeterministicRuleSummary(params: {
   const evidenceEventIds: string[] = [];
 
   for (const ev of ordered) {
-    if (ev.attackType) attackTypeSet.add(ev.attackType);
-    else if (ev.suspicious && ev.eventType !== 'http_request') attackTypeSet.add(ev.eventType);
+    if (ev.attackType && ev.attackType.trim().toLowerCase() !== 'none') {
+      attackTypeSet.add(ev.attackType.trim());
+    } else if (ev.suspicious && ev.eventType !== 'http_request' && ev.eventType.toLowerCase() !== 'none') {
+      attackTypeSet.add(ev.eventType);
+    }
     if (ev.path) pathSet.add(redactText(ev.path, 120));
     if (ev.targetService) serviceSet.add(ev.targetService);
     if (ev.isBaitHit && ev.baitName) baitNameSet.add(ev.baitName);

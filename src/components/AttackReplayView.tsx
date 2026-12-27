@@ -261,14 +261,19 @@ export function AttackReplayView({
                   </button>
                   <button
                     type="button"
-                    disabled={detail.events.length === 0}
+                    disabled={detail.events.length <= 1}
                     onClick={() => {
                       if (currentIndex >= detail.events.length - 1 && !playing) {
                         setCurrentIndex(0);
                       }
                       setPlaying((p) => !p);
                     }}
-                    className="hm-btn-primary px-4 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40"
+                    title={
+                      detail.events.length <= 1
+                        ? 'This session has only 1 recorded frame. Multiple events are needed to animate playback.'
+                        : undefined
+                    }
+                    className="hm-btn-primary px-4 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                     <span>{playing ? 'Pause' : 'Play'}</span>
@@ -288,6 +293,11 @@ export function AttackReplayView({
                   <span className="font-mono text-xs text-[#94A3B8] ml-2 tabular-nums">
                     Frame {detail.events.length > 0 ? currentIndex + 1 : 0} / {detail.events.length}
                   </span>
+                  {detail.events.length === 1 && (
+                    <span className="text-[11px] text-[#FBBF24] ml-2">
+                      Single-frame session — send more requests from this visitor to animate replay
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1.5 text-xs">

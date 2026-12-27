@@ -1,0 +1,527 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R ] /Count 5 >>
+endobj
+5 0 obj
+<< /Length 5849 >>
+stream
+0.040 0.080 0.140 rg 0.00 641.89 595.28 200.00 re f
+0.050 0.580 0.530 rg 0.00 641.89 595.28 5.00 re f
+0.350 0.900 0.840 rg BT /F2 9.00 Tf 44.00 791.89 Td (HONEYMUX 2.0  +  NOVACAMPUS UNIVERSITY) Tj ET
+1.000 1.000 1.000 rg BT /F2 28.00 Tf 44.00 748.89 Td (Complete Local Setup) Tj ET
+1.000 1.000 1.000 rg BT /F2 28.00 Tf 44.00 716.89 Td (& Deployment Guide) Tj ET
+0.800 0.860 0.930 rg BT /F1 10.20 Tf 44.00 684.89 Td (Step-by-step installation, PostgreSQL setup, clean-start mode, standalone) Tj ET
+0.800 0.860 0.930 rg BT /F1 10.20 Tf 44.00 669.89 Td (NovaCampus integration, live verification, and troubleshooting for local demos.) Tj ET
+0.965 0.975 0.988 rg 0.860 0.890 0.930 RG 0.70 w 44.00 559.89 120.82 56.00 re B
+0.420 0.480 0.560 rg BT /F2 6.40 Tf 53.00 599.89 Td (HONEYMUX PORT) Tj ET
+0.040 0.080 0.140 rg BT /F2 11.40 Tf 53.00 581.89 Td (localhost:3000) Tj ET
+0.050 0.580 0.530 rg BT /F1 7.10 Tf 53.00 568.89 Td (React + Express + TS) Tj ET
+0.965 0.975 0.988 rg 0.860 0.890 0.930 RG 0.70 w 172.82 559.89 120.82 56.00 re B
+0.420 0.480 0.560 rg BT /F2 6.40 Tf 181.82 599.89 Td (NOVACAMPUS PORT) Tj ET
+0.040 0.080 0.140 rg BT /F2 11.40 Tf 181.82 581.89 Td (localhost:4000) Tj ET
+0.050 0.580 0.530 rg BT /F1 7.10 Tf 181.82 568.89 Td (Separate project folder) Tj ET
+0.965 0.975 0.988 rg 0.860 0.890 0.930 RG 0.70 w 301.64 559.89 120.82 56.00 re B
+0.420 0.480 0.560 rg BT /F2 6.40 Tf 310.64 599.89 Td (POSTGRES TABLES) Tj ET
+0.040 0.080 0.140 rg BT /F2 11.40 Tf 310.64 581.89 Td (22 Tables) Tj ET
+0.050 0.580 0.530 rg BT /F1 7.10 Tf 310.64 568.89 Td (13 Core v1 + 9 v2) Tj ET
+0.965 0.975 0.988 rg 0.860 0.890 0.930 RG 0.70 w 430.46 559.89 120.82 56.00 re B
+0.420 0.480 0.560 rg BT /F2 6.40 Tf 439.46 599.89 Td (DEFAULT STATE) Tj ET
+0.040 0.080 0.140 rg BT /F2 11.40 Tf 439.46 581.89 Td (Clean Start) Tj ET
+0.050 0.580 0.530 rg BT /F1 7.10 Tf 439.46 568.89 Td (0 fake sites / events) Tj ET
+0.050 0.580 0.530 rg BT /F2 8.80 Tf 44.00 535.89 Td (WHAT THIS MANUAL COVERS) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 497.89 m 551.28 497.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 513.89 Td (01) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 513.89 Td (Prerequisites & Recommended Folder Layout) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 502.89 Td (Node.js, PostgreSQL, keeping HoneyMux and NovaCampus fully separate) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 464.89 m 551.28 464.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 480.89 Td (02) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 480.89 Td (PostgreSQL Database & Role Setup) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 469.89 Td (Install, create database, user/admin roles, and verify connection) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 431.89 m 551.28 431.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 447.89 Td (03) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 447.89 Td (HoneyMux 2.0 Environment \(.env\) & Firebase Auth) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 436.89 Td (Every variable explained, persistent HMAC salt, localhost domain setup) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 398.89 m 551.28 398.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 414.89 Td (04) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 414.89 Td (Install, Push 22-Table Schema & Launch HoneyMux) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 403.89 Td (Commands, clean-start verification, and what stays preconfigured) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 365.89 m 551.28 365.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 381.89 Td (05) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 381.89 Td (Move & Run Standalone NovaCampus \(Port 4000\)) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 370.89 Td (Independent install, .env setup, and demo portal credentials) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 332.89 m 551.28 332.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 348.89 Td (06) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 348.89 Td (Register & Connect NovaCampus via X-Aegis-Key) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 337.89 Td (Wire live telemetry ingestion and 60-second Digital Bait sync) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 299.89 m 551.28 299.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 315.89 Td (07) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 315.89 Td (End-to-End Local Test & Live Demo Walkthrough) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 304.89 Td (Prove 0 -> real detections, Attack Stories, Bait hits & Attack Replay) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 266.89 m 551.28 266.89 l S
+0.050 0.580 0.530 rg BT /F3 9.00 Tf 46.00 282.89 Td (08) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.60 Tf 70.00 282.89 Td (Troubleshooting & Quick Command Cheat Sheet) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 70.00 271.89 Td (Fixes for the most common local startup, DB, auth & sync errors) Tj ET
+0.910 0.980 0.970 rg 0.450 0.800 0.760 RG 0.75 w 44.00 176.29 507.28 67.60 re B
+0.050 0.580 0.530 rg BT /F2 6.80 Tf 54.00 232.39 Td (ARCHITECTURE NOTE -- CLEAN SEPARATION) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 220.89 Td (HoneyMux 2.0 and NovaCampus University are two completely independent applications. The embedded /novacampus preview and) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 209.49 Td (hardcoded demo cards have been removed from HoneyMux, and clean-start mode ensures HoneyMux opens with zero fake websites,) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 198.09 Td (events, Attack Stories, or Attack Replays. Every event you see during your demo comes from real requests sent from) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 186.69 Td (NovaCampus.) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 34.00 m 551.28 34.00 l S
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 44.00 23.00 Td (HoneyMux 2.0 + Standalone NovaCampus University Local Guide) Tj ET
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 514.49 23.00 Td (Page 1 of 5) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 8071 >>
+stream
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 783.89 Td (SECTION 01) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 769.89 Td (Prerequisites & Recommended Folder Layout) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 763.89 m 551.28 763.89 l S
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 751.89 Td (Install these tools before starting either project. Both HoneyMux 2.0 and NovaCampus run locally on Windows, macOS, or Linux.) Tj ET
+0.080 0.130 0.220 rg 44.00 718.02 507.28 17.00 re f
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 49.00 723.52 Td (REQUIREMENT) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 170.75 723.52 Td (RECOMMENDED VERSION) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 312.79 723.52 Td (WHERE TO GET / VERIFY) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 701.42 m 551.28 701.42 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 707.52 Td (Node.js \(LTS\)) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 170.75 707.52 Td (v20.x or v22.x LTS) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 312.79 707.52 Td (nodejs.org  |  Verify with: node -v) Tj ET
+0.965 0.975 0.988 rg 44.00 684.82 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 684.82 m 551.28 684.82 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 690.92 Td (npm) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 170.75 690.92 Td (v10.x+ \(bundled with Node\)) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 312.79 690.92 Td (Verify with: npm -v) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 668.22 m 551.28 668.22 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 674.32 Td (PostgreSQL) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 170.75 674.32 Td (v15 or v16+) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 312.79 674.32 Td (postgresql.org or apt install postgresql) Tj ET
+0.965 0.975 0.988 rg 44.00 651.62 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 651.62 m 551.28 651.62 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 657.72 Td (Git \(optional\)) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 170.75 657.72 Td (Latest) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 312.79 657.72 Td (Useful for local backups / version control) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 635.02 m 551.28 635.02 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 641.12 Td (Modern Browser) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 170.75 641.12 Td (Chrome, Edge, or Firefox) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 312.79 641.12 Td (Required for Firebase Google Sign-In popup) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.50 Tf 44.00 625.02 Td (Recommended Clean Folder Structure) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 613.52 Td (Keep NovaCampus completely outside your HoneyMux folder so both projects operate like separate real-world systems:) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 521.65 507.28 75.00 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 583.65 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 587.45 Td (EXAMPLE LOCAL WORKSPACE) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 574.15 Td (Desktop/honeymux-demo/) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 563.75 Td (honeymux/              <-- HoneyMux 2.0 Defender Platform \(port 3000\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 553.35 Td (src/  server.ts  package.json  .env  firebase-applet-config.json) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 542.95 Td (novacampus-portal/     <-- Standalone Target Website \(port 4000\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 532.55 Td (server.js  public/  package.json  .env) Tj ET
+0.910 0.980 0.970 rg 0.450 0.800 0.760 RG 0.75 w 44.00 469.85 507.28 44.80 re B
+0.050 0.580 0.530 rg BT /F2 6.80 Tf 54.00 503.15 Td (MOVING AN EXISTING NOVACAMPUS FOLDER) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 491.65 Td (If novacampus-portal/ is currently inside your downloaded honeymux/ folder, simply move it next to honeymux/ as shown above.) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 480.25 Td (HoneyMux no longer references novacampus-portal/ anywhere in its server or UI.) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 454.85 Td (SECTION 02) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 440.85 Td (PostgreSQL Database & Role Setup) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 434.85 m 551.28 434.85 l S
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 422.85 Td (HoneyMux stores all 22 tables \(events, sessions, ML models, policy snapshots, SHA-256 decisions, Attack Stories, Digital Baits,) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 410.99 Td (and Attack Replays\) in PostgreSQL. Start PostgreSQL first:) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 394.12 Td (-  Windows:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 93.95 394.12 Td ( Open Services -> start postgresql-x64-16 \(or use pgAdmin 4 / SQL Shell psql\).) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 380.89 Td (-  macOS \(Homebrew\):) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 140.57 380.89 Td ( brew install postgresql@16  &&  brew services start postgresql@16) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 367.67 Td (-  Linux \(Ubuntu/Debian\):) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 152.16 367.67 Td ( sudo apt update && sudo apt install -y postgresql && sudo systemctl start postgresql) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.50 Tf 44.00 351.45 Td (Create the Database and Roles \(Run inside psql as superuser\)) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 212.95 507.28 127.00 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 326.95 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 330.75 Td (SQL SETUP COMMANDS) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 317.45 Td (CREATE DATABASE honeymux;) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 307.05 Td (CREATE USER honeymux_app WITH PASSWORD 'choose_a_strong_password';) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 296.65 Td () Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 286.25 Td (\\c honeymux) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 275.85 Td (GRANT ALL PRIVILEGES ON DATABASE honeymux TO honeymux_app;) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 265.45 Td (GRANT ALL ON SCHEMA public TO honeymux_app;) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 255.05 Td (ALTER DEFAULT PRIVILEGES IN SCHEMA public) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 244.65 Td (GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO honeymux_app;) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 234.25 Td (ALTER DEFAULT PRIVILEGES IN SCHEMA public) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 223.85 Td (GRANT USAGE, SELECT ON SEQUENCES TO honeymux_app;) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 172.55 507.28 33.40 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 192.95 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 196.75 Td (VERIFY DATABASE CONNECTION) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 183.45 Td (psql -h 127.0.0.1 -U honeymux_app -d honeymux -c "SELECT current_database\(\), current_user;" ) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 44.00 165.55 Td (Tip: Set SQL_ADMIN_USER to postgres \(with your postgres password\) for drizzle-kit schema pushes, and SQL_USER to honeymux_app) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.00 Tf 44.00 154.51 Td (\(or postgres locally\).) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 130.47 Td (SECTION 03) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 116.47 Td (HoneyMux 2.0 Environment \(.env\) & Firebase Auth) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 110.47 m 551.28 110.47 l S
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 98.47 Td (Inside your honeymux/ folder, copy .env.example to .env and generate a persistent salt:) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 807.89 m 551.28 807.89 l S
+0.420 0.480 0.560 rg BT /F2 7.00 Tf 44.00 813.89 Td (HONEYMUX 2.0  |  LOCAL SETUP & DEMO MANUAL) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.00 Tf 472.46 813.89 Td (CLEAN-START EDITION) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 34.00 m 551.28 34.00 l S
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 44.00 23.00 Td (HoneyMux 2.0 + Standalone NovaCampus University Local Guide) Tj ET
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 514.49 23.00 Td (Page 2 of 5) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 9666 >>
+stream
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 748.09 507.28 43.80 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 778.89 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 782.69 Td (COPY TEMPLATE & GENERATE 32-BYTE HEX SALT) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 769.39 Td (cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 758.99 Td (node -e "console.log\(require\('crypto'\).randomBytes\(32\).toString\('hex'\)\)" ) Tj ET
+0.080 0.130 0.220 rg 44.00 724.09 507.28 17.00 re f
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 49.00 729.59 Td (VARIABLE) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 185.97 729.59 Td (REQUIRED) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 251.91 729.59 Td (LOCAL EXAMPLE / PURPOSE) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 707.49 m 551.28 707.49 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 713.59 Td (SQL_HOST) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 713.59 Td (Yes) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 713.59 Td (127.0.0.1 \(your local PostgreSQL host\)) Tj ET
+0.965 0.975 0.988 rg 44.00 690.89 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 690.89 m 551.28 690.89 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 696.99 Td (SQL_DB_NAME) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 696.99 Td (Yes) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 696.99 Td (honeymux \(must match created database name\)) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 674.29 m 551.28 674.29 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 680.39 Td (SQL_USER) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 680.39 Td (Yes) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 680.39 Td (honeymux_app \(runtime DB user\)) Tj ET
+0.965 0.975 0.988 rg 44.00 657.69 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 657.69 m 551.28 657.69 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 663.79 Td (SQL_PASSWORD) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 663.79 Td (Yes) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 663.79 Td (Password created for SQL_USER) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 641.09 m 551.28 641.09 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 647.19 Td (SQL_ADMIN_USER) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 647.19 Td (Yes*) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 647.19 Td (postgres \(*required by drizzle-kit push\)) Tj ET
+0.965 0.975 0.988 rg 44.00 624.49 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 624.49 m 551.28 624.49 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 630.59 Td (SQL_ADMIN_PASSWORD) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 630.59 Td (Yes*) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 630.59 Td (Password for SQL_ADMIN_USER) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 607.89 m 551.28 607.89 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 613.99 Td (LAB_PSEUDONYM_SALT) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 613.99 Td (Yes) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 613.99 Td (64-char hex string from command above) Tj ET
+0.965 0.975 0.988 rg 44.00 591.29 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 591.29 m 551.28 591.29 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 597.39 Td (INITIAL_ADMIN_EMAIL) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 597.39 Td (Yes) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 597.39 Td (Your Google sign-in email \(primary owner admin\)) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 574.69 m 551.28 574.69 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 580.79 Td (APP_URL) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 580.79 Td (Recommended) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 580.79 Td (http://localhost:3000) Tj ET
+0.965 0.975 0.988 rg 44.00 547.99 507.28 26.70 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 547.99 m 551.28 547.99 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 564.19 Td (GEMINI_API_KEY) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 185.97 564.19 Td (Optional) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 564.19 Td (Enables Layer 2 AI prose in Attack Stories. Without it, Layer 1 deterministic rules) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 251.91 554.09 Td (work automatically.) Tj ET
+0.080 0.120 0.190 rg BT /F2 9.50 Tf 44.00 537.99 Td (Firebase Google Sign-In Checklist for Localhost) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 526.49 Td (-  Keep config file:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 122.51 526.49 Td ( Keep firebase-applet-config.json in the honeymux/ root \(client + firebase-admin both read projectId from it) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 58.00 515.07 Td (-- no service-account JSON key is needed just to verify ID tokens\).) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 501.84 Td (-  Authorize localhost:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 138.72 501.84 Td ( Firebase Console -> Authentication -> Settings -> Authorized domains -> confirm localhost is listed, or) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 58.00 490.42 Td (login fails with auth/unauthorized-domain.) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 477.19 Td (-  Strict RBAC Allowlist:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 147.79 477.19 Td ( Only INITIAL_ADMIN_EMAIL \(plus emails added in Websites & RBAC\) can access HoneyMux.) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 455.97 Td (SECTION 04) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 441.97 Td (Install, Push 22-Table Schema & Launch HoneyMux) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 435.97 m 551.28 435.97 l S
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 369.77 507.28 54.20 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 410.97 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 414.77 Td (TERMINAL \(INSIDE HONEYMUX/\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 401.47 Td (npm install) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 391.07 Td (npx drizzle-kit push --config src/db/drizzle.config.ts   # Creates all 22 tables \(one-time\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 380.67 Td (npm run dev                                              # Opens on http://localhost:3000) Tj ET
+0.910 0.980 0.970 rg 0.450 0.800 0.760 RG 0.75 w 44.00 306.57 507.28 56.20 re B
+0.050 0.580 0.530 rg BT /F2 6.80 Tf 54.00 351.27 Td (EXPECTED CLEAN-START STATE ON FIRST LOAD) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 339.77 Td (When you open http://localhost:3000 and sign in with Google, HoneyMux starts cleanly: 0 websites, 0 events, 0 Attack Stories, 0) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 328.37 Td (Attack Replays, and 0 alerts. It initializes only what the engine needs: default context v1.0.0, active policy weights, 3 trained ML) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 316.97 Td (models \(seed 42: Rule, LogReg, GBDT\), the 4 built-in /trap/* canary baits \(0 hits\), and your owner admin allowlist.) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 255.77 507.28 43.80 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 286.57 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 290.37 Td (OPTIONAL HEALTH CHECK \(SECOND TERMINAL\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 277.07 Td (curl -i http://127.0.0.1:3000/trap/health    # Expect HTTP 200) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 266.67 Td (curl -i http://127.0.0.1:3000/api/overview   # Expect HTTP 401 \(auth gate active\)) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 240.77 Td (SECTION 05) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 226.77 Td (Move & Run Standalone NovaCampus \(Port 4000\)) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 220.77 m 551.28 220.77 l S
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 208.77 Td (NovaCampus University is a completely standalone Express app with zero HoneyMux imports. Use your moved) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.60 Tf 44.00 196.90 Td (novacampus-portal/ folder or extract novacampus-portal.zip outside honeymux/.) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 125.83 507.28 54.20 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 167.03 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 170.83 Td (TERMINAL \(INSIDE NOVACAMPUS-PORTAL/\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 157.53 Td (npm install) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 147.13 Td (cp .env.example .env            # Windows PowerShell: Copy-Item .env.example .env) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 136.73 Td (npm start                       # Opens at http://localhost:4000) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 54.23 507.28 64.60 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 105.83 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 109.63 Td (NOVACAMPUS-PORTAL/.ENV) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 96.33 Td (PORT=4000) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 85.93 Td (HONEYMUX_URL=http://127.0.0.1:3000) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 75.53 Td (AEGIS_KEY=                      # Paste key from Section 06 below) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 65.13 Td (BAIT_SYNC_INTERVAL_SEC=60) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 807.89 m 551.28 807.89 l S
+0.420 0.480 0.560 rg BT /F2 7.00 Tf 44.00 813.89 Td (HONEYMUX 2.0  |  LOCAL SETUP & DEMO MANUAL) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.00 Tf 472.46 813.89 Td (CLEAN-START EDITION) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 34.00 m 551.28 34.00 l S
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 44.00 23.00 Td (HoneyMux 2.0 + Standalone NovaCampus University Local Guide) Tj ET
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 514.49 23.00 Td (Page 3 of 5) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 11002 >>
+stream
+0.080 0.130 0.220 rg 44.00 774.89 507.28 17.00 re f
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 49.00 780.39 Td (DEMO ROLE) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 120.02 780.39 Td (EMAIL) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 277.28 780.39 Td (PASSWORD) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 383.80 780.39 Td (PURPOSE) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 758.29 m 551.28 758.29 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 764.39 Td (Student) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 120.02 764.39 Td (demo.student@novacampus.edu) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 277.28 764.39 Td (NovaCampus2026!) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 383.80 764.39 Td (Normal baseline portal login & dashboard) Tj ET
+0.965 0.975 0.988 rg 44.00 741.69 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 741.69 m 551.28 741.69 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 747.79 Td (Faculty) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 120.02 747.79 Td (e.vance@novacampus.edu) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 277.28 747.79 Td (Faculty2026!) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 383.80 747.79 Td (Secondary realistic login account) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 726.69 Td (SECTION 06) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 712.69 Td (Register & Connect NovaCampus via X-Aegis-Key) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 706.69 m 551.28 706.69 l S
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 694.69 Td (-  Step 1:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 85.72 694.69 Td ( Open HoneyMux at http://localhost:3000 and sign in as admin.) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 681.47 Td (-  Step 2:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 85.72 681.47 Td ( Go to Websites -> Add Website: Name = NovaCampus University, Domain = localhost:4000, Environment = local_lab.) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 668.24 Td (-  Step 3:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 85.72 668.24 Td ( Click Register Website. Copy the ONE-TIME secret key starting with aegis_ \(only its SHA-256 hash is stored in) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 58.00 656.82 Td (PostgreSQL\).) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 643.59 Td (-  Step 4:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 85.72 643.59 Td ( Paste it into novacampus-portal/.env as AEGIS_KEY=aegis_... \(no quotes or spaces\).) Tj ET
+0.080 0.120 0.190 rg BT /F2 8.40 Tf 48.00 630.37 Td (-  Step 5:) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 85.72 630.37 Td ( Restart NovaCampus \(Ctrl+C, then npm start\). It syncs active baits from GET /api/baits/active every 60 seconds) Tj ET
+0.200 0.250 0.330 rg BT /F1 8.40 Tf 58.00 618.95 Td (and forwards telemetry to POST /api/ingest/site via X-Aegis-Key.) Tj ET
+1.000 0.970 0.900 rg 0.880 0.720 0.350 RG 0.75 w 44.00 549.52 507.28 56.20 re B
+0.480 0.320 0.040 rg BT /F2 6.80 Tf 54.00 594.22 Td (HOW TELEMETRY FLOWS BETWEEN BOTH SERVERS) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 582.72 Td (When a visitor runs a suspicious catalog search, fails login, or hits a canary on localhost:4000, NovaCampus strips sensitive fields) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 571.32 Td (\(like passwords\) and sends a POST to http://127.0.0.1:3000/api/ingest/site with X-Aegis-Key. HoneyMux runs detection + ML +) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 559.92 Td (Policy Gate 5.6 + SHA-256 audit logging, and updates Attack Stories and Attack Replay.) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 534.52 Td (SECTION 07) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 520.52 Td (End-to-End Local Test & Live Demo Walkthrough) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 514.52 m 551.28 514.52 l S
+0.080 0.130 0.220 rg 44.00 485.52 507.28 17.00 re f
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 49.00 491.02 Td (STEP) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 125.09 491.02 Td (ACTION ON NOVACAMPUS \(PORT 4000\)) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 343.22 491.02 Td (WHAT TO VERIFY IN HONEYMUX \(PORT 3000\)) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 458.82 m 551.28 458.82 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 475.02 Td (1. Baseline) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 475.02 Td (Browse courses & log in as demo.student@novacampus.edu /) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 464.92 Td (NovaCampus2026!.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 475.02 Td (Benign events recorded; zero noisy Attack Stories) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 464.92 Td (created.) Tj ET
+0.965 0.975 0.988 rg 44.00 442.22 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 442.22 m 551.28 442.22 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 448.32 Td (2. SQLi Probe) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 448.32 Td (Search  ' OR '1'='1' --  in Course Catalog search.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 448.32 Td (Overview & Alerts flag sqli \(exploitation\); decoy selected.) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 415.52 m 551.28 415.52 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 431.72 Td (3. Login Burst) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 431.72 Td (Submit 4-5 wrong passwords at the portal login.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 431.72 Td (Grouped into credential_probing; passwords shown as) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 421.62 Td ([REDACTED].) Tj ET
+0.965 0.975 0.988 rg 44.00 398.92 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 398.92 m 551.28 398.92 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 405.02 Td (4. Built-in Canary) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 405.02 Td (Visit http://localhost:4000/.env or /backups/db.sql.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 405.02 Td (Canary hit logged into same 6-hour incident window.) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 362.12 m 551.28 362.12 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 388.42 Td (5. Custom Bait) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 388.42 Td (Create a bait in Bait Studio \(e.g.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 378.32 Td (/secrets/service_tokens.json\). Wait up to 60s \(or restart) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 368.22 Td (NovaCampus\), then open that URL on localhost:4000.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 388.42 Td (Bait trigger count = 1; synthetic decoy returned; hit) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 378.32 Td (highlighted inside Attack Story & Attack Replay.) Tj ET
+0.965 0.975 0.988 rg 44.00 335.42 507.28 26.70 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 335.42 m 551.28 335.42 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 351.62 Td (6. Attack Story) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 351.62 Td (Open Attack Stories in HoneyMux.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 351.62 Td (Single correlated HM-1001+ incident with Observed /) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 341.52 Td (Inferred / Unknown split and analyst notes.) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 308.72 m 551.28 308.72 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 324.92 Td (7. Attack Replay) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 324.92 Td (Click Open Replay from the incident or Attack Replay tab.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 324.92 Td (Offline playback with completeness label and safe) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 314.82 Td (redacted UI reconstruction blocks.) Tj ET
+0.965 0.975 0.988 rg 44.00 282.02 507.28 26.70 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 282.02 m 551.28 282.02 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 298.22 Td (8. Policy & Audit) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 125.09 298.22 Td (Open Policy & Context and Evaluation & Audit.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 298.22 Td (Toggle Scope Gate 5.6 or CPU > 75%, review ML metrics) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 343.22 288.12 Td (\(Rule/LogReg/GBDT\), run SHA-256 Tamper Self-Test.) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 200.02 507.28 75.00 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 262.02 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 265.82 Td (OPTIONAL DIRECT API SMOKE TEST) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 252.52 Td (curl -X POST http://127.0.0.1:3000/api/ingest/site \\) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 242.12 Td (-H "Content-Type: application/json" -H "X-Aegis-Key: YOUR_AEGIS_KEY" \\) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 231.72 Td (-d '{"path":"/api/courses","payload":"q=1 UNION SELECT null--","status_code":200}') Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 221.32 Td () Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 210.92 Td (curl -H "X-Aegis-Key: YOUR_AEGIS_KEY" http://127.0.0.1:3000/api/baits/active) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.20 Tf 44.00 193.02 Td (Resetting before your real demo: Sign in as admin and click Reset Lab \(or POST /api/lab/reset\). Clean-start mode wipes all) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.20 Tf 44.00 181.71 Td (websites, events, stories, and replays back to 0 while keeping default context, policy, ML models, 4 built-in canaries, and your) Tj ET
+0.420 0.480 0.560 rg BT /F1 8.20 Tf 44.00 170.39 Td (operator allowlist.) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.30 Tf 44.00 146.07 Td (SECTION 08) Tj ET
+0.040 0.080 0.140 rg BT /F2 13.50 Tf 44.00 132.07 Td (Troubleshooting & Quick Command Cheat Sheet) Tj ET
+0.050 0.580 0.530 RG 1.30 w 44.00 126.07 m 551.28 126.07 l S
+0.080 0.130 0.220 rg 44.00 97.07 507.28 17.00 re f
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 49.00 102.57 Td (SYMPTOM / ERROR) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 196.11 102.57 Td (ROOT CAUSE) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 333.08 102.57 Td (EXACT FIX) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 80.47 m 551.28 80.47 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 86.57 Td (SQL_HOST must be set...) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 86.57 Td (Missing .env in honeymux/.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 86.57 Td (Copy .env.example to .env and fill all SQL_* values.) Tj ET
+0.965 0.975 0.988 rg 44.00 63.87 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 63.87 m 551.28 63.87 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 69.97 Td (ECONNREFUSED 127.0.0.1:5432) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 69.97 Td (PostgreSQL service stopped.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 69.97 Td (Start PostgreSQL service \(Services / brew / systemctl\).) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 807.89 m 551.28 807.89 l S
+0.420 0.480 0.560 rg BT /F2 7.00 Tf 44.00 813.89 Td (HONEYMUX 2.0  |  LOCAL SETUP & DEMO MANUAL) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.00 Tf 472.46 813.89 Td (CLEAN-START EDITION) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 34.00 m 551.28 34.00 l S
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 44.00 23.00 Td (HoneyMux 2.0 + Standalone NovaCampus University Local Guide) Tj ET
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 514.49 23.00 Td (Page 4 of 5) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 6028 >>
+stream
+0.860 0.890 0.930 RG 0.50 w 44.00 775.29 m 551.28 775.29 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 781.39 Td (relation "incidents" does not exist) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 781.39 Td (Schema not pushed yet.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 781.39 Td (Run: npx drizzle-kit push --config src/db/drizzle.config.ts) Tj ET
+0.965 0.975 0.988 rg 44.00 748.59 507.28 26.70 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 748.59 m 551.28 748.59 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 764.79 Td (auth/unauthorized-domain) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 764.79 Td (localhost not authorized.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 764.79 Td (Firebase Console -> Auth -> Settings -> Authorized domains) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 754.69 Td (-> add localhost.) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 721.89 m 551.28 721.89 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 738.09 Td (Access denied after sign-in) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 738.09 Td (Email not on allowlist.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 738.09 Td (Match INITIAL_ADMIN_EMAIL in .env to your Google email &) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 727.99 Td (restart.) Tj ET
+0.965 0.975 0.988 rg 44.00 695.19 507.28 26.70 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 695.19 m 551.28 695.19 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 711.39 Td (401 on /api/ingest/site) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 711.39 Td (Wrong/missing AEGIS_KEY.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 711.39 Td (Copy key from HoneyMux -> Websites into) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 701.29 Td (novacampus-portal/.env & restart.) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 668.49 m 551.28 668.49 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 684.69 Td (Custom bait 404 on :4000) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 684.69 Td (Sync interval not elapsed.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 684.69 Td (Wait up to 60s or restart NovaCampus; confirm bait is) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 674.59 Td (Active.) Tj ET
+0.965 0.975 0.988 rg 44.00 641.79 507.28 26.70 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 641.79 m 551.28 641.79 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 657.99 Td (AI story: Rules fallback) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 657.99 Td (GEMINI_API_KEY not set.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 657.99 Td (Expected! Layer 1 rules work offline; add key only for Layer) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 647.89 Td (2 AI prose.) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 625.19 m 551.28 625.19 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 631.29 Td (EADDRINUSE :3000 / :4000) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 631.29 Td (Old process still running.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 631.29 Td (Stop old terminal / process on port 3000 or 4000 and restart.) Tj ET
+0.965 0.975 0.988 rg 44.00 608.59 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 608.59 m 551.28 608.59 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 614.69 Td (Salt warning in audit) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 196.11 614.69 Td (No LAB_PSEUDONYM_SALT.) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 333.08 614.69 Td (Generate 32-byte hex string, save in honeymux/.env, restart.) Tj ET
+0.940 0.960 0.980 rg 0.800 0.850 0.900 RG 0.65 w 44.00 557.79 507.28 43.80 re B
+0.890 0.920 0.960 rg 0.800 0.850 0.900 RG 0.50 w 44.00 588.59 507.28 13.00 re B
+0.420 0.480 0.560 rg BT /F2 6.10 Tf 52.00 592.39 Td (TWO-TERMINAL DAILY STARTUP) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 579.09 Td (# Terminal 1 \(HoneyMux 2.0\)        # Terminal 2 \(NovaCampus University\)) Tj ET
+0.080 0.130 0.220 rg BT /F3 7.40 Tf 53.00 568.69 Td (cd honeymux && npm run dev         cd novacampus-portal && npm start) Tj ET
+0.080 0.130 0.220 rg 44.00 533.79 507.28 17.00 re f
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 49.00 539.29 Td (COMPANION FILE IN PUBLIC/DOWNLOADS/) Tj ET
+1.000 1.000 1.000 rg BT /F2 6.40 Tf 256.98 539.29 Td (PURPOSE) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 517.19 m 551.28 517.19 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 523.29 Td (honeymux_local_setup_guide.pdf) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 256.98 523.29 Td (This complete local installation, DB & integration manual) Tj ET
+0.965 0.975 0.988 rg 44.00 500.59 507.28 16.60 re f
+0.860 0.890 0.930 RG 0.50 w 44.00 500.59 m 551.28 500.59 l S
+0.080 0.120 0.190 rg BT /F3 6.90 Tf 49.00 506.69 Td (honeymux_interactive_tour.html) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 256.98 506.69 Td (12-chapter deep interactive technical guide with 6 live labs) Tj ET
+0.860 0.890 0.930 RG 0.50 w 44.00 483.99 m 551.28 483.99 l S
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 49.00 490.09 Td (novacampus-portal.zip) Tj ET
+0.200 0.250 0.330 rg BT /F1 7.50 Tf 256.98 490.09 Td (Clean standalone NovaCampus University target package \(port 4000\)) Tj ET
+0.910 0.980 0.970 rg 0.450 0.800 0.760 RG 0.75 w 44.00 432.19 507.28 44.80 re B
+0.050 0.580 0.530 rg BT /F2 6.80 Tf 54.00 465.49 Td (FINAL PRE-DEMO CHECKLIST) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 453.99 Td (1\) PostgreSQL running with 22 tables pushed.   2\) HoneyMux on :3000 in clean 0-event state.   3\) NovaCampus separately on :4000) Tj ET
+0.080 0.120 0.190 rg BT /F1 8.00 Tf 54.00 442.59 Td (with valid AEGIS_KEY.   4\) Verify one benign visit, one SQLi search, one login burst, and one Bait Studio canary hit.) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 807.89 m 551.28 807.89 l S
+0.420 0.480 0.560 rg BT /F2 7.00 Tf 44.00 813.89 Td (HONEYMUX 2.0  |  LOCAL SETUP & DEMO MANUAL) Tj ET
+0.050 0.580 0.530 rg BT /F2 7.00 Tf 472.46 813.89 Td (CLEAN-START EDITION) Tj ET
+0.860 0.890 0.930 RG 0.70 w 44.00 34.00 m 551.28 34.00 l S
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 44.00 23.00 Td (HoneyMux 2.0 + Standalone NovaCampus University Local Guide) Tj ET
+0.420 0.480 0.560 rg BT /F1 7.20 Tf 514.49 23.00 Td (Page 5 of 5) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000000395 00000 n 
+0000006296 00000 n 
+0000006448 00000 n 
+0000014571 00000 n 
+0000014723 00000 n 
+0000024441 00000 n 
+0000024594 00000 n 
+0000035650 00000 n 
+0000035804 00000 n 
+0000041885 00000 n 
+0000042039 00000 n 
+trailer
+<< /Size 16 /Root 15 0 R >>
+startxref
+42089
+%%EOF

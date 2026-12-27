@@ -618,7 +618,6 @@ export async function ingestEventAndEvaluate(params: {
       selectedDecoy: decision.selected_decoy,
       matchedBait: params.matchedBait,
       suspiciousOverride: suspicious,
-      sessionIdOverride: miniSessions[0].session_id,
     });
   } catch (err) {
     console.error('HoneyMux 2.0 event correlation error:', err);

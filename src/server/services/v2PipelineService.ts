@@ -52,8 +52,10 @@ function extractEventMeta(row: {
   const method = typeof f.method === 'string' ? f.method : 'GET';
   const exploitMatched = Boolean(f.exploit_matched);
   const exploitType =
-    typeof f.exploit_type === 'string' && f.exploit_type.trim()
-      ? f.exploit_type
+    typeof f.exploit_type === 'string' &&
+    f.exploit_type.trim() &&
+    f.exploit_type.trim().toLowerCase() !== 'none'
+      ? f.exploit_type.trim()
       : null;
   const authOutcome = typeof f.auth_outcome === 'string' ? f.auth_outcome : 'none';
   const pathCategory = typeof f.path_category === 'string' ? f.path_category : 'general';
