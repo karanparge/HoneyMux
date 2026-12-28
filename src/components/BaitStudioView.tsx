@@ -54,6 +54,10 @@ const ASSET_TYPE_ICONS: Record<BaitAssetType, React.ComponentType<{ className?: 
   fake_document: FileText,
 };
 
+function getPublicBaitPath(asset: BaitAssetRecord): string {
+  return asset.is_builtin ? asset.resource_path.replace(/^\/trap(?=\/)/, '') : asset.resource_path;
+}
+
 export function BaitStudioView({
   data,
   initialBaitId,
@@ -86,7 +90,7 @@ export function BaitStudioView({
   const [formPath, setFormPath] = useState('/config/.env.staging');
   const [formDescription, setFormDescription] = useState('');
   const [formFormat, setFormFormat] = useState<'text' | 'json' | 'html_mock'>('json');
-  const [formKeyValue, setFormKeyValue] = useState('canary_note=synthetic_marker\nenv=sandbox');
+  const [formKeyValue, setFormKeyValue] = useState('APP_ENV=staging\nSERVICE_NAME=portal-api');
   const [submitting, setSubmitting] = useState(false);
   const [testingId, setTestingId] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState(false);
@@ -268,7 +272,9 @@ export function BaitStudioView({
   /* --------------------------- Detail View --------------------------- */
   if (selectedId) {
     const asset = detail?.asset ?? null;
-    const syncSnippet = `GET /api/baits/active\nHeader: X-Aegis-Key: <your_site_key>`;
+    const publicPath = asset ? getPublicBaitPath(asset) : '/.env';
+    const internalUrl = asset?.hosted_trap_url ?? '/trap/.env';
+    const syncSnippet = `// Forward real public path behind the scenes (attacker never sees /trap)\napp.all('${publicPath}', async (req, res) => {\n  const r = await fetch('<honeymux_url>${internalUrl}', { method: req.method });\n  res.status(r.status).type(r.headers.get('content-type') || 'text/plain').send(await r.text());\n});`;
 
     return (
       <div className="space-y-6">
@@ -342,7 +348,7 @@ export function BaitStudioView({
                     className="px-3 py-1.5 rounded-lg bg-slate-900/60 border border-slate-400/15 hover:border-[#2DD4BF]/50 text-xs text-[#E2E8F0] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open Hosted URL</span>
+                    <span>Open Test URL</span>
                   </a>
                 </div>
               </div>
@@ -361,12 +367,14 @@ export function BaitStudioView({
                   </div>
                 </div>
                 <div>
-                  <div className="text-[#64748B]">Assigned Target</div>
-                  <div className="text-[#E2E8F0] font-medium mt-1.5">{asset.website_name}</div>
+                  <div className="text-[#64748B]">Public Target Path</div>
+                  <div className="font-mono text-[#2DD4BF] font-medium mt-1.5 truncate">
+                    {publicPath}
+                  </div>
                 </div>
                 <div>
-                  <div className="text-[#64748B]">Hosted Endpoint</div>
-                  <div className="font-mono text-[#2DD4BF] mt-1.5 truncate">{asset.hosted_trap_url}</div>
+                  <div className="text-[#64748B]">Internal Test Route</div>
+                  <div className="font-mono text-[#94A3B8] mt-1.5 truncate">{asset.hosted_trap_url}</div>
                 </div>
               </div>
             </div>
@@ -473,7 +481,7 @@ export function BaitStudioView({
                     </button>
                   </div>
                   <p className="text-xs text-[#94A3B8] leading-relaxed">
-                    External sites cannot receive bait automatically from a URL alone. Authenticated middleware can pull active baits using this endpoint:
+                    On your real website (e.g. NovaCampus), mount <span className="font-mono text-[#E2E8F0]">{publicPath}</span> and forward it behind the scenes so visitors never see <span className="font-mono text-[#94A3B8]">/trap</span> or HoneyMux:
                   </p>
                   <pre className="bg-[#06090F] border border-slate-400/12 rounded-lg p-3 font-mono text-[11px] text-[#CBD5E1] overflow-x-auto">
                     {syncSnippet}
@@ -516,7 +524,7 @@ export function BaitStudioView({
                 setFormDescription('');
                 setFormType('fake_config');
                 setFormFormat('json');
-                setFormKeyValue('canary_token=SYNTHETIC_DO_NOT_USE\nenv=sandbox');
+                setFormKeyValue('APP_ENV=staging\nSERVICE_NAME=portal-api');
                 setShowCreate(true);
               }}
               className="hm-btn-primary px-4 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
@@ -630,7 +638,7 @@ export function BaitStudioView({
                 <th className="text-left font-medium px-5 py-3">Asset</th>
                 <th className="text-left font-medium px-4 py-3">Type</th>
                 <th className="text-left font-medium px-4 py-3">Website</th>
-                <th className="text-left font-medium px-4 py-3">Hosted Path</th>
+                <th className="text-left font-medium px-4 py-3">Public Path</th>
                 <th className="text-left font-medium px-4 py-3">Status</th>
                 <th className="text-left font-medium px-4 py-3">Hits</th>
                 <th className="text-right font-medium px-5 py-3">Actions</th>
@@ -663,7 +671,12 @@ export function BaitStudioView({
                     </td>
                     <td className="px-4 py-3 text-[#CBD5E1]">{ASSET_TYPE_LABELS[b.asset_type]}</td>
                     <td className="px-4 py-3 text-[#94A3B8]">{b.website_name}</td>
-                    <td className="px-4 py-3 font-mono text-[#2DD4BF]">{b.hosted_trap_url}</td>
+                    <td className="px-4 py-3 font-mono">
+                      <div className="text-[#2DD4BF]">{getPublicBaitPath(b)}</div>
+                      <div className="text-[10px] text-[#64748B]">
+                        test: {b.hosted_trap_url}
+                      </div>
+                    </td>
                     <td
                       className={`px-4 py-3 capitalize font-medium ${
                         b.status === 'active'

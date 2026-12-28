@@ -43,10 +43,10 @@ export const EXPECTED_DECOY_BANNERS: Record<string, string> = {
 };
 
 export const ACTIVE_CANARY_TOKENS = [
-  { id: 'cnr_env_aws', path: '/trap/.env', marker: 'AKIA_CANARY_LAB_0042', service: 'http_api' },
-  { id: 'cnr_wp_login', path: '/trap/wp-admin', marker: 'wp-login-form-decoy', service: 'http' },
-  { id: 'cnr_users_api', path: '/trap/api/v1/users', marker: 'decoy_svc_token_readonly', service: 'http_api' },
-  { id: 'cnr_db_admin', path: '/trap/phpmyadmin', marker: 'pma_canary_session', service: 'http' },
+  { id: 'cnr_env_aws', path: '/trap/.env', marker: 'AKIAEXAMPLE0042STG99', service: 'http_api' },
+  { id: 'cnr_wp_login', path: '/trap/wp-admin', marker: 'wp_auth_v65', service: 'http' },
+  { id: 'cnr_users_api', path: '/trap/api/v1/users', marker: 'svc_monitor', service: 'http_api' },
+  { id: 'cnr_db_admin', path: '/trap/phpmyadmin', marker: 'pma_sess_v5', service: 'http' },
 ];
 
 export function evaluateDecoyConsistency(

@@ -96,15 +96,20 @@ trapRouter.all('/.env', trapLimiter, async (req, res) => {
     }
   }
   res.setHeader('Server', 'nginx/1.24.0 (Ubuntu)');
+  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
   res.send(
     [
-      '# SANDBOXED DECOY CANARY — SYNTHETIC HONEY CREDENTIALS ONLY',
       'APP_ENV=staging',
-      'AWS_ACCESS_KEY_ID=AKIA_CANARY_LAB_0042',
-      'AWS_SECRET_ACCESS_KEY=CANARY_HONEY_TOKEN_DO_NOT_USE',
-      'DB_HOST=10.255.0.99',
-      'DB_USER=decoy_readonly',
+      'APP_NAME=PortalService',
+      'AWS_REGION=ap-south-1',
+      'AWS_ACCESS_KEY_ID=AKIAEXAMPLE0042STG99',
+      'S3_BUCKET=portal-staging-uploads',
+      'DB_HOST=10.24.0.18',
+      'DB_PORT=5432',
+      'DB_NAME=portal_staging',
+      'DB_USER=app_readonly',
+      'REDIS_HOST=10.24.0.22',
     ].join('\n'),
   );
 });
@@ -135,10 +140,21 @@ trapRouter.all('/wp-admin', trapLimiter, async (req, res) => {
     console.error('Trap /wp-admin logging failed:', err);
   }
   res.setHeader('Server', 'Apache/2.4.58 (Ubuntu)');
-  res.status(req.method === 'POST' ? 401 : 200).json({
-    decoy: 'opencanary_low',
-    notice: 'Sandbox WordPress canary endpoint captured your request for adaptive deception research.',
-    token: 'wp-login-form-decoy',
+  res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'POST') {
+    res.status(401).json({
+      error: 'Invalid username or password.',
+      code: 'invalid_credentials',
+      realm: 'wp-admin',
+      form_token: 'wp_auth_v65',
+    });
+    return;
+  }
+  res.status(200).json({
+    realm: 'wp-admin',
+    version: '6.5.2',
+    auth_required: true,
+    form_token: 'wp_auth_v65',
   });
 });
 
@@ -168,11 +184,14 @@ trapRouter.all('/api/v1/users', trapLimiter, async (req, res) => {
     console.error('Trap /api/v1/users logging failed:', err);
   }
   res.setHeader('Server', 'nginx/1.24.0 (Ubuntu)');
+  res.setHeader('Cache-Control', 'no-store');
   res.json({
-    canary: 'decoy_svc_token_readonly',
-    items: [
-      { id: 1001, username: 'decoy_auditor', role: 'readonly_canary' },
-      { id: 1002, username: 'svc_health_bot', role: 'synthetic' },
+    page: 1,
+    limit: 25,
+    total: 2,
+    data: [
+      { id: 1001, username: 'm.patel', email: 'm.patel@staging.local', role: 'viewer' },
+      { id: 1002, username: 'svc_monitor', email: 'svc.monitor@staging.local', role: 'service_reader' },
     ],
   });
 });
@@ -204,8 +223,12 @@ trapRouter.all(['/admin/login', '/phpmyadmin'], trapLimiter, async (req, res) =>
     console.error('Trap admin logging failed:', err);
   }
   res.setHeader('Server', 'Apache/2.4.58 (Ubuntu)');
+  res.setHeader('WWW-Authenticate', 'Basic realm="phpMyAdmin"');
+  res.setHeader('Cache-Control', 'no-store');
   res.status(401).json({
-    error: 'Authentication failed',
-    canary: 'pma_canary_session',
+    error: 'Access denied for user',
+    code: 1045,
+    server: 'MariaDB 10.11',
+    session_tag: 'pma_sess_v5',
   });
 });

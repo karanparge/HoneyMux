@@ -32,11 +32,12 @@ export const BAIT_TEMPLATES: BaitTemplateDefinition[] = [
     default_description: 'Deceptive environment configuration exposing synthetic canary keys.',
     response_format: 'text',
     sample_fields: {
-      APP_ENV: 'staging-internal',
-      AWS_ACCESS_KEY_ID: 'AKIA_CANARY_SYNTHETIC_01',
-      AWS_SECRET_ACCESS_KEY: 'HONEY_TOKEN_NOT_A_REAL_SECRET',
-      DB_HOST: '10.255.0.14',
-      DB_NAME: 'campus_staging_decoy',
+      APP_ENV: 'staging',
+      AWS_REGION: 'ap-south-1',
+      AWS_ACCESS_KEY_ID: 'AKIAEXAMPLE0014STG01',
+      S3_BUCKET: 'campus-staging-uploads',
+      DB_HOST: '10.24.0.14',
+      DB_NAME: 'campus_staging',
     },
     safety_note: 'Only fictional placeholder keys are generated. Real secrets are never accepted or served.',
   },
@@ -50,11 +51,11 @@ export const BAIT_TEMPLATES: BaitTemplateDefinition[] = [
     default_description: 'Fictional SQL backup descriptor used to spot archive scraping attempts.',
     response_format: 'json',
     sample_fields: {
-      backup_name: 'campus_2026_synthetic.sql.bak',
-      database_engine: 'PostgreSQL 16 (decoy)',
-      estimated_rows: '0 real / synthetic canary',
-      owner_team: 'sandbox-deception',
-      canary_checksum: 'sha256:synthetic-decoy-checksum',
+      backup_name: 'campus_nightly_2026_04.sql.gz',
+      database_engine: 'PostgreSQL 16.2',
+      schema_version: '2026.04.1',
+      owner_team: 'platform-ops',
+      checksum: 'sha256:4f9a2c8e1d7b3a5096e4c1d8f2a7b0e3',
     },
     safety_note: 'No real database dumps or binary archives are created or exposed.',
   },
@@ -68,10 +69,10 @@ export const BAIT_TEMPLATES: BaitTemplateDefinition[] = [
     default_description: 'Controlled fake administrative gateway that flags reconnaissance and login probes.',
     response_format: 'html_mock',
     sample_fields: {
-      portal_title: 'Internal Operations Console (Sandbox)',
-      realm: 'internal-admin-canary',
-      auth_hint: 'SSO required (decoy)',
-      contact: 'security-lab@example.invalid',
+      portal_title: 'Operations Console',
+      realm: 'internal-admin',
+      auth_hint: 'Corporate SSO session required',
+      contact: 'it-helpdesk@example.invalid',
     },
     safety_note: 'Returns a static synthetic response only; never accepts real logins or sets valid session cookies.',
   },
@@ -86,9 +87,9 @@ export const BAIT_TEMPLATES: BaitTemplateDefinition[] = [
     response_format: 'json',
     sample_fields: {
       service_name: 'internal-billing-sync',
-      token_label: 'canary_ro_token',
-      api_key_placeholder: 'CANARY_SYNTHETIC_TOKEN_DO_NOT_USE',
-      environment: 'honey-sandbox',
+      token_label: 'svc_ro_v2',
+      api_key: 'stg_tok_EXAMPLE_74c9a2e10b84',
+      environment: 'staging',
     },
     safety_note: 'Tokens are strictly synthetic markers tied to HoneyMux tracking IDs.',
   },
@@ -102,10 +103,10 @@ export const BAIT_TEMPLATES: BaitTemplateDefinition[] = [
     default_description: 'Synthetic cloud storage manifest detecting automated enumeration.',
     response_format: 'json',
     sample_fields: {
-      provider: 'SyntheticCloud',
-      bucket_name: 'decoy-exports-sandbox',
-      region: 'lab-isolated-1',
-      access_policy: 'canary-monitored',
+      provider: 's3-compatible',
+      bucket_name: 'portal-exports-staging',
+      region: 'ap-south-1',
+      access_policy: 'private',
     },
     safety_note: 'Never connects to real cloud APIs or real metadata endpoints.',
   },
@@ -119,10 +120,10 @@ export const BAIT_TEMPLATES: BaitTemplateDefinition[] = [
     default_description: 'Fictional internal engineering memo created strictly for canary tracking.',
     response_format: 'text',
     sample_fields: {
-      document_title: 'INTERNAL RUNBOOK — DECOY LAB',
-      classification: 'SYNTHETIC TEST ASSET',
-      reference_note: 'Contains zero employee or customer information.',
-      owner: 'HoneyMux Sandbox',
+      document_title: 'Deployment Runbook v3.2',
+      classification: 'INTERNAL',
+      last_updated: '2026-03-14',
+      owner: 'Platform Engineering',
     },
     safety_note: 'Pure synthetic text only; never uploads executables or real staff records.',
   },
@@ -148,15 +149,20 @@ const BUILTIN_BAITS: {
     trackingToken: 'hm_trk_builtin_env',
     contentTemplate: {
       response_format: 'text',
-      heading: 'Synthetic .env Configuration',
+      heading: 'Staging Environment Config',
       fields: {
         APP_ENV: 'staging',
-        AWS_ACCESS_KEY_ID: 'AKIA_CANARY_LAB_0042',
-        AWS_SECRET_ACCESS_KEY: 'CANARY_HONEY_TOKEN_DO_NOT_USE',
-        DB_HOST: '10.255.0.99',
-        DB_USER: 'decoy_readonly',
+        APP_NAME: 'PortalService',
+        AWS_REGION: 'ap-south-1',
+        AWS_ACCESS_KEY_ID: 'AKIAEXAMPLE0042STG99',
+        S3_BUCKET: 'portal-staging-uploads',
+        DB_HOST: '10.24.0.18',
+        DB_PORT: '5432',
+        DB_NAME: 'portal_staging',
+        DB_USER: 'app_readonly',
+        REDIS_HOST: '10.24.0.22',
       },
-      synthetic_notice: 'SANDBOXED DECOY CANARY — SYNTHETIC HONEY CREDENTIALS ONLY',
+      synthetic_notice: '',
     },
   },
   {
@@ -169,13 +175,14 @@ const BUILTIN_BAITS: {
     trackingToken: 'hm_trk_builtin_wp',
     contentTemplate: {
       response_format: 'json',
-      heading: 'WordPress Admin Trap',
+      heading: 'WordPress Admin Login',
       fields: {
-        decoy: 'opencanary_low',
-        token: 'wp-login-form-decoy',
-        banner: 'Apache/2.4.58 (Ubuntu)',
+        realm: 'wp-admin',
+        version: '6.5.2',
+        auth_required: 'true',
+        form_token: 'wp_auth_v65',
       },
-      synthetic_notice: 'Synthetic WordPress admin endpoint for adaptive deception research.',
+      synthetic_notice: '',
     },
   },
   {
@@ -188,13 +195,14 @@ const BUILTIN_BAITS: {
     trackingToken: 'hm_trk_builtin_users',
     contentTemplate: {
       response_format: 'json',
-      heading: 'Users API Canary',
+      heading: 'Users Directory API',
       fields: {
-        canary: 'decoy_svc_token_readonly',
-        sample_user_1: 'decoy_auditor (readonly_canary)',
-        sample_user_2: 'svc_health_bot (synthetic)',
+        page: '1',
+        total: '2',
+        sample_user_1: 'm.patel (viewer)',
+        sample_user_2: 'svc_monitor (service_reader)',
       },
-      synthetic_notice: 'Synthetic user directory API — zero real account records.',
+      synthetic_notice: '',
     },
   },
   {
@@ -202,18 +210,18 @@ const BUILTIN_BAITS: {
     slug: 'builtin-phpmyadmin',
     name: 'phpMyAdmin Console Decoy',
     assetType: 'fake_admin_portal',
-    description: 'Built-in database administration console trap returning synthetic 401 auth challenges.',
+    description: 'Built-in database administration console trap returning realistic 401 auth challenges.',
     resourcePath: '/trap/phpmyadmin',
     trackingToken: 'hm_trk_builtin_pma',
     contentTemplate: {
       response_format: 'json',
-      heading: 'phpMyAdmin Canary',
+      heading: 'phpMyAdmin Sign In',
       fields: {
-        canary: 'pma_canary_session',
-        banner: 'Apache/2.4.58 (Ubuntu)',
-        status: '401 Unauthorized (synthetic)',
+        server: 'MariaDB 10.11',
+        session_tag: 'pma_sess_v5',
+        status: '401 Unauthorized',
       },
-      synthetic_notice: 'Synthetic phpMyAdmin auth trap — no database backend attached.',
+      synthetic_notice: '',
     },
   },
 ];
@@ -265,6 +273,14 @@ function rowToBaitInteraction(
 }
 
 export async function ensureBuiltinBaitsSeeded(): Promise<void> {
+  const legacyGiveaways = [
+    'CANARY_HONEY_TOKEN_DO_NOT_USE',
+    'wp-login-form-decoy',
+    'decoy_svc_token_readonly',
+    'pma_canary_session',
+    'SANDBOXED DECOY CANARY',
+  ];
+
   for (const item of BUILTIN_BAITS) {
     await db
       .insert(baitAssets)
@@ -275,7 +291,7 @@ export async function ensureBuiltinBaitsSeeded(): Promise<void> {
         assetType: item.assetType,
         description: item.description,
         websiteId: null,
-        websiteName: 'Live Canary Trap Gateway',
+        websiteName: 'Internal Decoy Gateway',
         resourcePath: item.resourcePath,
         trackingToken: item.trackingToken,
         status: 'active',
@@ -285,6 +301,30 @@ export async function ensureBuiltinBaitsSeeded(): Promise<void> {
         createdByEmail: 'system',
       })
       .onConflictDoNothing({ target: baitAssets.id });
+
+    // Upgrade older built-in rows that still expose giveaway strings without touching status/hit counts
+    const [existing] = await db
+      .select({ contentTemplate: baitAssets.contentTemplate, websiteName: baitAssets.websiteName })
+      .from(baitAssets)
+      .where(eq(baitAssets.id, item.id))
+      .limit(1);
+    if (existing) {
+      const serialized = JSON.stringify(existing.contentTemplate ?? {});
+      if (
+        legacyGiveaways.some((token) => serialized.includes(token)) ||
+        existing.websiteName === 'Live Canary Trap Gateway'
+      ) {
+        await db
+          .update(baitAssets)
+          .set({
+            websiteName: 'Internal Decoy Gateway',
+            description: item.description,
+            contentTemplate: item.contentTemplate,
+            updatedAt: new Date(),
+          })
+          .where(eq(baitAssets.id, item.id));
+      }
+    }
   }
 }
 
@@ -431,8 +471,7 @@ export async function createBaitAsset(input: {
       input.responseFormat ?? template?.response_format ?? 'json',
     heading: safeName,
     fields: finalFields,
-    synthetic_notice:
-      'SANDBOXED HONEYMUX 2.0 BAIT ASSET — FICTIONAL CANARY DATA ONLY',
+    synthetic_notice: '',
   };
 
   const [created] = await db
@@ -594,11 +633,7 @@ export function renderSyntheticBaitResponse(asset: BaitAssetRecord): {
 } {
   const tpl = asset.content_template;
   if (tpl.response_format === 'text') {
-    const lines = [
-      `# ${tpl.synthetic_notice}`,
-      `# Asset: ${asset.name} (${asset.tracking_token})`,
-      ...Object.entries(tpl.fields).map(([k, v]) => `${k}=${v}`),
-    ];
+    const lines = Object.entries(tpl.fields).map(([k, v]) => `${k}=${v}`);
     return {
       statusCode: 200,
       contentType: 'text/plain; charset=utf-8',
@@ -607,31 +642,21 @@ export function renderSyntheticBaitResponse(asset: BaitAssetRecord): {
   }
   if (tpl.response_format === 'html_mock') {
     const safeTitle = (tpl.heading || asset.name).replace(/[<>&"]/g, '');
-    const safeNotice = tpl.synthetic_notice.replace(/[<>&"]/g, '');
     const rows = Object.entries(tpl.fields)
       .map(
         ([k, v]) =>
-          `<div style="margin:6px 0;font-family:monospace;font-size:13px;"><strong>${k.replace(/[<>&"]/g, '')}:</strong> ${v.replace(/[<>&"]/g, '')}</div>`,
+          `<div style="margin:6px 0;font-family:monospace;font-size:13px;color:#CBD5E1;"><strong style="color:#94A3B8;">${k.replace(/[<>&"]/g, '')}:</strong> ${v.replace(/[<>&"]/g, '')}</div>`,
       )
       .join('');
     return {
       statusCode: 401,
       contentType: 'text/html; charset=utf-8',
-      body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${safeTitle}</title></head><body style="background:#0B111C;color:#E2E8F0;font-family:system-ui,sans-serif;padding:40px;"><div style="max-width:520px;margin:0 auto;border:1px solid #1E293B;border-radius:10px;padding:24px;background:#111827;"><h2 style="margin:0 0 8px 0;color:#2DD4BF;">${safeTitle}</h2><p style="font-size:13px;color:#94A3B8;margin:0 0 16px 0;">${safeNotice}</p>${rows}<p style="margin-top:16px;font-size:12px;color:#F87171;">Authentication required (canary endpoint monitored).</p></div></body></html>`,
+      body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${safeTitle}</title></head><body style="background:#0B111C;color:#E2E8F0;font-family:system-ui,sans-serif;padding:48px 16px;"><div style="max-width:440px;margin:0 auto;border:1px solid #1E293B;border-radius:10px;padding:28px;background:#111827;"><h2 style="margin:0 0 6px 0;color:#F8FAFC;font-size:18px;">${safeTitle}</h2><p style="font-size:13px;color:#94A3B8;margin:0 0 18px 0;">Sign in with your authorized account to continue.</p>${rows}<p style="margin-top:18px;font-size:12px;color:#F87171;">401 Unauthorized — Valid session required.</p></div></body></html>`,
     };
   }
   return {
     statusCode: 200,
     contentType: 'application/json; charset=utf-8',
-    body: JSON.stringify(
-      {
-        notice: tpl.synthetic_notice,
-        bait_asset: asset.slug,
-        tracking_id: asset.tracking_token,
-        synthetic_data: tpl.fields,
-      },
-      null,
-      2,
-    ),
+    body: JSON.stringify(tpl.fields, null, 2),
   };
 }
